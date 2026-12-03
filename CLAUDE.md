@@ -62,12 +62,13 @@ The shared screen is the dark arena, the phone is bright ice, and a faint rink s
 - **Words.** GOAL / SAVED, Locked in, Drop the puck, Take the ice, On the bench, Captain, Timeout, In the box, Back on the ice, Full time. Middle dots, no em dashes, no exclamation marks.
 - **Motion.** Clock ring empties, stats come in left to right, rows slide in under 300ms. Respect `prefers-reduced-motion`.
 
-Building blocks: `components/ice/` (`controls.tsx`, `game.tsx`, `tv.tsx`, `tv-modes.tsx`, `phone.tsx`, `career.tsx`, `solo.tsx`, `Modal.tsx`, `RinkBackground.tsx`), `components/game/` (Jersey, SweaterPicker, PlayerNameInput, DailyChallenge), and pure view helpers in `lib/room-view.ts` (captain, mode names, settings chips, ranking, round results).
+Building blocks: `components/ice/` (`controls.tsx`, `game.tsx`, `tv.tsx`, `tv-modes.tsx`, `phone.tsx`, `career.tsx`, `solo.tsx`, `preview.tsx`, `Modal.tsx`, `RinkBackground.tsx`), `components/game/` (Jersey, SweaterPicker, PlayerNameInput, DailyChallenge), and pure view helpers in `lib/room-view.ts` (captain, mode names, settings chips, ranking, round results).
 
 ## Route Structure
 
 ```
 /                             Landing - create or join room
+/daily                        Public daily challenge + yesterday's answer
 /[roomId]/setup               Host configures game
 /[roomId]/lobby               Players wait + QR code
 /[roomId]/connect             Mobile join page (no ads)

@@ -1,6 +1,5 @@
 'use client'
 
-import { nativeFeedback } from '@/lib/native'
 import { useEffect, useState } from 'react'
 import { SignInButton, useUser } from '@clerk/nextjs'
 import { Check, X } from 'lucide-react'
@@ -140,7 +139,6 @@ export function DailyChallenge({ size = 'compact' }: { size?: 'compact' | 'card'
       }).catch(console.error)
     }
 
-    void nativeFeedback(isCorrect ? 'correct' : 'wrong')
     setPhase({ name: 'answered', result, question })
   }
 

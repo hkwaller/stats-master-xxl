@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useSyncExternalStore } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { nanoid } from 'nanoid'
 import { Play } from 'lucide-react'
@@ -198,6 +199,9 @@ export default function LandingPage() {
               </h2>
             </div>
             <DailyChallenge size="card" />
+            <Link href="/daily" style={{ fontSize: 14, fontWeight: 600 }}>
+              How it works and yesterday’s answer
+            </Link>
           </section>
         </section>
         <div className="mx-auto w-full max-w-[1180px] px-5 pb-4 md:px-10">

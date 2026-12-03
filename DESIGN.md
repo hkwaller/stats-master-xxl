@@ -7,7 +7,7 @@ The shared screen is the dark arena, the phone is bright ice, and a faint rink i
 ## Surfaces
 
 - `data-theme="arena"`: shared screen, host setup, the landing hero. Anything read from across a room.
-- `data-theme="ice"`: phones, join, solo, legal pages, the native app home.
+- `data-theme="ice"`: phones, join, the daily page body, legal pages.
 - Both themes use the same token names (`--color-ground`, `--color-panel`, `--color-text`, `--color-lamp`, …), so every component works on either. Tokens live in `app/center-ice.css`; never hardcode a colour that has a token.
 - The shared screen is a fixed 1920 × 1080 stage scaled to the window (`TvStage` in `components/ice/game.tsx`). Phones are 390 wide with 16px gutters (`.sm-phone`).
 
@@ -43,7 +43,8 @@ The shared screen is the dark arena, the phone is bright ice, and a faint rink i
 | `components/ice/tv.tsx`, `tv-modes.tsx` | Shared-screen side column, countdown, Timeout, results list, final standings; Career, Head-to-Head and Higher / Lower boards |
 | `components/ice/phone.tsx` | PhoneHeader, PhoneHints, ChoiceList, PowerupTray, CaptainBar, LockedIn, Timeout, BackOnTheIce, RoundResult, BigPick, BuzzButton, InTheBox, FinalBoard |
 | `components/ice/career.tsx` | CareerTable (folds the oldest seasons past 12), WorthBands |
-| `components/ice/solo.tsx` | Solo frame, shot tracker, leaderboard tabs |
+| `components/ice/solo.tsx` | Daily helpers: next-puck countdown, leaderboard tabs, today's date |
+| `components/ice/preview.tsx` | Scaled TV and phone previews for the landing page |
 | `components/game/Jersey.tsx`, `SweaterPicker.tsx` | The sweater and its builder |
 | `lib/room-view.ts` | Pure helpers: captain, mode names, settings chips, ranking, round results, career worth |
 

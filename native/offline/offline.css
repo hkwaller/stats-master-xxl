@@ -1,5 +1,0 @@
-@import '../../app/globals.css';
-@source '../../components/native';
-@source '../../components/game';
-@source '../../components/ice';
-@source './OfflineApp.tsx';

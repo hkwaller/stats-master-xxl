@@ -189,7 +189,6 @@ function renderScreen(game, { shared, id, penalties = {} }) {
     '@/lib/party/mutations': new Proxy({}, { get: () => () => () => {} }),
     '@/lib/guest': {},
     '@/lib/data/player-photos': { getPlayerPhoto: () => undefined },
-    '@/hooks/useGameCompletion': { useGameCompletion: () => {} },
     '@/hooks/useHostStateMachine': { useHostStateMachine: () => {} },
     '@/hooks/useQuestionTimeLeft': { useQuestionTimeLeft: () => 20 },
     '@/hooks/useCareerPenalties': { useCareerPenalties: () => penalties },

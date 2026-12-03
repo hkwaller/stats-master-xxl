@@ -427,6 +427,13 @@
 .sm-legal li { margin-bottom: 6px; }
 .sm-legal a { color: var(--color-blue-text); font-weight: 600; }
 .sm-legal button { margin-top: 8px; }
+/* Yesterday's stat line on /daily: a server-rendered table, PTS on the lamp. */
+.sm-daily-line { border-collapse: separate; border-spacing: 0; margin: 4px 0 18px; overflow: hidden; border-radius: var(--radius-lg); font-variant-numeric: tabular-nums; }
+.sm-daily-line th, .sm-daily-line td { padding: 8px 18px; text-align: left; background: var(--color-sunk); }
+.sm-daily-line th { font: 700 12px var(--font-body); letter-spacing: 1px; color: var(--color-text-muted); }
+.sm-daily-line td { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1; color: var(--color-text); padding-bottom: 12px; }
+.sm-daily-line th:last-child, .sm-daily-line td:last-child { background: var(--color-lamp); color: var(--color-on-lamp); }
+.sm-daily-line abbr { text-decoration: none; }
 @media (max-width: 640px) { .sm-legal section { padding: 22px 20px; } .sm-legal h2 { font-size: 26px; } }
 
 @media (prefers-reduced-motion: reduce) {
