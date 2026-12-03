@@ -9,11 +9,16 @@ import { createInitialGameState } from '../lib/party/initial'
 import { applyRoomAction } from '../lib/party/reducer'
 import { parseRoomAction, type RoomMessage } from '../lib/party/protocol'
 import { verifyRoomTicket } from '../lib/roomTicket'
+import { ROOM_CODE, ROOM_FINISHED_MS, ROOM_IDLE_MS } from '../lib/playam-room-code'
 import type { GameState } from '../types/game'
 
 type Env = { Room: DurableObjectNamespace<Room>; PARTY_SECRET: string }
 type Who = { id: string; name: string }
-const IDLE_MS = 24 * 60 * 60 * 1000
+/** Written once by POST /api/rooms. Without it (or a stored game) the code is not a room. */
+type Claim = { at: number; host?: string }
+/** Six-character nanoid rooms from before the switch to Playam codes. Remove once they have expired. */
+const LEGACY_ROOM = /^[A-Z0-9_-]{6}$/
+const roomName = (name: string) => ROOM_CODE.test(name) || LEGACY_ROOM.test(name)
 
 export class Room extends Server<Env> {
   static options = { hibernate: true }
@@ -27,6 +32,44 @@ export class Room extends Server<Env> {
     this.game = JSON.parse(keys.map((key) => values.get(key) ?? '').join('')) as GameState
   }
 
+  /** Claimed by the site, or a room that already holds a game (rooms from before claims). */
+  async live() {
+    if (this.game) return true
+    const [claim, chunks] = await Promise.all([this.ctx.storage.get<Claim>('claim'), this.ctx.storage.get<number>('chunks')])
+    return Boolean(claim || chunks)
+  }
+
+  // Refuse unclaimed codes before the socket upgrades: a mistyped code never opens an empty room.
+  // Only four-letter codes need a claim, so rooms from before the switch keep working.
+  async fetch(request: Request): Promise<Response> {
+    const code = new URL(request.url).pathname.split('/').at(-1) ?? ''
+    if (request.headers.get('Upgrade')?.toLowerCase() === 'websocket' && ROOM_CODE.test(code) && !(await this.live()))
+      return new Response('Room not found', { status: 404 })
+    return super.fetch(request)
+  }
+
+  /** The site claims a code (POST) or asks whether it is a room (GET). Bearer PARTY_SECRET only. */
+  async onRequest(req: Request) {
+    if (!this.env.PARTY_SECRET || req.headers.get('Authorization') !== `Bearer ${this.env.PARTY_SECRET}`)
+      return new Response('Unauthorized', { status: 401 })
+    if (req.method === 'GET') return new Response(null, { status: !ROOM_CODE.test(this.name) || (await this.live()) ? 204 : 404 })
+    if (req.method !== 'POST') return new Response('Method not allowed', { status: 405 })
+    if (!ROOM_CODE.test(this.name)) return new Response('Bad code', { status: 400 })
+    let host: string | undefined
+    try {
+      const body = (await req.json()) as { host?: unknown }
+      if (typeof body?.host === 'string' && body.host.length <= 64) host = body.host
+    } catch {
+      /* A claim without a host still reserves the code. */
+    }
+    // Check and write with no other I/O between them; the Durable Object's input gate keeps it atomic.
+    const taken = await this.live()
+    if (taken) return new Response('Taken', { status: 409 })
+    await this.ctx.storage.put<Claim>('claim', { at: Date.now(), host })
+    await this.ctx.storage.setAlarm(Date.now() + ROOM_IDLE_MS)
+    return new Response('Claimed', { status: 201 })
+  }
+
   async onConnect(conn: Connection<Who>, context: ConnectionContext) {
     const ticket = new URL(context.request.url).searchParams.get('ticket') ?? ''
     const who = this.env.PARTY_SECRET
@@ -35,7 +78,9 @@ export class Room extends Server<Env> {
     if (!who) return conn.close(4001, 'Unauthorized')
     conn.setState(who)
     if (!this.game) {
-      this.game = createInitialGameState(this.name, who.id, crypto.randomUUID())
+      // The host is whoever claimed the code, not whoever reaches the room first.
+      const claim = await this.ctx.storage.get<Claim>('claim')
+      this.game = createInitialGameState(this.name, claim?.host ?? who.id, crypto.randomUUID())
       await this.save()
     }
     this.push()
@@ -85,7 +130,11 @@ export class Room extends Server<Env> {
           Array.from({ length: previous - chunks.length }, (_, i) => `state:${i + chunks.length}`),
         )
       await tx.put('chunks', chunks.length)
-      await tx.setAlarm(Date.now() + IDLE_MS)
+      // Release the code an hour after full time; another round cancels that and goes back to idle.
+      if (this.game?.command === 'finished') {
+        const current = await tx.getAlarm()
+        await tx.setAlarm(Math.min(current ?? Infinity, Date.now() + ROOM_FINISHED_MS))
+      } else await tx.setAlarm(Date.now() + ROOM_IDLE_MS)
     })
   }
 
@@ -123,13 +172,17 @@ export default {
         onBeforeConnect: async (request, lobby) => {
           const ticket = new URL(request.url).searchParams.get('ticket') ?? ''
           if (
-            !/^[A-Z0-9_-]{6}$/.test(lobby.name) ||
+            !roomName(lobby.name) ||
             !env.PARTY_SECRET ||
             !(await verifyRoomTicket(ticket, lobby.name, env.PARTY_SECRET))
           )
             return new Response('Unauthorized', { status: 401 })
         },
-        onBeforeRequest: () => new Response('Not found', { status: 404 }),
+        // Claims and lookups from the site; the room checks the bearer secret itself.
+        onBeforeRequest: (request, lobby) =>
+          roomName(lobby.name) && (request.method === 'POST' || request.method === 'GET')
+            ? undefined
+            : new Response('Not found', { status: 404 }),
       })) ?? new Response('Not found', { status: 404 })
     )
   },

@@ -1,11 +1,14 @@
 'use client'
 
 import PartySocket from 'partysocket'
+import { X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { RoomContext, type RoomStatus } from './client'
 import { applyRoomAction } from './reducer'
 import type { GameState } from '../../types/game'
 import type { RoomAction, RoomMessage } from './protocol'
+import { PuckLoader } from '../../components/ice/game'
+import { RinkBackground } from '../../components/ice/RinkBackground'
 
 export function GameRoomProvider({
   roomId,
@@ -44,7 +47,9 @@ export function GameRoomProvider({
           body: JSON.stringify({ room: roomId, guestId: hostId }),
         })
         if (!res.ok) {
-          if (active) setStatus('disconnected')
+          if (active) setStatus(res.status === 404 ? 'missing' : 'disconnected')
+          // A code that is not a room stays not a room: stop retrying.
+          if (res.status === 404) s.close()
           throw new Error(`Room authorization failed: ${res.status}`)
         }
         return { ticket: ((await res.json()) as { ticket: string }).ticket }
@@ -121,23 +126,57 @@ export function GameRoomProvider({
 
   return (
     <RoomContext.Provider value={value}>
-      {room.game ? (
+      {room.game && status !== 'missing' ? (
         <>
           {status !== 'connected' && (
-            <div role="status" className="fixed top-0 z-50 w-full bg-white p-2 text-center text-sm">
-              Reconnecting to the room…
+            <div
+              role="status"
+              className="fixed inset-x-0 top-0 z-50 flex items-center justify-center gap-3 p-2.5 text-center"
+              style={{ background: 'var(--color-blue-tint)', color: 'var(--color-on-tint)', fontFamily: 'var(--font-body)', fontSize: 14, fontWeight: 600 }}
+            >
+              <span className="sm-dots-wait" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+              Back on the ice · your seat is kept
             </div>
           )}
           {children}
         </>
       ) : (
-        <div className="ice-bg flex min-h-screen items-center justify-center">
-          <p role="status" className="relative z-[2] font-mono text-sm">
-            {status === 'disconnected'
-              ? 'Room service unavailable. Please try again.'
-              : 'Taking the ice…'}
+        // Dark on every screen, like Timeout: waiting for the room is its own moment.
+        <main data-theme="arena" className="sm-has-rink relative flex min-h-dvh flex-col items-center justify-center gap-5 px-8 text-center" style={{ background: 'var(--color-ground)', color: 'var(--color-text)' }}>
+          {status === 'missing' || status === 'disconnected' ? (
+            <span className="flex size-[120px] items-center justify-center rounded-full" style={{ border: '4px solid var(--color-text-faint)', color: 'var(--color-text-2)' }}>
+              <X size={56} strokeWidth={3} aria-hidden />
+            </span>
+          ) : (
+            <PuckLoader />
+          )}
+          <p role="status" className="sm-display m-0" style={{ fontSize: 48, lineHeight: 0.95 }}>
+            {status === 'missing' ? 'No room with that code' : status === 'disconnected' ? 'Room unavailable' : 'Back on the ice'}
           </p>
-        </div>
+          <p className="m-0" style={{ fontSize: 17, lineHeight: 1.5, color: 'var(--color-text-2)', maxWidth: 320 }}>
+            {status === 'missing' ? (
+              <>
+                Room <b className="sm-display" style={{ fontSize: 22, letterSpacing: '0.08em', color: 'var(--color-text)' }}>{roomId}</b> is not open. Check the code on the TV.
+              </>
+            ) : status === 'disconnected' ? (
+              'The room service is not answering. Try again in a moment.'
+            ) : (
+              <>
+                Finding room <b className="sm-display" style={{ fontSize: 22, letterSpacing: '0.08em', color: 'var(--color-text)' }}>{roomId}</b>. Your seat is kept.
+              </>
+            )}
+          </p>
+          {(status === 'missing' || status === 'disconnected') && (
+            <a href="/" className="sm-btn sm-btn--secondary" style={{ marginTop: 8 }}>
+              Back to the start
+            </a>
+          )}
+          <RinkBackground fixed />
+        </main>
       )}
     </RoomContext.Provider>
   )

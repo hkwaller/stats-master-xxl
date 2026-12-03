@@ -1,112 +1,96 @@
+import { useId } from 'react'
 import type { Jersey as JerseyData, JerseyPattern } from '@/types/game'
+import { toCurrentPalette } from '@/lib/jersey'
 
-const INK = '#14213d'
-
-// A hockey sweater laid flat, back view: boxy body, long sleeves to the wrist.
-const BODY =
-  'M44 6 L12 16 L1 88 L21 93 L31 48 L31 123 L89 123 L89 48 L99 93 L119 88 L108 16 L76 6 Q60 13 44 6 Z'
-const COLLAR = 'M44 6 Q60 13 76 6 L74 11 Q60 19 46 11 Z'
-const YOKE = 'M44 6 L12 16 L8.94 36 L111.06 36 L108 16 L76 6 Q60 13 44 6 Z'
-const SLEEVE_A = ['5.18,60.64 26.98,66.09 25.72,71.76 4.3,66.4', '114.82,60.64 93.02,66.09 94.28,71.76 115.7,66.4']
-const SLEEVE_B = ['3.64,70.72 24.78,76 23.99,79.55 3.09,74.32', '116.36,70.72 95.22,76 96.01,79.55 116.91,74.32']
+// Center Ice sweater (design system "Sweater"): a long-sleeved hockey sweater in a
+// 100 × 100 box, pattern clipped to the body, trim cuffs and collar, the number on
+// the chest in trim with a body-coloured outline so it reads on any pattern.
+const BODY = 'M34 8 L44 5 Q50 11 56 5 L66 8 Q83 13 97 60 L84 66 L74 36 L74 96 L26 96 L26 36 L16 66 L3 60 Q17 13 34 8 Z'
 
 function Pattern({ pattern, trim }: { pattern: JerseyPattern; trim: string }) {
   switch (pattern) {
-    case 'yoke':
-      return <path d={YOKE} fill={trim} />
     case 'hoops':
       return (
-        <g fill={trim}>
-          {SLEEVE_A.map((p) => (
-            <polygon key={p} points={p} />
-          ))}
-          <rect x={31} y={104} width={58} height={9} />
-        </g>
+        <>
+          <rect x="0" y="64" width="100" height="7" />
+          <rect x="0" y="76" width="100" height="4" />
+          <rect x="0" y="85" width="100" height="7" />
+          <rect x="0" y="30" width="100" height="5" />
+          <path d="M74 52 L97 40 M26 52 L3 40" fill="none" stroke={trim} strokeWidth="4" />
+        </>
       )
+    case 'yoke':
+      return <path d="M0 0 H100 V26 Q50 34 0 26 Z" />
     case 'sleeves':
-      return (
-        <g fill={trim}>
-          {[...SLEEVE_A, ...SLEEVE_B].map((p) => (
-            <polygon key={p} points={p} />
-          ))}
-          <rect x={31} y={106} width={58} height={3} />
-          <rect x={31} y={113} width={58} height={3} />
-        </g>
-      )
+      return <path d="M75 59 L98 47 M72 52 L95 40 M25 59 L2 47 M28 52 L5 40" fill="none" stroke={trim} strokeWidth="5" />
     case 'sash':
-      return <polygon points="31,60 31,76 89,116 89,100" fill={trim} />
+      return <path d="M22 10 L34 4 L90 100 L76 100 Z" />
     case 'chevron':
-      return <polygon points="31,100 60,111 89,100 89,109 60,120 31,109" fill={trim} />
+      return <path d="M18 58 L50 76 L82 58 L82 66 L50 84 L18 66 Z" />
     default:
       return null
   }
 }
 
 /**
- * A player's sweater, back view, with nickname and number. Below 72px the
- * nameplate drops off and only the number identifies the player.
+ * The player's sweater, shown wherever a player appears. Pass `decorative` when the
+ * name is printed beside it so screen readers don't hear it twice. The sweater
+ * never carries the captain's C, a photo or a logo.
  */
 export function Jersey({
   jersey,
   name,
-  size = 120,
-  showName,
-  className = '',
+  size = 64,
   decorative = false,
 }: {
   jersey: JerseyData
+  /** Used only for the accessible label. */
   name?: string
   size?: number
-  showName?: boolean
-  className?: string
-  /** Set when a visible name sits next to the jersey, so it isn't announced twice. */
   decorative?: boolean
+  /** @deprecated Center Ice sweaters never print the name. */
+  showName?: boolean
 }) {
-  const nameplate = (showName ?? size >= 72) && name ? name.toUpperCase().slice(0, 10) : ''
-  const nameSize = nameplate.length > 6 ? 10 : 12
-  const height = Math.round((size * 128) / 120)
-  const label = `Jersey number ${jersey.number}${name ? `, ${name}` : ''}`
+  const clipId = useId()
+  const { body, trim, number, pattern } = toCurrentPalette(jersey)
+  const label = `${name ? `${name}, ` : ''}sweater number ${number}, ${pattern}`
 
   return (
     <svg
+      viewBox="0 0 100 100"
       width={size}
-      height={height}
-      viewBox="0 0 120 128"
-      className={`shrink-0 ${className}`}
-      role={decorative ? undefined : 'img'}
-      aria-label={decorative ? undefined : label}
-      aria-hidden={decorative || undefined}
+      height={size}
+      style={{ flexShrink: 0, display: 'block' }}
+      {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': label })}
     >
-      <path d={BODY} fill={jersey.body} />
-      <Pattern pattern={jersey.pattern} trim={jersey.trim} />
-      <path d={COLLAR} fill={jersey.trim} stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />
-      <path d={BODY} fill="none" stroke={INK} strokeWidth={size < 48 ? 5 : 3} strokeLinejoin="round" />
-      {nameplate && (
-        <text
-          x={60}
-          y={55}
-          textAnchor="middle"
-          fontFamily="var(--font-display), Anton, sans-serif"
-          fontSize={nameSize}
-          letterSpacing={0.6}
-          fill={INK}
-        >
-          {nameplate}
-        </text>
-      )}
+      <defs>
+        <clipPath id={clipId}>
+          <path d={BODY} />
+        </clipPath>
+      </defs>
+      <path d={BODY} fill={body} />
+      <g clipPath={`url(#${clipId})`} fill={trim}>
+        <Pattern pattern={pattern} trim={trim} />
+      </g>
+      <path d="M97 60 L84 66 M3 60 L16 66" stroke={trim} strokeWidth="6" />
+      <path d="M44 5 Q50 11 56 5" fill="none" stroke={trim} strokeWidth="3.5" strokeLinecap="round" />
+      <path d={BODY} fill="none" stroke="rgba(120,138,156,0.55)" strokeWidth="1.5" strokeLinejoin="round" />
       <text
-        x={60}
-        y={nameplate ? 99 : 96}
+        x="50"
+        y="57"
         textAnchor="middle"
-        fontFamily="var(--font-display), Anton, sans-serif"
-        fontSize={nameplate ? 40 : 52}
-        fill={INK}
-        stroke={jersey.trim}
-        strokeWidth={size < 48 ? 2 : 1.2}
+        fontFamily="var(--font-display), 'Barlow Condensed', sans-serif"
+        fontWeight="800"
+        fontSize="30"
+        fill={trim}
+        stroke={body}
+        strokeWidth="3"
         paintOrder="stroke"
       >
-        {jersey.number}
+        {number}
       </text>
     </svg>
   )
 }
+
+export { Jersey as Sweater }

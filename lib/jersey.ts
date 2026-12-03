@@ -9,36 +9,56 @@ export const JERSEY_PATTERNS: readonly { id: JerseyPattern; label: string }[] = 
   { id: 'chevron', label: 'Chevron' },
 ]
 
-/** Body colours. All are light enough to carry the ink number. */
-export const JERSEY_BODIES: readonly { hex: string; label: string }[] = [
-  { hex: '#FF7A1A', label: 'Tangerine' },
-  { hex: '#2BC48A', label: 'Mint' },
-  { hex: '#FF6FA8', label: 'Pink' },
-  { hex: '#FFD84D', label: 'Lemon' },
-  { hex: '#A48BFF', label: 'Violet' },
-  { hex: '#5EC8FF', label: 'Sky' },
-  { hex: '#FF8E7A', label: 'Coral' },
-  { hex: '#B6E43C', label: 'Lime' },
+/** Center Ice sweater colours: one palette for body and trim (trim never equals body). */
+export const JERSEY_COLOURS: readonly { hex: string; label: string }[] = [
+  { hex: '#E8333A', label: 'Red' },
+  { hex: '#2F6FE4', label: 'Blue' },
+  { hex: '#0A1622', label: 'Navy' },
+  { hex: '#FFFFFF', label: 'White' },
+  { hex: '#F2C14E', label: 'Gold' },
+  { hex: '#F28C28', label: 'Orange' },
+  { hex: '#1E7F6E', label: 'Green' },
+  { hex: '#6B4FD8', label: 'Purple' },
+  { hex: '#C7D3DE', label: 'Silver' },
 ]
+export const JERSEY_BODIES = JERSEY_COLOURS
+export const JERSEY_TRIMS = JERSEY_COLOURS
 
-/** Trim colours paint the pattern, the collar and the edge of the number. */
-export const JERSEY_TRIMS: readonly { hex: string; label: string; dark: boolean }[] = [
-  { hex: '#FFFFFF', label: 'White', dark: false },
-  { hex: '#14213D', label: 'Ink', dark: true },
-  { hex: '#2357FF', label: 'Cobalt', dark: true },
-  { hex: '#FFD84D', label: 'Lemon', dark: false },
-  { hex: '#FF7A1A', label: 'Tangerine', dark: false },
-  { hex: '#2BC48A', label: 'Mint', dark: false },
-  { hex: '#FF6FA8', label: 'Pink', dark: false },
-  { hex: '#5EC8FF', label: 'Sky', dark: false },
-]
+/**
+ * Cards on Ice colours, still accepted so rooms and saved sweaters from before the
+ * redesign stay valid. `legacyJerseyColour` maps each to its Center Ice neighbour.
+ */
+const LEGACY_COLOURS: Record<string, string> = {
+  '#FF7A1A': '#F28C28',
+  '#2BC48A': '#1E7F6E',
+  '#FF6FA8': '#E8333A',
+  '#FFD84D': '#F2C14E',
+  '#A48BFF': '#6B4FD8',
+  '#5EC8FF': '#2F6FE4',
+  '#FF8E7A': '#E8333A',
+  '#B6E43C': '#F2C14E',
+  '#14213D': '#0A1622',
+  '#2357FF': '#2F6FE4',
+}
+
+const COLOUR_HEXES = JERSEY_COLOURS.map((c) => c.hex)
+const ACCEPTED_HEXES = [...COLOUR_HEXES, ...Object.keys(LEGACY_COLOURS)] as [string, ...string[]]
 
 export const JERSEY_PATTERN_IDS = JERSEY_PATTERNS.map((p) => p.id) as [
   JerseyPattern,
   ...JerseyPattern[],
 ]
-export const JERSEY_BODY_HEXES = JERSEY_BODIES.map((c) => c.hex) as [string, ...string[]]
-export const JERSEY_TRIM_HEXES = JERSEY_TRIMS.map((c) => c.hex) as [string, ...string[]]
+/** Every colour the room server accepts (current palette plus legacy). */
+export const JERSEY_BODY_HEXES = ACCEPTED_HEXES
+export const JERSEY_TRIM_HEXES = ACCEPTED_HEXES
+
+/** A saved or legacy sweater moved onto the Center Ice palette. */
+export function toCurrentPalette(j: Jersey): Jersey {
+  const body = LEGACY_COLOURS[j.body] ?? j.body
+  let trim = LEGACY_COLOURS[j.trim] ?? j.trim
+  if (trim === body) trim = body === '#FFFFFF' ? '#0A1622' : '#FFFFFF'
+  return { ...j, body, trim }
+}
 
 export const JERSEY_NUMBER_MIN = 1
 export const JERSEY_NUMBER_MAX = 99
@@ -69,9 +89,10 @@ export function nextFreeNumber(start: number, taken: ReadonlySet<number>, direct
 /** A stable starter sweater for a player id, avoiding numbers already in the room. */
 export function defaultJersey(seed: string, taken: ReadonlySet<number> = new Set()): Jersey {
   const h = hash(seed)
-  const body = JERSEY_BODIES[h % JERSEY_BODIES.length].hex
+  const body = JERSEY_COLOURS[h % JERSEY_COLOURS.length].hex
   const pattern = JERSEY_PATTERNS[(h >>> 4) % JERSEY_PATTERNS.length].id
-  const trim = body === '#FFD84D' || body === '#B6E43C' ? '#14213D' : '#FFFFFF'
+  const light = body === '#FFFFFF' || body === '#F2C14E' || body === '#C7D3DE'
+  const trim = light ? '#0A1622' : '#FFFFFF'
   const start = ((h >>> 8) % JERSEY_NUMBER_MAX) + JERSEY_NUMBER_MIN
   return { pattern, body, trim, number: nextFreeNumber(start, taken) }
 }
@@ -97,5 +118,5 @@ export function takenNumbers(players: readonly Player[], exceptId?: string): Set
 
 /** The sweater to draw for a player; older rooms without one get a stable default. */
 export function jerseyFor(player: Pick<Player, 'id' | 'jersey'>): Jersey {
-  return player.jersey ?? defaultJersey(player.id)
+  return toCurrentPalette(player.jersey ?? defaultJersey(player.id))
 }

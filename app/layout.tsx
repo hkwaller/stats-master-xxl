@@ -1,28 +1,20 @@
 import type { Metadata, Viewport } from 'next'
-import { Anton, DM_Sans, Space_Mono } from 'next/font/google'
+import { Barlow_Condensed, Inter } from 'next/font/google'
 import './globals.css'
 import { ClerkProvider } from '@clerk/nextjs'
 import { Providers } from './providers'
 
-/** Cards on Ice: Anton for names and headings, DM Sans for prose, Space Mono for stat lines. */
-const anton = Anton({
-  weight: ['400'],
+/** Center Ice: Barlow Condensed for anything read from the sofa, Inter for running text and tables. */
+const barlow = Barlow_Condensed({
+  weight: ['600', '700', '800'],
   subsets: ['latin'],
-  variable: '--font-anton',
+  variable: '--font-barlow',
   display: 'swap',
 })
 
-const dmSans = DM_Sans({
-  weight: ['400', '500', '600', '700'],
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-dm-sans',
-  display: 'swap',
-})
-
-const spaceMono = Space_Mono({
-  weight: ['400', '700'],
-  subsets: ['latin'],
-  variable: '--font-space-mono',
+  variable: '--font-inter',
   display: 'swap',
 })
 
@@ -99,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${dmSans.variable} ${spaceMono.variable}`}
+      className={`${barlow.variable} ${inter.variable}`}
     >
       <body>
         <script
@@ -109,37 +101,37 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ClerkProvider
           appearance={{
             variables: {
-              colorPrimary: 'var(--color-cobalt)',
-              colorForeground: 'var(--color-ink)',
-              colorMutedForeground: 'var(--color-ink-2)',
-              colorBackground: 'var(--color-ice-0)',
-              colorInput: 'var(--color-ice-0)',
-              colorInputForeground: 'var(--color-ink)',
-              colorDanger: 'var(--color-alarm)',
-              borderRadius: '14px',
+              colorPrimary: '#e8333a',
+              colorForeground: '#0a1622',
+              colorMutedForeground: '#4d6274',
+              colorBackground: '#ffffff',
+              colorInput: '#ffffff',
+              colorInputForeground: '#0a1622',
+              colorDanger: '#c21f2a',
+              borderRadius: '12px',
               fontFamily: 'var(--font-body)',
             },
             elements: {
-              cardBox: { borderRadius: 18, border: '3px solid var(--color-ink)', boxShadow: '6px 6px 0 var(--color-ink)' },
+              cardBox: { borderRadius: 18, border: '1px solid #c3d0db', boxShadow: 'none' },
               card: { boxShadow: 'none' },
               headerTitle: {
                 fontFamily: 'var(--font-display)',
                 fontSize: '2rem',
-                fontWeight: 400,
+                fontWeight: 800,
                 textTransform: 'uppercase',
               },
               formFieldInput: { minHeight: '44px' },
               formButtonPrimary: {
-                minHeight: '44px',
-                borderRadius: 999,
+                minHeight: '52px',
+                borderRadius: 14,
                 fontFamily: 'var(--font-display)',
-                fontWeight: 400,
-                fontSize: '1.05rem',
-                letterSpacing: '0.03em',
+                fontWeight: 800,
+                fontSize: '1.3rem',
+                letterSpacing: '0.02em',
                 textTransform: 'uppercase',
               },
-              footer: { background: 'var(--color-ice-1)' },
-              footerActionLink: { fontWeight: 700 },
+              footer: { background: '#f2f6f9' },
+              footerActionLink: { fontWeight: 700, color: '#1f5fd0' },
             },
           }}
         >

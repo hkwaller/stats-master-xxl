@@ -23,19 +23,19 @@ export function YesterdayAnswer({ question, dateKey }: { question: Question; dat
     { label: 'Games played', abbr: 'GP', value: question.gamesPlayed },
     { label: 'Goals', abbr: 'G', value: question.goals },
     { label: 'Assists', abbr: 'A', value: question.assists },
-    { label: 'Points', abbr: 'PTS', value: question.points },
     { label: 'Penalty minutes', abbr: 'PIM', value: question.penaltyMinutes },
+    { label: 'Points', abbr: 'PTS', value: question.points },
   ]
   const choices = question.choices ?? []
 
   return (
-    <section className="daily-copy" aria-labelledby="daily-yesterday-heading">
+    <section aria-labelledby="daily-yesterday-heading">
       <h2 id="daily-yesterday-heading">Yesterday&apos;s answer</h2>
       <p>
         The daily challenge for {date} ({TIER_LABEL[question.difficulty]} tier) showed this stat
         line:
       </p>
-      <table className="daily-statline">
+      <table className="sm-daily-line">
         <thead>
           <tr>
             {stats.map((s) => (
@@ -56,7 +56,7 @@ export function YesterdayAnswer({ question, dateKey }: { question: Question; dat
       {choices.length > 0 && <p>The four names were {listFormat(choices)}.</p>}
       <p>
         <strong>The answer was {name}</strong>, playing for {question.teamNames} in the{' '}
-        {question.season} season ({positionLabel(question.positionCode)}). {name} put up{' '}
+        {question.season.replace('-', '–')} season ({positionLabel(question.positionCode)}). {name} put up{' '}
         {question.goals} goals and {question.assists} assists for {question.points} points in{' '}
         {question.gamesPlayed} games.
       </p>

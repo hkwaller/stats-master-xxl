@@ -20,6 +20,10 @@
     "pts": 1798
   },
   {
+    "name": "Sidney Crosby",
+    "pts": 1761
+  },
+  {
     "name": "Steve Yzerman",
     "pts": 1755
   },
@@ -28,16 +32,12 @@
     "pts": 1714
   },
   {
-    "name": "Sidney Crosby",
+    "name": "Alex Ovechkin",
     "pts": 1687
   },
   {
     "name": "Marcel Dionne",
     "pts": 1679
-  },
-  {
-    "name": "Alex Ovechkin",
-    "pts": 1623
   },
   {
     "name": "Joe Sakic",
@@ -88,6 +88,14 @@
     "pts": 1409
   },
   {
+    "name": "Evgeni Malkin",
+    "pts": 1407
+  },
+  {
+    "name": "Patrick Kane",
+    "pts": 1400
+  },
+  {
     "name": "Jari Kurri",
     "pts": 1398
   },
@@ -120,14 +128,6 @@
     "pts": 1349
   },
   {
-    "name": "Evgeni Malkin",
-    "pts": 1346
-  },
-  {
-    "name": "Patrick Kane",
-    "pts": 1343
-  },
-  {
     "name": "Dave Andreychuk",
     "pts": 1338
   },
@@ -148,6 +148,10 @@
     "pts": 1326
   },
   {
+    "name": "Anze Kopitar",
+    "pts": 1316
+  },
+  {
     "name": "Jarome Iginla",
     "pts": 1300
   },
@@ -156,16 +160,16 @@
     "pts": 1281
   },
   {
-    "name": "Anze Kopitar",
-    "pts": 1278
-  },
-  {
     "name": "Al MacInnis",
     "pts": 1274
   },
   {
     "name": "Jean Ratelle",
     "pts": 1267
+  },
+  {
+    "name": "Steven Stamkos",
+    "pts": 1256
   },
   {
     "name": "Peter Stastny",
@@ -184,12 +188,20 @@
     "pts": 1221
   },
   {
+    "name": "Connor McDavid",
+    "pts": 1220
+  },
+  {
     "name": "Jean Beliveau",
     "pts": 1219
   },
   {
     "name": "Jeremy Roenick",
     "pts": 1216
+  },
+  {
+    "name": "Claude Giroux",
+    "pts": 1214
   },
   {
     "name": "Bobby Clarke",
@@ -208,8 +220,8 @@
     "pts": 1197
   },
   {
-    "name": "Steven Stamkos",
-    "pts": 1190
+    "name": "John Tavares",
+    "pts": 1185
   },
   {
     "name": "Rod Brind'Amour",
@@ -240,6 +252,10 @@
     "pts": 1142
   },
   {
+    "name": "Nathan MacKinnon",
+    "pts": 1142
+  },
+  {
     "name": "Marian Hossa",
     "pts": 1134
   },
@@ -256,16 +272,12 @@
     "pts": 1126
   },
   {
+    "name": "Nikita Kucherov",
+    "pts": 1124
+  },
+  {
     "name": "Darryl Sittler",
     "pts": 1121
-  },
-  {
-    "name": "Claude Giroux",
-    "pts": 1116
-  },
-  {
-    "name": "John Tavares",
-    "pts": 1114
   },
   {
     "name": "Joe Pavelski",
@@ -288,10 +300,6 @@
     "pts": 1085
   },
   {
-    "name": "Connor McDavid",
-    "pts": 1082
-  },
-  {
     "name": "Henrik Sedin",
     "pts": 1070
   },
@@ -312,6 +320,10 @@
     "pts": 1062
   },
   {
+    "name": "Leon Draisaitl",
+    "pts": 1053
+  },
+  {
     "name": "Denis Potvin",
     "pts": 1052
   },
@@ -330,6 +342,10 @@
   {
     "name": "Bobby Smith",
     "pts": 1036
+  },
+  {
+    "name": "Brad Marchand",
+    "pts": 1034
   },
   {
     "name": "Scott Stevens",
@@ -388,10 +404,6 @@
     "pts": 1016
   },
   {
-    "name": "Nathan MacKinnon",
-    "pts": 1015
-  },
-  {
     "name": "Steve Larmer",
     "pts": 1012
   },
@@ -408,8 +420,12 @@
     "pts": 1000
   },
   {
-    "name": "Nikita Kucherov",
-    "pts": 994
+    "name": "Corey Perry",
+    "pts": 997
+  },
+  {
+    "name": "Jamie Benn",
+    "pts": 992
   },
   {
     "name": "Paul Kariya",
@@ -426,10 +442,6 @@
   {
     "name": "Brad Richards",
     "pts": 983
-  },
-  {
-    "name": "Brad Marchand",
-    "pts": 980
   },
   {
     "name": "Andy Bathgate",
@@ -452,20 +464,12 @@
     "pts": 960
   },
   {
-    "name": "Corey Perry",
-    "pts": 960
-  },
-  {
     "name": "Larry Robinson",
     "pts": 958
   },
   {
-    "name": "Jamie Benn",
-    "pts": 956
-  },
-  {
-    "name": "Leon Draisaitl",
-    "pts": 956
+    "name": "Artemi Panarin",
+    "pts": 954
   },
   {
     "name": "Rick Tocchet",
@@ -484,6 +488,10 @@
     "pts": 948
   },
   {
+    "name": "Brent Burns",
+    "pts": 945
+  },
+  {
     "name": "Blake Wheeler",
     "pts": 943
   },
@@ -496,7 +504,15 @@
     "pts": 936
   },
   {
+    "name": "Erik Karlsson",
+    "pts": 936
+  },
+  {
     "name": "Steve Thomas",
+    "pts": 933
+  },
+  {
+    "name": "David Pastrnak",
     "pts": 933
   },
   {
@@ -512,8 +528,16 @@
     "pts": 915
   },
   {
-    "name": "Brent Burns",
-    "pts": 910
+    "name": "Jonathan Toews",
+    "pts": 912
+  },
+  {
+    "name": "Mark Scheifele",
+    "pts": 907
+  },
+  {
+    "name": "Ryan O'Reilly",
+    "pts": 898
   },
   {
     "name": "Brad Park",
@@ -540,10 +564,6 @@
     "pts": 883
   },
   {
-    "name": "Jonathan Toews",
-    "pts": 883
-  },
-  {
     "name": "Owen Nolan",
     "pts": 881
   },
@@ -554,14 +574,6 @@
   {
     "name": "Ilya Kovalchuk",
     "pts": 876
-  },
-  {
-    "name": "Erik Karlsson",
-    "pts": 870
-  },
-  {
-    "name": "Artemi Panarin",
-    "pts": 870
   },
   {
     "name": "Cliff Ronning",
@@ -616,6 +628,10 @@
     "pts": 856
   },
   {
+    "name": "Matt Duchene",
+    "pts": 854
+  },
+  {
     "name": "Ted Lindsay",
     "pts": 851
   },
@@ -656,12 +672,12 @@
     "pts": 835
   },
   {
-    "name": "David Pastrnak",
-    "pts": 833
-  },
-  {
     "name": "Saku Koivu",
     "pts": 832
+  },
+  {
+    "name": "Tyler Seguin",
+    "pts": 828
   },
   {
     "name": "John Ogrodnick",
@@ -670,10 +686,6 @@
   {
     "name": "Doug Wilson",
     "pts": 827
-  },
-  {
-    "name": "Ryan O'Reilly",
-    "pts": 824
   },
   {
     "name": "Red Kelly",
@@ -690,6 +702,14 @@
   {
     "name": "Paul Stastny",
     "pts": 822
+  },
+  {
+    "name": "John Carlson",
+    "pts": 822
+  },
+  {
+    "name": "Mitch Marner",
+    "pts": 821
   },
   {
     "name": "John LeClair",
@@ -728,7 +748,7 @@
     "pts": 811
   },
   {
-    "name": "Tyler Seguin",
+    "name": "Victor Hedman",
     "pts": 811
   },
   {
@@ -736,11 +756,11 @@
     "pts": 809
   },
   {
-    "name": "Matt Duchene",
-    "pts": 809
+    "name": "Ken Linseman",
+    "pts": 807
   },
   {
-    "name": "Ken Linseman",
+    "name": "Jonathan Huberdeau",
     "pts": 807
   },
   {
@@ -756,7 +776,7 @@
     "pts": 804
   },
   {
-    "name": "Mark Scheifele",
+    "name": "Ryan Nugent-Hopkins",
     "pts": 804
   },
   {
@@ -774,10 +794,6 @@
   {
     "name": "Justin Williams",
     "pts": 797
-  },
-  {
-    "name": "Victor Hedman",
-    "pts": 794
   },
   {
     "name": "Mike Ribeiro",
@@ -800,6 +816,10 @@
     "pts": 787
   },
   {
+    "name": "Taylor Hall",
+    "pts": 787
+  },
+  {
     "name": "Claude Lemieux",
     "pts": 786
   },
@@ -816,11 +836,15 @@
     "pts": 785
   },
   {
-    "name": "Jonathan Huberdeau",
-    "pts": 782
+    "name": "Jordan Eberle",
+    "pts": 783
   },
   {
     "name": "Aleksander Barkov",
+    "pts": 782
+  },
+  {
+    "name": "Mikko Rantanen",
     "pts": 782
   },
   {
@@ -828,11 +852,31 @@
     "pts": 781
   },
   {
+    "name": "Mika Zibanejad",
+    "pts": 781
+  },
+  {
+    "name": "Auston Matthews",
+    "pts": 780
+  },
+  {
     "name": "Pavel Bure",
     "pts": 779
   },
   {
+    "name": "Kris Letang",
+    "pts": 779
+  },
+  {
+    "name": "Roman Josi",
+    "pts": 779
+  },
+  {
     "name": "Bobby Holik",
+    "pts": 776
+  },
+  {
+    "name": "David Perron",
     "pts": 776
   },
   {
@@ -860,6 +904,10 @@
     "pts": 768
   },
   {
+    "name": "J.T. Miller",
+    "pts": 768
+  },
+  {
     "name": "Rick Kehoe",
     "pts": 767
   },
@@ -880,11 +928,15 @@
     "pts": 763
   },
   {
-    "name": "John Carlson",
-    "pts": 762
+    "name": "Kevin Dineen",
+    "pts": 760
   },
   {
-    "name": "Kevin Dineen",
+    "name": "Nazem Kadri",
+    "pts": 760
+  },
+  {
+    "name": "Mark Stone",
     "pts": 760
   },
   {
@@ -904,6 +956,10 @@
     "pts": 756
   },
   {
+    "name": "Filip Forsberg",
+    "pts": 756
+  },
+  {
     "name": "Steve Duchesne",
     "pts": 752
   },
@@ -916,20 +972,16 @@
     "pts": 750
   },
   {
-    "name": "David Perron",
-    "pts": 748
-  },
-  {
-    "name": "Ryan Nugent-Hopkins",
-    "pts": 748
-  },
-  {
     "name": "Steve Sullivan",
     "pts": 747
   },
   {
-    "name": "Kris Letang",
-    "pts": 745
+    "name": "Jordan Staal",
+    "pts": 747
+  },
+  {
+    "name": "Mats Zuccarello",
+    "pts": 744
   },
   {
     "name": "Greg Adams",
@@ -952,19 +1004,11 @@
     "pts": 742
   },
   {
-    "name": "Mitch Marner",
-    "pts": 741
-  },
-  {
     "name": "Scott Niedermayer",
     "pts": 740
   },
   {
     "name": "Eddie Olczyk",
-    "pts": 739
-  },
-  {
-    "name": "Taylor Hall",
     "pts": 739
   },
   {
@@ -982,6 +1026,10 @@
   {
     "name": "Miroslav Satan",
     "pts": 735
+  },
+  {
+    "name": "James van Riemsdyk",
+    "pts": 734
   },
   {
     "name": "Andrew Brunette",
@@ -1008,15 +1056,7 @@
     "pts": 728
   },
   {
-    "name": "Jordan Eberle",
-    "pts": 728
-  },
-  {
     "name": "Cory Stillman",
-    "pts": 727
-  },
-  {
-    "name": "Auston Matthews",
     "pts": 727
   },
   {
@@ -1032,7 +1072,7 @@
     "pts": 724
   },
   {
-    "name": "Roman Josi",
+    "name": "Brayden Schenn",
     "pts": 724
   },
   {
@@ -1064,10 +1104,6 @@
     "pts": 717
   },
   {
-    "name": "J.T. Miller",
-    "pts": 715
-  },
-  {
     "name": "George Armstrong",
     "pts": 713
   },
@@ -1080,6 +1116,10 @@
     "pts": 712
   },
   {
+    "name": "Jeff Skinner",
+    "pts": 712
+  },
+  {
     "name": "Charlie Simmer",
     "pts": 711
   },
@@ -1088,12 +1128,16 @@
     "pts": 711
   },
   {
-    "name": "Jordan Staal",
+    "name": "Sebastian Aho",
     "pts": 711
   },
   {
-    "name": "Nazem Kadri",
-    "pts": 710
+    "name": "Drew Doughty",
+    "pts": 709
+  },
+  {
+    "name": "Vladimir Tarasenko",
+    "pts": 709
   },
   {
     "name": "Scott Hartnell",
@@ -1108,23 +1152,11 @@
     "pts": 706
   },
   {
-    "name": "Mikko Rantanen",
-    "pts": 705
-  },
-  {
     "name": "Bobby Rousseau",
     "pts": 703
   },
   {
     "name": "Robert Lang",
-    "pts": 703
-  },
-  {
-    "name": "James van Riemsdyk",
-    "pts": 703
-  },
-  {
-    "name": "Mika Zibanejad",
     "pts": 703
   },
   {
@@ -1140,11 +1172,11 @@
     "pts": 701
   },
   {
-    "name": "Jeff Skinner",
-    "pts": 699
+    "name": "Chris Pronger",
+    "pts": 698
   },
   {
-    "name": "Chris Pronger",
+    "name": "Jack Eichel",
     "pts": 698
   },
   {
@@ -1164,8 +1196,8 @@
     "pts": 693
   },
   {
-    "name": "Mats Zuccarello",
-    "pts": 690
+    "name": "William Nylander",
+    "pts": 691
   },
   {
     "name": "Mike Foligno",
@@ -1180,14 +1212,6 @@
     "pts": 687
   },
   {
-    "name": "Mark Stone",
-    "pts": 687
-  },
-  {
-    "name": "Drew Doughty",
-    "pts": 686
-  },
-  {
     "name": "Danny Gare",
     "pts": 685
   },
@@ -1196,12 +1220,8 @@
     "pts": 685
   },
   {
-    "name": "Brayden Schenn",
+    "name": "Brayden Point",
     "pts": 685
-  },
-  {
-    "name": "Filip Forsberg",
-    "pts": 681
   },
   {
     "name": "Don Lever",
@@ -1209,6 +1229,10 @@
   },
   {
     "name": "Zdeno Chara",
+    "pts": 680
+  },
+  {
+    "name": "Sam Reinhart",
     "pts": 680
   },
   {
@@ -1244,6 +1268,10 @@
     "pts": 674
   },
   {
+    "name": "Kyle Connor",
+    "pts": 674
+  },
+  {
     "name": "Paul MacLean",
     "pts": 673
   },
@@ -1256,6 +1284,10 @@
     "pts": 671
   },
   {
+    "name": "Matthew Tkachuk",
+    "pts": 670
+  },
+  {
     "name": "Martin Rucinsky",
     "pts": 667
   },
@@ -1264,12 +1296,12 @@
     "pts": 666
   },
   {
-    "name": "Guy Carbonneau",
-    "pts": 663
+    "name": "Dylan Larkin",
+    "pts": 666
   },
   {
-    "name": "Vladimir Tarasenko",
-    "pts": 662
+    "name": "Guy Carbonneau",
+    "pts": 663
   },
   {
     "name": "Martin Gelinas",
@@ -1298,6 +1330,10 @@
   {
     "name": "Cam Neely",
     "pts": 653
+  },
+  {
+    "name": "Elias Lindholm",
+    "pts": 652
   },
   {
     "name": "Bryan Smolinski",
@@ -1332,6 +1368,10 @@
     "pts": 643
   },
   {
+    "name": "Mikael Granlund",
+    "pts": 643
+  },
+  {
     "name": "Randy Carlyle",
     "pts": 642
   },
@@ -1360,23 +1400,23 @@
     "pts": 636
   },
   {
-    "name": "Matthew Tkachuk",
-    "pts": 636
-  },
-  {
-    "name": "Brayden Point",
-    "pts": 635
-  },
-  {
     "name": "Mats Naslund",
     "pts": 634
+  },
+  {
+    "name": "Chris Kreider",
+    "pts": 632
   },
   {
     "name": "John Anderson",
     "pts": 631
   },
   {
-    "name": "Sebastian Aho",
+    "name": "Vincent Trocheck",
+    "pts": 631
+  },
+  {
+    "name": "Sean Monahan",
     "pts": 631
   },
   {
@@ -1393,6 +1433,10 @@
   },
   {
     "name": "Jozef Stumpel",
+    "pts": 626
+  },
+  {
+    "name": "Brock Nelson",
     "pts": 626
   },
   {
@@ -1420,6 +1464,10 @@
     "pts": 622
   },
   {
+    "name": "Jonathan Marchessault",
+    "pts": 621
+  },
+  {
     "name": "Ron Duguay",
     "pts": 620
   },
@@ -1440,15 +1488,15 @@
     "pts": 619
   },
   {
-    "name": "Sam Reinhart",
-    "pts": 619
-  },
-  {
     "name": "Daymond Langkow",
     "pts": 618
   },
   {
     "name": "David Legwand",
+    "pts": 618
+  },
+  {
+    "name": "Bo Horvat",
     "pts": 618
   },
   {
@@ -1476,7 +1524,11 @@
     "pts": 612
   },
   {
-    "name": "William Nylander",
+    "name": "Nick Foligno",
+    "pts": 612
+  },
+  {
+    "name": "Marcus Johansson",
     "pts": 612
   },
   {
@@ -1496,11 +1548,11 @@
     "pts": 608
   },
   {
-    "name": "Jack Eichel",
-    "pts": 608
+    "name": "Dickie Moore",
+    "pts": 607
   },
   {
-    "name": "Dickie Moore",
+    "name": "Tomas Hertl",
     "pts": 607
   },
   {
@@ -1516,12 +1568,16 @@
     "pts": 606
   },
   {
-    "name": "Mike Ricci",
-    "pts": 605
+    "name": "Mikael Backlund",
+    "pts": 606
   },
   {
-    "name": "Elias Lindholm",
-    "pts": 604
+    "name": "Gabriel Landeskog",
+    "pts": 606
+  },
+  {
+    "name": "Mike Ricci",
+    "pts": 605
   },
   {
     "name": "Bert Olmstead",
@@ -1529,10 +1585,6 @@
   },
   {
     "name": "Dan Boyle",
-    "pts": 602
-  },
-  {
-    "name": "Mikael Granlund",
     "pts": 602
   },
   {
@@ -1544,6 +1596,10 @@
     "pts": 601
   },
   {
+    "name": "Evander Kane",
+    "pts": 601
+  },
+  {
     "name": "Garry Galley",
     "pts": 600
   },
@@ -1552,15 +1608,7 @@
     "pts": 599
   },
   {
-    "name": "Dylan Larkin",
-    "pts": 599
-  },
-  {
     "name": "Stu Barnes",
-    "pts": 597
-  },
-  {
-    "name": "Nick Foligno",
     "pts": 597
   },
   {
@@ -1568,7 +1616,11 @@
     "pts": 596
   },
   {
-    "name": "Sean Monahan",
+    "name": "Clayton Keller",
+    "pts": 596
+  },
+  {
+    "name": "Alex DeBrincat",
     "pts": 595
   },
   {
@@ -1588,8 +1640,12 @@
     "pts": 591
   },
   {
-    "name": "Jonathan Marchessault",
-    "pts": 590
+    "name": "Nikolaj Ehlers",
+    "pts": 591
+  },
+  {
+    "name": "Jesper Bratt",
+    "pts": 591
   },
   {
     "name": "Donnie Marshall",
@@ -1624,6 +1680,10 @@
     "pts": 586
   },
   {
+    "name": "Jake Guentzel",
+    "pts": 586
+  },
+  {
     "name": "Jeff Brown",
     "pts": 584
   },
@@ -1652,14 +1712,6 @@
     "pts": 582
   },
   {
-    "name": "Chris Kreider",
-    "pts": 582
-  },
-  {
-    "name": "Kyle Connor",
-    "pts": 582
-  },
-  {
     "name": "Tom Fergus",
     "pts": 581
   },
@@ -1672,15 +1724,19 @@
     "pts": 580
   },
   {
+    "name": "Charlie Coyle",
+    "pts": 580
+  },
+  {
+    "name": "Sean Couturier",
+    "pts": 579
+  },
+  {
     "name": "Patric Hornqvist",
     "pts": 578
   },
   {
     "name": "Ryan Johansen",
-    "pts": 578
-  },
-  {
-    "name": "Vincent Trocheck",
     "pts": 578
   },
   {
@@ -1740,16 +1796,16 @@
     "pts": 572
   },
   {
+    "name": "Alex Killorn",
+    "pts": 572
+  },
+  {
+    "name": "Adam Henrique",
+    "pts": 572
+  },
+  {
     "name": "Sergei Samsonov",
     "pts": 571
-  },
-  {
-    "name": "Gabriel Landeskog",
-    "pts": 571
-  },
-  {
-    "name": "Evander Kane",
-    "pts": 570
   },
   {
     "name": "Mike Krushelnyski",
@@ -1770,6 +1826,10 @@
   {
     "name": "Chris Gratton",
     "pts": 568
+  },
+  {
+    "name": "Rickard Rakell",
+    "pts": 567
   },
   {
     "name": "Ross Lonsberry",
@@ -1804,14 +1864,6 @@
     "pts": 563
   },
   {
-    "name": "Mikael Backlund",
-    "pts": 563
-  },
-  {
-    "name": "Marcus Johansson",
-    "pts": 563
-  },
-  {
     "name": "Joe Murphy",
     "pts": 562
   },
@@ -1825,14 +1877,6 @@
   },
   {
     "name": "David Backes",
-    "pts": 561
-  },
-  {
-    "name": "Brock Nelson",
-    "pts": 561
-  },
-  {
-    "name": "Bo Horvat",
     "pts": 561
   },
   {
@@ -1864,10 +1908,6 @@
     "pts": 557
   },
   {
-    "name": "Adam Henrique",
-    "pts": 557
-  },
-  {
     "name": "Tyson Barrie",
     "pts": 557
   },
@@ -1896,6 +1936,18 @@
     "pts": 553
   },
   {
+    "name": "Jaden Schwartz",
+    "pts": 553
+  },
+  {
+    "name": "Anders Lee",
+    "pts": 552
+  },
+  {
+    "name": "Teuvo Teravainen",
+    "pts": 552
+  },
+  {
     "name": "John Cullen",
     "pts": 550
   },
@@ -1908,7 +1960,7 @@
     "pts": 549
   },
   {
-    "name": "Tomas Hertl",
+    "name": "Morgan Rielly",
     "pts": 549
   },
   {
@@ -1920,6 +1972,10 @@
     "pts": 547
   },
   {
+    "name": "Zach Werenski",
+    "pts": 547
+  },
+  {
     "name": "Martin Erat",
     "pts": 545
   },
@@ -1928,7 +1984,15 @@
     "pts": 545
   },
   {
+    "name": "Kyle Palmieri",
+    "pts": 545
+  },
+  {
     "name": "Max Bentley",
+    "pts": 544
+  },
+  {
+    "name": "Travis Konecny",
     "pts": 544
   },
   {
@@ -1937,10 +2001,6 @@
   },
   {
     "name": "Benoit Hogue",
-    "pts": 543
-  },
-  {
-    "name": "Sean Couturier",
     "pts": 543
   },
   {
@@ -1960,11 +2020,15 @@
     "pts": 540
   },
   {
+    "name": "Dougie Hamilton",
+    "pts": 540
+  },
+  {
     "name": "Don Marcotte",
     "pts": 539
   },
   {
-    "name": "Alex Killorn",
+    "name": "Oliver Ekman-Larsson",
     "pts": 539
   },
   {
@@ -1997,6 +2061,10 @@
   },
   {
     "name": "Kimmo Timonen",
+    "pts": 534
+  },
+  {
+    "name": "Mathew Barzal",
     "pts": 534
   },
   {
@@ -2064,12 +2132,12 @@
     "pts": 528
   },
   {
-    "name": "Kyle Palmieri",
-    "pts": 527
+    "name": "Reilly Smith",
+    "pts": 528
   },
   {
-    "name": "Jaden Schwartz",
-    "pts": 527
+    "name": "Kevin Fiala",
+    "pts": 528
   },
   {
     "name": "Wayne Simmonds",
@@ -2084,8 +2152,8 @@
     "pts": 523
   },
   {
-    "name": "Charlie Coyle",
-    "pts": 522
+    "name": "Cam Fowler",
+    "pts": 523
   },
   {
     "name": "Glen Wesley",
@@ -2096,19 +2164,11 @@
     "pts": 521
   },
   {
-    "name": "Nikolaj Ehlers",
-    "pts": 520
-  },
-  {
-    "name": "Jesper Bratt",
+    "name": "Ondrej Palat",
     "pts": 520
   },
   {
     "name": "Mike Rogers",
-    "pts": 519
-  },
-  {
-    "name": "Rickard Rakell",
     "pts": 519
   },
   {
@@ -2121,10 +2181,6 @@
   },
   {
     "name": "Alexander Semin",
-    "pts": 517
-  },
-  {
-    "name": "Teuvo Teravainen",
     "pts": 517
   },
   {
@@ -2160,10 +2216,6 @@
     "pts": 513
   },
   {
-    "name": "Morgan Rielly",
-    "pts": 513
-  },
-  {
     "name": "Shawn Horcoff",
     "pts": 511
   },
@@ -2173,14 +2225,6 @@
   },
   {
     "name": "Mark Napier",
-    "pts": 510
-  },
-  {
-    "name": "Anders Lee",
-    "pts": 510
-  },
-  {
-    "name": "Alex DeBrincat",
     "pts": 510
   },
   {
@@ -2196,19 +2240,23 @@
     "pts": 508
   },
   {
-    "name": "Clayton Keller",
+    "name": "Elias Pettersson",
     "pts": 508
+  },
+  {
+    "name": "Cale Makar",
+    "pts": 507
   },
   {
     "name": "Alexei Zhitnik",
     "pts": 506
   },
   {
-    "name": "Brad Boyes",
-    "pts": 505
+    "name": "Pavel Buchnevich",
+    "pts": 506
   },
   {
-    "name": "Ondrej Palat",
+    "name": "Brad Boyes",
     "pts": 505
   },
   {
@@ -2222,10 +2270,6 @@
   {
     "name": "Jyrki Lumme",
     "pts": 503
-  },
-  {
-    "name": "Reilly Smith",
-    "pts": 502
   },
   {
     "name": "Tyler Toffoli",
@@ -2244,16 +2288,16 @@
     "pts": 501
   },
   {
-    "name": "Dougie Hamilton",
-    "pts": 501
-  },
-  {
     "name": "Wade Redden",
     "pts": 500
   },
   {
-    "name": "Oliver Ekman-Larsson",
+    "name": "Bryan Rust",
     "pts": 500
+  },
+  {
+    "name": "Nino Niederreiter",
+    "pts": 499
   },
   {
     "name": "Pierre Pilote",
@@ -2264,11 +2308,15 @@
     "pts": 498
   },
   {
-    "name": "Jake Guentzel",
+    "name": "Justin Faulk",
     "pts": 498
   },
   {
     "name": "Radek Bonk",
+    "pts": 497
+  },
+  {
+    "name": "Nick Schmaltz",
     "pts": 497
   },
   {
@@ -2292,16 +2340,16 @@
     "pts": 495
   },
   {
+    "name": "Zach Hyman",
+    "pts": 495
+  },
+  {
     "name": "Keith Crowder",
     "pts": 494
   },
   {
     "name": "Dion Phaneuf",
     "pts": 494
-  },
-  {
-    "name": "Cam Fowler",
-    "pts": 493
   },
   {
     "name": "Tony Granato",
@@ -2313,6 +2361,10 @@
   },
   {
     "name": "Dirk Graham",
+    "pts": 491
+  },
+  {
+    "name": "Jason Robertson",
     "pts": 491
   },
   {
@@ -2340,7 +2392,7 @@
     "pts": 488
   },
   {
-    "name": "Kevin Fiala",
+    "name": "Nico Hischier",
     "pts": 488
   },
   {
@@ -2356,11 +2408,23 @@
     "pts": 487
   },
   {
+    "name": "Brendan Gallagher",
+    "pts": 487
+  },
+  {
     "name": "Craig Simpson",
     "pts": 486
   },
   {
     "name": "Jason Blake",
+    "pts": 486
+  },
+  {
+    "name": "Brandon Saad",
+    "pts": 486
+  },
+  {
+    "name": "Max Domi",
     "pts": 486
   },
   {
@@ -2373,6 +2437,10 @@
   },
   {
     "name": "Jason Allison",
+    "pts": 485
+  },
+  {
+    "name": "Quinn Hughes",
     "pts": 485
   },
   {
@@ -2404,15 +2472,15 @@
     "pts": 482
   },
   {
+    "name": "Brock Boeser",
+    "pts": 482
+  },
+  {
     "name": "Gerard Gallant",
     "pts": 480
   },
   {
     "name": "Craig MacTavish",
-    "pts": 480
-  },
-  {
-    "name": "Nino Niederreiter",
     "pts": 480
   },
   {
@@ -2429,6 +2497,10 @@
   },
   {
     "name": "Yvon Lambert",
+    "pts": 479
+  },
+  {
+    "name": "Timo Meier",
     "pts": 479
   },
   {
@@ -2452,10 +2524,6 @@
     "pts": 477
   },
   {
-    "name": "Brandon Saad",
-    "pts": 477
-  },
-  {
     "name": "Howie Morenz",
     "pts": 476
   },
@@ -2468,7 +2536,7 @@
     "pts": 476
   },
   {
-    "name": "Travis Konecny",
+    "name": "Nick Suzuki",
     "pts": 476
   },
   {
@@ -2484,7 +2552,15 @@
     "pts": 475
   },
   {
+    "name": "Kirill Kaprizov",
+    "pts": 475
+  },
+  {
     "name": "John McKenzie",
+    "pts": 474
+  },
+  {
+    "name": "Adrian Kempe",
     "pts": 474
   },
   {
@@ -2493,6 +2569,14 @@
   },
   {
     "name": "Dustin Byfuglien",
+    "pts": 473
+  },
+  {
+    "name": "Seth Jones",
+    "pts": 473
+  },
+  {
+    "name": "Jared McCann",
     "pts": 473
   },
   {
@@ -2544,6 +2628,10 @@
     "pts": 467
   },
   {
+    "name": "Tom Wilson",
+    "pts": 467
+  },
+  {
     "name": "Gary Leeman",
     "pts": 466
   },
@@ -2552,7 +2640,7 @@
     "pts": 466
   },
   {
-    "name": "Zach Werenski",
+    "name": "Ryan Strome",
     "pts": 466
   },
   {
@@ -2580,10 +2668,6 @@
     "pts": 464
   },
   {
-    "name": "Brendan Gallagher",
-    "pts": 464
-  },
-  {
     "name": "Herb Cain",
     "pts": 463
   },
@@ -2604,6 +2688,14 @@
     "pts": 463
   },
   {
+    "name": "Jason Zucker",
+    "pts": 463
+  },
+  {
+    "name": "Brady Tkachuk",
+    "pts": 463
+  },
+  {
     "name": "Cliff Koroll",
     "pts": 462
   },
@@ -2612,11 +2704,15 @@
     "pts": 462
   },
   {
-    "name": "Mathew Barzal",
+    "name": "Shayne Gostisbehere",
     "pts": 462
   },
   {
     "name": "Aaron Broten",
+    "pts": 460
+  },
+  {
+    "name": "Robert Thomas",
     "pts": 460
   },
   {
@@ -2628,19 +2724,7 @@
     "pts": 458
   },
   {
-    "name": "Justin Faulk",
-    "pts": 458
-  },
-  {
-    "name": "Pavel Buchnevich",
-    "pts": 458
-  },
-  {
     "name": "Paul Gardner",
-    "pts": 457
-  },
-  {
-    "name": "Elias Pettersson",
     "pts": 457
   },
   {
@@ -2664,6 +2748,10 @@
     "pts": 454
   },
   {
+    "name": "Jordan Kyrou",
+    "pts": 454
+  },
+  {
     "name": "Pat Boutette",
     "pts": 453
   },
@@ -2673,6 +2761,10 @@
   },
   {
     "name": "Dick Redmond",
+    "pts": 453
+  },
+  {
+    "name": "William Karlsson",
     "pts": 453
   },
   {
@@ -2696,10 +2788,6 @@
     "pts": 450
   },
   {
-    "name": "Max Domi",
-    "pts": 450
-  },
-  {
     "name": "Blaine Stoughton",
     "pts": 449
   },
@@ -2720,11 +2808,11 @@
     "pts": 446
   },
   {
-    "name": "William Karlsson",
+    "name": "Kevin Hayes",
     "pts": 446
   },
   {
-    "name": "Ryan Strome",
+    "name": "Lars Eller",
     "pts": 445
   },
   {
@@ -2736,11 +2824,23 @@
     "pts": 443
   },
   {
-    "name": "Zach Hyman",
+    "name": "John Klingberg",
     "pts": 443
   },
   {
-    "name": "Seth Jones",
+    "name": "Viktor Arvidsson",
+    "pts": 443
+  },
+  {
+    "name": "Aaron Ekblad",
+    "pts": 442
+  },
+  {
+    "name": "Dylan Strome",
+    "pts": 442
+  },
+  {
+    "name": "Ryan McDonagh",
     "pts": 441
   },
   {
@@ -2753,6 +2853,10 @@
   },
   {
     "name": "Ian Turnbull",
+    "pts": 440
+  },
+  {
+    "name": "Boone Jenner",
     "pts": 440
   },
   {
@@ -2772,7 +2876,7 @@
     "pts": 438
   },
   {
-    "name": "Kevin Hayes",
+    "name": "Jared Spurgeon",
     "pts": 438
   },
   {
@@ -2804,19 +2908,11 @@
     "pts": 435
   },
   {
-    "name": "Bryan Rust",
-    "pts": 435
-  },
-  {
-    "name": "Timo Meier",
-    "pts": 435
-  },
-  {
     "name": "Mark Streit",
     "pts": 434
   },
   {
-    "name": "Brock Boeser",
+    "name": "Andrei Svechnikov",
     "pts": 434
   },
   {
@@ -2833,10 +2929,6 @@
   },
   {
     "name": "Tyler Johnson",
-    "pts": 433
-  },
-  {
-    "name": "Jared McCann",
     "pts": 433
   },
   {
@@ -2872,10 +2964,6 @@
     "pts": 430
   },
   {
-    "name": "Lars Eller",
-    "pts": 430
-  },
-  {
     "name": "Hakan Loob",
     "pts": 429
   },
@@ -2896,7 +2984,11 @@
     "pts": 428
   },
   {
-    "name": "Cale Makar",
+    "name": "Josh Morrissey",
+    "pts": 428
+  },
+  {
+    "name": "Jack Hughes",
     "pts": 428
   },
   {
@@ -2908,7 +3000,15 @@
     "pts": 427
   },
   {
+    "name": "Pierre-Luc Dubois",
+    "pts": 427
+  },
+  {
     "name": "Hooley Smith",
+    "pts": 426
+  },
+  {
+    "name": "Martin Necas",
     "pts": 426
   },
   {
@@ -2917,6 +3017,10 @@
   },
   {
     "name": "Kyle Turris",
+    "pts": 425
+  },
+  {
+    "name": "Alexander Wennberg",
     "pts": 425
   },
   {
@@ -2956,11 +3060,11 @@
     "pts": 423
   },
   {
-    "name": "Nick Schmaltz",
-    "pts": 423
+    "name": "Adam Fox",
+    "pts": 422
   },
   {
-    "name": "Nico Hischier",
+    "name": "Patrik Laine",
     "pts": 422
   },
   {
@@ -2980,7 +3084,7 @@
     "pts": 421
   },
   {
-    "name": "Patrik Laine",
+    "name": "Roope Hintz",
     "pts": 421
   },
   {
@@ -3004,11 +3108,15 @@
     "pts": 420
   },
   {
-    "name": "Ryan McDonagh",
+    "name": "Andre Burakovsky",
     "pts": 420
   },
   {
     "name": "Harry Watson",
+    "pts": 419
+  },
+  {
+    "name": "Miro Heiskanen",
     "pts": 419
   },
   {
@@ -3017,10 +3125,6 @@
   },
   {
     "name": "Morris Lukowich",
-    "pts": 418
-  },
-  {
-    "name": "Jason Zucker",
     "pts": 418
   },
   {
@@ -3040,19 +3144,11 @@
     "pts": 416
   },
   {
-    "name": "Jared Spurgeon",
-    "pts": 416
-  },
-  {
     "name": "Nick Leddy",
     "pts": 416
   },
   {
-    "name": "John Klingberg",
-    "pts": 416
-  },
-  {
-    "name": "Aaron Ekblad",
+    "name": "Oliver Bjorkstrand",
     "pts": 416
   },
   {
@@ -3084,7 +3180,7 @@
     "pts": 413
   },
   {
-    "name": "Shayne Gostisbehere",
+    "name": "Evgenii Dadonov",
     "pts": 412
   },
   {
@@ -3100,11 +3196,15 @@
     "pts": 411
   },
   {
-    "name": "Evgenii Dadonov",
+    "name": "Phillip Danault",
     "pts": 411
   },
   {
     "name": "Phil Watson",
+    "pts": 410
+  },
+  {
+    "name": "Alex Tuch",
     "pts": 410
   },
   {
@@ -3116,19 +3216,15 @@
     "pts": 409
   },
   {
-    "name": "Quinn Hughes",
+    "name": "Pavel Zacha",
+    "pts": 409
+  },
+  {
+    "name": "Tim Stützle",
     "pts": 409
   },
   {
     "name": "Rejean Houle",
-    "pts": 408
-  },
-  {
-    "name": "Jordan Kyrou",
-    "pts": 408
-  },
-  {
-    "name": "Pierre-Luc Dubois",
     "pts": 408
   },
   {
@@ -3140,15 +3236,19 @@
     "pts": 407
   },
   {
+    "name": "Tyler Myers",
+    "pts": 406
+  },
+  {
+    "name": "Tage Thompson",
+    "pts": 406
+  },
+  {
     "name": "Earl Ingarfield",
     "pts": 405
   },
   {
     "name": "Petri Skriko",
-    "pts": 405
-  },
-  {
-    "name": "Tom Wilson",
     "pts": 405
   },
   {
@@ -3164,11 +3264,11 @@
     "pts": 404
   },
   {
-    "name": "Brady Tkachuk",
-    "pts": 404
+    "name": "Doug Jarvis",
+    "pts": 403
   },
   {
-    "name": "Doug Jarvis",
+    "name": "Mikhail Sergachev",
     "pts": 403
   },
   {
@@ -3180,7 +3280,7 @@
     "pts": 402
   },
   {
-    "name": "Boone Jenner",
+    "name": "Shea Theodore",
     "pts": 402
   },
   {
@@ -3192,7 +3292,11 @@
     "pts": 401
   },
   {
-    "name": "Adrian Kempe",
+    "name": "Mattias Ekholm",
+    "pts": 401
+  },
+  {
+    "name": "Jean-Gabriel Pageau",
     "pts": 401
   },
   {
@@ -3276,23 +3380,11 @@
     "pts": 396
   },
   {
-    "name": "Robert Thomas",
-    "pts": 396
-  },
-  {
     "name": "Maxim Afinogenov",
     "pts": 395
   },
   {
     "name": "Kris Versteeg",
-    "pts": 395
-  },
-  {
-    "name": "Tyler Myers",
-    "pts": 395
-  },
-  {
-    "name": "Jason Robertson",
     "pts": 395
   },
   {
@@ -3304,7 +3396,11 @@
     "pts": 394
   },
   {
-    "name": "Phillip Danault",
+    "name": "Jeff Petry",
+    "pts": 394
+  },
+  {
+    "name": "Sam Bennett",
     "pts": 394
   },
   {
@@ -3344,10 +3440,6 @@
     "pts": 390
   },
   {
-    "name": "Viktor Arvidsson",
-    "pts": 389
-  },
-  {
     "name": "Walt Poddubny",
     "pts": 388
   },
@@ -3384,10 +3476,6 @@
     "pts": 387
   },
   {
-    "name": "Andre Burakovsky",
-    "pts": 387
-  },
-  {
     "name": "Bill Hay",
     "pts": 386
   },
@@ -3402,14 +3490,6 @@
   {
     "name": "Mikkel Boedker",
     "pts": 386
-  },
-  {
-    "name": "Kirill Kaprizov",
-    "pts": 386
-  },
-  {
-    "name": "Jeff Petry",
-    "pts": 385
   },
   {
     "name": "Sergei Makarov",
@@ -3436,11 +3516,7 @@
     "pts": 384
   },
   {
-    "name": "Oliver Bjorkstrand",
-    "pts": 384
-  },
-  {
-    "name": "Dylan Strome",
+    "name": "Rasmus Dahlin",
     "pts": 384
   },
   {
@@ -3488,10 +3564,6 @@
     "pts": 377
   },
   {
-    "name": "Roope Hintz",
-    "pts": 377
-  },
-  {
     "name": "Artem Anisimov",
     "pts": 376
   },
@@ -3504,7 +3576,11 @@
     "pts": 375
   },
   {
-    "name": "Nick Suzuki",
+    "name": "Yanni Gourde",
+    "pts": 375
+  },
+  {
+    "name": "Jonathan Drouin",
     "pts": 375
   },
   {
@@ -3517,6 +3593,10 @@
   },
   {
     "name": "Brad McCrimmon",
+    "pts": 374
+  },
+  {
+    "name": "Anthony Mantha",
     "pts": 374
   },
   {
@@ -3536,10 +3616,6 @@
     "pts": 373
   },
   {
-    "name": "Josh Morrissey",
-    "pts": 373
-  },
-  {
     "name": "Johnny Gottselig",
     "pts": 372
   },
@@ -3553,6 +3629,10 @@
   },
   {
     "name": "Tony Hrkac",
+    "pts": 371
+  },
+  {
+    "name": "Brandon Hagel",
     "pts": 371
   },
   {
@@ -3576,7 +3656,7 @@
     "pts": 370
   },
   {
-    "name": "Alexander Wennberg",
+    "name": "Chandler Stephenson",
     "pts": 370
   },
   {
@@ -3600,10 +3680,6 @@
     "pts": 369
   },
   {
-    "name": "Adam Fox",
-    "pts": 369
-  },
-  {
     "name": "Mark Hardy",
     "pts": 368
   },
@@ -3613,6 +3689,10 @@
   },
   {
     "name": "Brad Maxwell",
+    "pts": 368
+  },
+  {
+    "name": "Erik Haula",
     "pts": 368
   },
   {
@@ -3644,11 +3724,11 @@
     "pts": 366
   },
   {
-    "name": "Jean-Gabriel Pageau",
-    "pts": 366
+    "name": "Todd Gill",
+    "pts": 365
   },
   {
-    "name": "Todd Gill",
+    "name": "Tyler Bertuzzi",
     "pts": 365
   },
   {
@@ -3656,7 +3736,7 @@
     "pts": 364
   },
   {
-    "name": "Andrei Svechnikov",
+    "name": "Drake Batherson",
     "pts": 364
   },
   {
@@ -3672,11 +3752,11 @@
     "pts": 363
   },
   {
-    "name": "Shea Theodore",
-    "pts": 363
+    "name": "Charlie McAvoy",
+    "pts": 361
   },
   {
-    "name": "Mattias Ekholm",
+    "name": "Andrew Copp",
     "pts": 360
   },
   {
@@ -3720,6 +3800,14 @@
     "pts": 357
   },
   {
+    "name": "Carter Verhaeghe",
+    "pts": 357
+  },
+  {
+    "name": "Valeri Nichushkin",
+    "pts": 357
+  },
+  {
     "name": "Bill Clement",
     "pts": 356
   },
@@ -3748,7 +3836,11 @@
     "pts": 356
   },
   {
-    "name": "Miro Heiskanen",
+    "name": "Jake DeBrusk",
+    "pts": 356
+  },
+  {
+    "name": "Jakob Chychrun",
     "pts": 356
   },
   {
@@ -3768,6 +3860,10 @@
     "pts": 353
   },
   {
+    "name": "Noah Hanifin",
+    "pts": 353
+  },
+  {
     "name": "Tim Higgins",
     "pts": 352
   },
@@ -3777,14 +3873,6 @@
   },
   {
     "name": "Dave Lowry",
-    "pts": 351
-  },
-  {
-    "name": "Jonathan Drouin",
-    "pts": 351
-  },
-  {
-    "name": "Jack Hughes",
     "pts": 351
   },
   {
@@ -3824,7 +3912,7 @@
     "pts": 347
   },
   {
-    "name": "Yanni Gourde",
+    "name": "Ryan Hartman",
     "pts": 347
   },
   {
@@ -3856,6 +3944,10 @@
     "pts": 346
   },
   {
+    "name": "Jacob Trouba",
+    "pts": 346
+  },
+  {
     "name": "Billy Harris",
     "pts": 345
   },
@@ -3884,15 +3976,7 @@
     "pts": 344
   },
   {
-    "name": "Alex Tuch",
-    "pts": 344
-  },
-  {
-    "name": "Pavel Zacha",
-    "pts": 344
-  },
-  {
-    "name": "Mikhail Sergachev",
+    "name": "Anthony Cirelli",
     "pts": 344
   },
   {
@@ -3909,6 +3993,10 @@
   },
   {
     "name": "Tomas Fleischmann",
+    "pts": 343
+  },
+  {
+    "name": "Joel Eriksson Ek",
     "pts": 343
   },
   {
@@ -3932,6 +4020,18 @@
     "pts": 342
   },
   {
+    "name": "Calle Jarnkrok",
+    "pts": 342
+  },
+  {
+    "name": "Troy Terry",
+    "pts": 342
+  },
+  {
+    "name": "Anthony Duclair",
+    "pts": 341
+  },
+  {
     "name": "Sami Salo",
     "pts": 339
   },
@@ -3940,7 +4040,23 @@
     "pts": 339
   },
   {
+    "name": "Nick Bjugstad",
+    "pts": 339
+  },
+  {
+    "name": "Colton Parayko",
+    "pts": 339
+  },
+  {
+    "name": "Ivan Barbashev",
+    "pts": 339
+  },
+  {
     "name": "Martin Hanzal",
+    "pts": 338
+  },
+  {
+    "name": "Dmitry Orlov",
     "pts": 338
   },
   {
@@ -3964,7 +4080,15 @@
     "pts": 336
   },
   {
-    "name": "Sam Bennett",
+    "name": "Marcus Foligno",
+    "pts": 336
+  },
+  {
+    "name": "Artturi Lehkonen",
+    "pts": 336
+  },
+  {
+    "name": "Filip Hronek",
     "pts": 336
   },
   {
@@ -3980,15 +4104,15 @@
     "pts": 335
   },
   {
+    "name": "Thomas Chabot",
+    "pts": 335
+  },
+  {
     "name": "Bobby Lalonde",
     "pts": 334
   },
   {
     "name": "Randy Wood",
-    "pts": 334
-  },
-  {
-    "name": "Calle Jarnkrok",
     "pts": 334
   },
   {
@@ -4008,6 +4132,10 @@
     "pts": 333
   },
   {
+    "name": "Evan Bouchard",
+    "pts": 333
+  },
+  {
     "name": "Simon Nolet",
     "pts": 332
   },
@@ -4021,6 +4149,10 @@
   },
   {
     "name": "Brooks Laich",
+    "pts": 332
+  },
+  {
+    "name": "Hampus Lindholm",
     "pts": 332
   },
   {
@@ -4048,11 +4180,7 @@
     "pts": 330
   },
   {
-    "name": "Erik Haula",
-    "pts": 330
-  },
-  {
-    "name": "Nick Bjugstad",
+    "name": "Lucas Raymond",
     "pts": 330
   },
   {
@@ -4073,6 +4201,10 @@
   },
   {
     "name": "Mark Pavelich",
+    "pts": 329
+  },
+  {
+    "name": "Matt Boldy",
     "pts": 329
   },
   {
@@ -4104,6 +4236,10 @@
     "pts": 327
   },
   {
+    "name": "Tanner Pearson",
+    "pts": 327
+  },
+  {
     "name": "Ebbie Goodfellow",
     "pts": 326
   },
@@ -4124,14 +4260,6 @@
     "pts": 326
   },
   {
-    "name": "Martin Necas",
-    "pts": 326
-  },
-  {
-    "name": "Tim Stützle",
-    "pts": 326
-  },
-  {
     "name": "Ken Schinkel",
     "pts": 325
   },
@@ -4140,11 +4268,15 @@
     "pts": 325
   },
   {
-    "name": "Noah Hanifin",
+    "name": "Blake Coleman",
     "pts": 325
   },
   {
-    "name": "Tage Thompson",
+    "name": "Vladislav Namestnikov",
+    "pts": 325
+  },
+  {
+    "name": "Frank Vatrano",
     "pts": 325
   },
   {
@@ -4153,6 +4285,10 @@
   },
   {
     "name": "Manny Malhotra",
+    "pts": 324
+  },
+  {
+    "name": "Darnell Nurse",
     "pts": 324
   },
   {
@@ -4177,10 +4313,6 @@
   },
   {
     "name": "Alexei Ponikarovsky",
-    "pts": 323
-  },
-  {
-    "name": "Marcus Foligno",
     "pts": 323
   },
   {
@@ -4209,14 +4341,6 @@
   },
   {
     "name": "Gord Murphy",
-    "pts": 321
-  },
-  {
-    "name": "Colton Parayko",
-    "pts": 321
-  },
-  {
-    "name": "Chandler Stephenson",
     "pts": 321
   },
   {
@@ -4264,10 +4388,6 @@
     "pts": 317
   },
   {
-    "name": "Andrew Copp",
-    "pts": 317
-  },
-  {
     "name": "Stephane Matteau",
     "pts": 316
   },
@@ -4284,8 +4404,8 @@
     "pts": 316
   },
   {
-    "name": "Frank Vatrano",
-    "pts": 316
+    "name": "Damon Severson",
+    "pts": 315
   },
   {
     "name": "Dave Creighton",
@@ -4296,12 +4416,8 @@
     "pts": 314
   },
   {
-    "name": "Anthony Duclair",
-    "pts": 314
-  },
-  {
-    "name": "Jake DeBrusk",
-    "pts": 314
+    "name": "Ivan Provorov",
+    "pts": 313
   },
   {
     "name": "John Chabot",
@@ -4316,10 +4432,6 @@
     "pts": 312
   },
   {
-    "name": "Tanner Pearson",
-    "pts": 312
-  },
-  {
     "name": "Bill Collins",
     "pts": 311
   },
@@ -4329,14 +4441,6 @@
   },
   {
     "name": "Sheldon Souray",
-    "pts": 311
-  },
-  {
-    "name": "Vladislav Namestnikov",
-    "pts": 311
-  },
-  {
-    "name": "Jacob Trouba",
     "pts": 311
   },
   {
@@ -4353,14 +4457,6 @@
   },
   {
     "name": "Dustin Penner",
-    "pts": 310
-  },
-  {
-    "name": "Anthony Mantha",
-    "pts": 310
-  },
-  {
-    "name": "Rasmus Dahlin",
     "pts": 310
   },
   {
@@ -4404,7 +4500,7 @@
     "pts": 308
   },
   {
-    "name": "Valeri Nichushkin",
+    "name": "Brandon Montour",
     "pts": 308
   },
   {
@@ -4436,11 +4532,15 @@
     "pts": 307
   },
   {
-    "name": "Tyler Bertuzzi",
+    "name": "Jaccob Slavin",
     "pts": 307
   },
   {
-    "name": "Hampus Lindholm",
+    "name": "Cole Caufield",
+    "pts": 307
+  },
+  {
+    "name": "Brady Skjei",
     "pts": 306
   },
   {
@@ -4472,6 +4572,10 @@
     "pts": 305
   },
   {
+    "name": "Alexander Kerfoot",
+    "pts": 305
+  },
+  {
     "name": "Charlie Burns",
     "pts": 304
   },
@@ -4496,14 +4600,6 @@
     "pts": 304
   },
   {
-    "name": "Ryan Hartman",
-    "pts": 304
-  },
-  {
-    "name": "Thomas Chabot",
-    "pts": 304
-  },
-  {
     "name": "John Ferguson",
     "pts": 303
   },
@@ -4524,7 +4620,15 @@
     "pts": 302
   },
   {
-    "name": "Carter Verhaeghe",
+    "name": "Mike Matheson",
+    "pts": 302
+  },
+  {
+    "name": "J.T. Compher",
+    "pts": 302
+  },
+  {
+    "name": "Devon Toews",
     "pts": 302
   },
   {
@@ -4540,7 +4644,7 @@
     "pts": 301
   },
   {
-    "name": "Dmitry Orlov",
+    "name": "Connor Brown",
     "pts": 301
   },
   {
@@ -4556,15 +4660,11 @@
     "pts": 300
   },
   {
-    "name": "Darnell Nurse",
-    "pts": 300
+    "name": "Rasmus Ristolainen",
+    "pts": 299
   },
   {
-    "name": "Charlie McAvoy",
-    "pts": 300
-  },
-  {
-    "name": "Jaccob Slavin",
+    "name": "Anthony Beauvillier",
     "pts": 299
   },
   {
@@ -4600,10 +4700,6 @@
     "pts": 297
   },
   {
-    "name": "Brandon Hagel",
-    "pts": 297
-  },
-  {
     "name": "Brian Benning",
     "pts": 296
   },
@@ -4620,7 +4716,7 @@
     "pts": 296
   },
   {
-    "name": "Jakob Chychrun",
+    "name": "Jack Roslovic",
     "pts": 296
   },
   {
@@ -4633,6 +4729,10 @@
   },
   {
     "name": "Bret Hedican",
+    "pts": 295
+  },
+  {
+    "name": "Vince Dunn",
     "pts": 295
   },
   {
@@ -4660,6 +4760,14 @@
     "pts": 294
   },
   {
+    "name": "Adam Lowry",
+    "pts": 294
+  },
+  {
+    "name": "Neal Pionk",
+    "pts": 294
+  },
+  {
     "name": "Alain Cote",
     "pts": 293
   },
@@ -4684,10 +4792,6 @@
     "pts": 293
   },
   {
-    "name": "Drake Batherson",
-    "pts": 293
-  },
-  {
     "name": "Chuck Lefley",
     "pts": 292
   },
@@ -4696,27 +4800,15 @@
     "pts": 292
   },
   {
-    "name": "Alexander Kerfoot",
-    "pts": 292
-  },
-  {
-    "name": "Joel Eriksson Ek",
-    "pts": 292
-  },
-  {
-    "name": "Anthony Cirelli",
-    "pts": 292
-  },
-  {
     "name": "Valeri Zelepukin",
     "pts": 291
   },
   {
-    "name": "Steve Ott",
-    "pts": 290
+    "name": "Alex Iafallo",
+    "pts": 291
   },
   {
-    "name": "Blake Coleman",
+    "name": "Steve Ott",
     "pts": 290
   },
   {
@@ -4752,6 +4844,10 @@
     "pts": 289
   },
   {
+    "name": "Scott Laughton",
+    "pts": 289
+  },
+  {
     "name": "Greg Smith",
     "pts": 288
   },
@@ -4765,10 +4861,6 @@
   },
   {
     "name": "Francois Beauchemin",
-    "pts": 288
-  },
-  {
-    "name": "Artturi Lehkonen",
     "pts": 288
   },
   {
@@ -4812,11 +4904,7 @@
     "pts": 285
   },
   {
-    "name": "Rasmus Ristolainen",
-    "pts": 285
-  },
-  {
-    "name": "Troy Terry",
+    "name": "Conor Sheary",
     "pts": 285
   },
   {
@@ -4841,10 +4929,6 @@
   },
   {
     "name": "Matt Carle",
-    "pts": 283
-  },
-  {
-    "name": "Damon Severson",
     "pts": 283
   },
   {
@@ -4876,14 +4960,6 @@
     "pts": 282
   },
   {
-    "name": "Ivan Provorov",
-    "pts": 282
-  },
-  {
-    "name": "Neal Pionk",
-    "pts": 282
-  },
-  {
     "name": "Hilliard Graves",
     "pts": 281
   },
@@ -4904,7 +4980,7 @@
     "pts": 280
   },
   {
-    "name": "Brady Skjei",
+    "name": "Casey Cizikas",
     "pts": 280
   },
   {
@@ -4913,6 +4989,18 @@
   },
   {
     "name": "Darryl Sutter",
+    "pts": 279
+  },
+  {
+    "name": "Adam Larsson",
+    "pts": 279
+  },
+  {
+    "name": "MacKenzie Weegar",
+    "pts": 279
+  },
+  {
+    "name": "Seth Jarvis",
     "pts": 279
   },
   {
@@ -4940,11 +5028,15 @@
     "pts": 278
   },
   {
-    "name": "Ivan Barbashev",
+    "name": "Rasmus Andersson",
     "pts": 278
   },
   {
-    "name": "Devon Toews",
+    "name": "Conor Garland",
+    "pts": 278
+  },
+  {
+    "name": "Casey Mittelstadt",
     "pts": 278
   },
   {
@@ -4981,10 +5073,6 @@
   },
   {
     "name": "Michael Grabner",
-    "pts": 276
-  },
-  {
-    "name": "Brandon Montour",
     "pts": 276
   },
   {
@@ -5044,10 +5132,6 @@
     "pts": 274
   },
   {
-    "name": "J.T. Compher",
-    "pts": 274
-  },
-  {
     "name": "Gino Cavallini",
     "pts": 273
   },
@@ -5064,7 +5148,7 @@
     "pts": 273
   },
   {
-    "name": "Adam Lowry",
+    "name": "Josh Anderson",
     "pts": 273
   },
   {
@@ -5076,11 +5160,11 @@
     "pts": 272
   },
   {
-    "name": "Mike York",
-    "pts": 271
+    "name": "Dylan Cozens",
+    "pts": 272
   },
   {
-    "name": "Anthony Beauvillier",
+    "name": "Mike York",
     "pts": 271
   },
   {
@@ -5089,6 +5173,14 @@
   },
   {
     "name": "Scott Thornton",
+    "pts": 270
+  },
+  {
+    "name": "Evan Rodrigues",
+    "pts": 270
+  },
+  {
+    "name": "Noah Dobson",
     "pts": 270
   },
   {
@@ -5101,10 +5193,6 @@
   },
   {
     "name": "Dave Scatchard",
-    "pts": 269
-  },
-  {
-    "name": "Scott Laughton",
     "pts": 269
   },
   {
@@ -5152,10 +5240,6 @@
     "pts": 267
   },
   {
-    "name": "Conor Sheary",
-    "pts": 267
-  },
-  {
     "name": "Neil Colville",
     "pts": 266
   },
@@ -5180,10 +5264,6 @@
     "pts": 265
   },
   {
-    "name": "Mike Matheson",
-    "pts": 265
-  },
-  {
     "name": "Mikael Andersson",
     "pts": 264
   },
@@ -5204,6 +5284,10 @@
     "pts": 264
   },
   {
+    "name": "Tony DeAngelo",
+    "pts": 264
+  },
+  {
     "name": "Buzz Boll",
     "pts": 263
   },
@@ -5217,6 +5301,14 @@
   },
   {
     "name": "Benoit Pouliot",
+    "pts": 263
+  },
+  {
+    "name": "Christian Dvorak",
+    "pts": 263
+  },
+  {
+    "name": "Wyatt Johnston",
     "pts": 263
   },
   {
@@ -5240,11 +5332,7 @@
     "pts": 262
   },
   {
-    "name": "Casey Cizikas",
-    "pts": 262
-  },
-  {
-    "name": "Alex Iafallo",
+    "name": "Jordan Martinook",
     "pts": 262
   },
   {
@@ -5272,6 +5360,14 @@
     "pts": 261
   },
   {
+    "name": "Mathew Dumba",
+    "pts": 261
+  },
+  {
+    "name": "Nate Schmidt",
+    "pts": 261
+  },
+  {
     "name": "Bryan Hextall Jr.",
     "pts": 260
   },
@@ -5288,7 +5384,7 @@
     "pts": 260
   },
   {
-    "name": "Jack Roslovic",
+    "name": "Travis Sanheim",
     "pts": 260
   },
   {
@@ -5301,6 +5397,14 @@
   },
   {
     "name": "Kyle Brodziak",
+    "pts": 259
+  },
+  {
+    "name": "Colton Sissons",
+    "pts": 259
+  },
+  {
+    "name": "Lawson Crouse",
     "pts": 259
   },
   {
@@ -5336,19 +5440,15 @@
     "pts": 258
   },
   {
-    "name": "Mathew Dumba",
-    "pts": 258
-  },
-  {
-    "name": "Connor Brown",
-    "pts": 258
-  },
-  {
     "name": "Darren Veitch",
     "pts": 257
   },
   {
     "name": "Ales Kotalik",
+    "pts": 257
+  },
+  {
+    "name": "Ryan Donato",
     "pts": 257
   },
   {
@@ -5384,6 +5484,10 @@
     "pts": 256
   },
   {
+    "name": "Jonas Brodin",
+    "pts": 255
+  },
+  {
     "name": "Val Fonteyne",
     "pts": 254
   },
@@ -5401,14 +5505,6 @@
   },
   {
     "name": "Kris Russell",
-    "pts": 254
-  },
-  {
-    "name": "Adam Larsson",
-    "pts": 254
-  },
-  {
-    "name": "Lucas Raymond",
     "pts": 254
   },
   {
@@ -5436,6 +5532,10 @@
     "pts": 253
   },
   {
+    "name": "Trevor Zegras",
+    "pts": 253
+  },
+  {
     "name": "Babe Dye",
     "pts": 252
   },
@@ -5453,6 +5553,10 @@
   },
   {
     "name": "Justin Abdelkader",
+    "pts": 252
+  },
+  {
+    "name": "Michael Bunting",
     "pts": 252
   },
   {
@@ -5480,11 +5584,7 @@
     "pts": 251
   },
   {
-    "name": "MacKenzie Weegar",
-    "pts": 251
-  },
-  {
-    "name": "Vince Dunn",
+    "name": "Gabriel Vilardi",
     "pts": 251
   },
   {
@@ -5504,7 +5604,7 @@
     "pts": 250
   },
   {
-    "name": "Josh Anderson",
+    "name": "Alexis Lafrenière",
     "pts": 250
   },
   {
@@ -5524,6 +5624,10 @@
     "pts": 249
   },
   {
+    "name": "Zach Bogosian",
+    "pts": 249
+  },
+  {
     "name": "Derek Plante",
     "pts": 248
   },
@@ -5540,10 +5644,6 @@
     "pts": 248
   },
   {
-    "name": "Colton Sissons",
-    "pts": 248
-  },
-  {
     "name": "John Sorrell",
     "pts": 247
   },
@@ -5557,6 +5657,10 @@
   },
   {
     "name": "Andrew Shaw",
+    "pts": 247
+  },
+  {
+    "name": "Josh Norris",
     "pts": 247
   },
   {
@@ -5592,7 +5696,7 @@
     "pts": 245
   },
   {
-    "name": "Conor Garland",
+    "name": "Joel Farabee",
     "pts": 245
   },
   {
@@ -5609,10 +5713,6 @@
   },
   {
     "name": "Jay McClement",
-    "pts": 244
-  },
-  {
-    "name": "Matt Boldy",
     "pts": 244
   },
   {
@@ -5640,7 +5740,7 @@
     "pts": 243
   },
   {
-    "name": "Zach Bogosian",
+    "name": "Nick Cousins",
     "pts": 243
   },
   {
@@ -5657,6 +5757,14 @@
   },
   {
     "name": "David Savard",
+    "pts": 242
+  },
+  {
+    "name": "Victor Olofsson",
+    "pts": 242
+  },
+  {
+    "name": "Samuel Girard",
     "pts": 242
   },
   {
@@ -5684,6 +5792,10 @@
     "pts": 241
   },
   {
+    "name": "Ryan Pulock",
+    "pts": 241
+  },
+  {
     "name": "Reg Fleming",
     "pts": 240
   },
@@ -5697,6 +5809,10 @@
   },
   {
     "name": "Erik Gustafsson",
+    "pts": 240
+  },
+  {
+    "name": "Moritz Seider",
     "pts": 240
   },
   {
@@ -5724,11 +5840,11 @@
     "pts": 239
   },
   {
-    "name": "Nate Schmidt",
+    "name": "Miles Wood",
     "pts": 239
   },
   {
-    "name": "Evan Rodrigues",
+    "name": "Kasperi Kapanen",
     "pts": 239
   },
   {
@@ -5776,14 +5892,6 @@
     "pts": 238
   },
   {
-    "name": "Filip Hronek",
-    "pts": 238
-  },
-  {
-    "name": "Evan Bouchard",
-    "pts": 238
-  },
-  {
     "name": "Tom Chorske",
     "pts": 237
   },
@@ -5797,10 +5905,6 @@
   },
   {
     "name": "Zack Kassian",
-    "pts": 237
-  },
-  {
-    "name": "Jonas Brodin",
     "pts": 237
   },
   {
@@ -5829,10 +5933,6 @@
   },
   {
     "name": "Steve Bernier",
-    "pts": 236
-  },
-  {
-    "name": "Casey Mittelstadt",
     "pts": 236
   },
   {
@@ -5880,6 +5980,10 @@
     "pts": 234
   },
   {
+    "name": "Mason Marchment",
+    "pts": 234
+  },
+  {
     "name": "Paul Cavallini",
     "pts": 233
   },
@@ -5900,15 +6004,15 @@
     "pts": 233
   },
   {
+    "name": "Ian Cole",
+    "pts": 233
+  },
+  {
     "name": "Justin Braun",
     "pts": 233
   },
   {
     "name": "Alex Chiasson",
-    "pts": 233
-  },
-  {
-    "name": "Jordan Martinook",
     "pts": 233
   },
   {
@@ -5920,11 +6024,15 @@
     "pts": 232
   },
   {
-    "name": "Barclay Plager",
-    "pts": 231
+    "name": "Joel Armia",
+    "pts": 232
   },
   {
-    "name": "Rasmus Andersson",
+    "name": "Radek Faksa",
+    "pts": 232
+  },
+  {
+    "name": "Barclay Plager",
     "pts": 231
   },
   {
@@ -5964,10 +6072,6 @@
     "pts": 229
   },
   {
-    "name": "Tony DeAngelo",
-    "pts": 229
-  },
-  {
     "name": "Zdeno Ciger",
     "pts": 228
   },
@@ -5992,7 +6096,11 @@
     "pts": 227
   },
   {
-    "name": "Ryan Donato",
+    "name": "Cody Ceci",
+    "pts": 227
+  },
+  {
+    "name": "Morgan Geekie",
     "pts": 227
   },
   {
@@ -6001,6 +6109,14 @@
   },
   {
     "name": "Jim McFadden",
+    "pts": 226
+  },
+  {
+    "name": "Warren Foegele",
+    "pts": 226
+  },
+  {
+    "name": "Yegor Sharangovich",
     "pts": 226
   },
   {
@@ -6017,10 +6133,6 @@
   },
   {
     "name": "Andrew Ference",
-    "pts": 225
-  },
-  {
-    "name": "Miles Wood",
     "pts": 225
   },
   {
@@ -6048,6 +6160,10 @@
     "pts": 224
   },
   {
+    "name": "Trevor Moore",
+    "pts": 224
+  },
+  {
     "name": "Carl Brewer",
     "pts": 223
   },
@@ -6068,19 +6184,11 @@
     "pts": 223
   },
   {
+    "name": "Esa Lindell",
+    "pts": 223
+  },
+  {
     "name": "Jakub Vrana",
-    "pts": 223
-  },
-  {
-    "name": "Travis Sanheim",
-    "pts": 223
-  },
-  {
-    "name": "Samuel Girard",
-    "pts": 223
-  },
-  {
-    "name": "Noah Dobson",
     "pts": 223
   },
   {
@@ -6113,10 +6221,6 @@
   },
   {
     "name": "Brad Isbister",
-    "pts": 222
-  },
-  {
-    "name": "Kasperi Kapanen",
     "pts": 222
   },
   {
@@ -6156,6 +6260,10 @@
     "pts": 221
   },
   {
+    "name": "Robby Fabbri",
+    "pts": 221
+  },
+  {
     "name": "Derek Ryan",
     "pts": 221
   },
@@ -6180,7 +6288,7 @@
     "pts": 220
   },
   {
-    "name": "Nick Cousins",
+    "name": "Travis Hamonic",
     "pts": 220
   },
   {
@@ -6224,11 +6332,7 @@
     "pts": 219
   },
   {
-    "name": "Michael Bunting",
-    "pts": 219
-  },
-  {
-    "name": "Cole Caufield",
+    "name": "Brenden Dillon",
     "pts": 219
   },
   {
@@ -6256,14 +6360,6 @@
     "pts": 218
   },
   {
-    "name": "Travis Hamonic",
-    "pts": 218
-  },
-  {
-    "name": "Cody Ceci",
-    "pts": 218
-  },
-  {
     "name": "Randy Manery",
     "pts": 217
   },
@@ -6281,10 +6377,6 @@
   },
   {
     "name": "Robyn Regehr",
-    "pts": 216
-  },
-  {
-    "name": "Robby Fabbri",
     "pts": 216
   },
   {
@@ -6308,14 +6400,6 @@
     "pts": 215
   },
   {
-    "name": "Radek Faksa",
-    "pts": 215
-  },
-  {
-    "name": "Lawson Crouse",
-    "pts": 215
-  },
-  {
     "name": "Ted Bulley",
     "pts": 214
   },
@@ -6332,7 +6416,11 @@
     "pts": 214
   },
   {
-    "name": "Ryan Pulock",
+    "name": "Zemgus Girgensons",
+    "pts": 214
+  },
+  {
+    "name": "Nick Paul",
     "pts": 214
   },
   {
@@ -6348,18 +6436,6 @@
     "pts": 213
   },
   {
-    "name": "Josh Norris",
-    "pts": 213
-  },
-  {
-    "name": "Dylan Cozens",
-    "pts": 213
-  },
-  {
-    "name": "Seth Jarvis",
-    "pts": 213
-  },
-  {
     "name": "Murray Armstrong",
     "pts": 212
   },
@@ -6372,7 +6448,7 @@
     "pts": 212
   },
   {
-    "name": "Christian Dvorak",
+    "name": "Luke Schenn",
     "pts": 212
   },
   {
@@ -6408,10 +6484,6 @@
     "pts": 211
   },
   {
-    "name": "Victor Olofsson",
-    "pts": 211
-  },
-  {
     "name": "Eddy Beers",
     "pts": 210
   },
@@ -6432,7 +6504,11 @@
     "pts": 210
   },
   {
-    "name": "Ian Cole",
+    "name": "Chris Tanev",
+    "pts": 210
+  },
+  {
+    "name": "Olli Maatta",
     "pts": 210
   },
   {
@@ -6456,7 +6532,7 @@
     "pts": 209
   },
   {
-    "name": "Warren Foegele",
+    "name": "Dawson Mercer",
     "pts": 209
   },
   {
@@ -6472,7 +6548,7 @@
     "pts": 208
   },
   {
-    "name": "Chris Tanev",
+    "name": "Kirill Marchenko",
     "pts": 208
   },
   {
@@ -6488,11 +6564,7 @@
     "pts": 207
   },
   {
-    "name": "Joel Armia",
-    "pts": 207
-  },
-  {
-    "name": "Joel Farabee",
+    "name": "Gustav Forsling",
     "pts": 207
   },
   {
@@ -6516,6 +6588,10 @@
     "pts": 206
   },
   {
+    "name": "Radko Gudas",
+    "pts": 206
+  },
+  {
     "name": "Matt Nieto",
     "pts": 206
   },
@@ -6529,10 +6605,6 @@
   },
   {
     "name": "Bryan Erickson",
-    "pts": 205
-  },
-  {
-    "name": "Luke Schenn",
     "pts": 205
   },
   {
@@ -6576,7 +6648,7 @@
     "pts": 204
   },
   {
-    "name": "Brenden Dillon",
+    "name": "Andrew Mangiapane",
     "pts": 204
   },
   {
@@ -6597,6 +6669,14 @@
   },
   {
     "name": "Matt Calvert",
+    "pts": 203
+  },
+  {
+    "name": "Jesperi Kotkaniemi",
+    "pts": 203
+  },
+  {
+    "name": "Connor Bedard",
     "pts": 203
   },
   {
@@ -6637,6 +6717,26 @@
   },
   {
     "name": "Lauri Korpikoski",
+    "pts": 201
+  },
+  {
+    "name": "Barclay Goodrow",
+    "pts": 201
+  },
+  {
+    "name": "Brett Pesce",
+    "pts": 201
+  },
+  {
+    "name": "Kaapo Kakko",
+    "pts": 201
+  },
+  {
+    "name": "Ilya Mikheyev",
+    "pts": 201
+  },
+  {
+    "name": "Anton Lundell",
     "pts": 201
   },
   {
@@ -6681,10 +6781,6 @@
   },
   {
     "name": "Colin Patterson",
-    "pts": 199
-  },
-  {
-    "name": "Nick Paul",
     "pts": 199
   },
   {
@@ -6752,7 +6848,15 @@
     "pts": 197
   },
   {
-    "name": "Yegor Sharangovich",
+    "name": "Nic Dowd",
+    "pts": 197
+  },
+  {
+    "name": "Morgan Frost",
+    "pts": 197
+  },
+  {
+    "name": "JJ Peterka",
     "pts": 197
   },
   {
@@ -6776,6 +6880,14 @@
     "pts": 196
   },
   {
+    "name": "Mattias Janmark",
+    "pts": 196
+  },
+  {
+    "name": "Matty Beniers",
+    "pts": 196
+  },
+  {
     "name": "Jim Johnson",
     "pts": 195
   },
@@ -6796,7 +6908,7 @@
     "pts": 195
   },
   {
-    "name": "Olli Maatta",
+    "name": "Colin Miller",
     "pts": 195
   },
   {
@@ -6836,11 +6948,7 @@
     "pts": 194
   },
   {
-    "name": "Zemgus Girgensons",
-    "pts": 194
-  },
-  {
-    "name": "Jesperi Kotkaniemi",
+    "name": "Brian Dumoulin",
     "pts": 194
   },
   {
@@ -6864,18 +6972,6 @@
     "pts": 193
   },
   {
-    "name": "Radko Gudas",
-    "pts": 193
-  },
-  {
-    "name": "Colin Miller",
-    "pts": 193
-  },
-  {
-    "name": "Alexis Lafrenière",
-    "pts": 193
-  },
-  {
     "name": "Ace Bailey",
     "pts": 192
   },
@@ -6885,10 +6981,6 @@
   },
   {
     "name": "Bob Gracie",
-    "pts": 192
-  },
-  {
-    "name": "Trevor Moore",
     "pts": 192
   },
   {
@@ -6908,7 +7000,11 @@
     "pts": 191
   },
   {
-    "name": "Esa Lindell",
+    "name": "Nicolas Roy",
+    "pts": 191
+  },
+  {
+    "name": "Pius Suter",
     "pts": 191
   },
   {
@@ -6933,6 +7029,14 @@
   },
   {
     "name": "Boyd Gordon",
+    "pts": 190
+  },
+  {
+    "name": "Nikita Zadorov",
+    "pts": 190
+  },
+  {
+    "name": "Eeli Tolvanen",
     "pts": 190
   },
   {
@@ -6964,14 +7068,6 @@
     "pts": 189
   },
   {
-    "name": "Barclay Goodrow",
-    "pts": 189
-  },
-  {
-    "name": "Mason Marchment",
-    "pts": 189
-  },
-  {
     "name": "Murray Murdoch",
     "pts": 188
   },
@@ -7000,14 +7096,6 @@
     "pts": 188
   },
   {
-    "name": "Mattias Janmark",
-    "pts": 188
-  },
-  {
-    "name": "Andrew Mangiapane",
-    "pts": 188
-  },
-  {
     "name": "Marc Bergevin",
     "pts": 187
   },
@@ -7032,7 +7120,7 @@
     "pts": 187
   },
   {
-    "name": "Brett Pesce",
+    "name": "Matt Grzelcyk",
     "pts": 187
   },
   {
@@ -7056,10 +7144,6 @@
     "pts": 186
   },
   {
-    "name": "Trevor Zegras",
-    "pts": 186
-  },
-  {
     "name": "Arnie Brown",
     "pts": 185
   },
@@ -7076,6 +7160,10 @@
     "pts": 185
   },
   {
+    "name": "Ben Chiarot",
+    "pts": 185
+  },
+  {
     "name": "Bill Ezinicki",
     "pts": 184
   },
@@ -7085,6 +7173,10 @@
   },
   {
     "name": "Andreas Johansson",
+    "pts": 184
+  },
+  {
+    "name": "Juraj Slafkovský",
     "pts": 184
   },
   {
@@ -7108,6 +7200,14 @@
     "pts": 183
   },
   {
+    "name": "Owen Tippett",
+    "pts": 183
+  },
+  {
+    "name": "Dylan Guenther",
+    "pts": 183
+  },
+  {
     "name": "Don Kozak",
     "pts": 182
   },
@@ -7124,7 +7224,19 @@
     "pts": 182
   },
   {
-    "name": "Gabriel Vilardi",
+    "name": "Dylan DeMelo",
+    "pts": 182
+  },
+  {
+    "name": "Vladislav Gavrikov",
+    "pts": 182
+  },
+  {
+    "name": "Ryan McLeod",
+    "pts": 182
+  },
+  {
+    "name": "Andrei Kuzmenko",
     "pts": 182
   },
   {
@@ -7148,6 +7260,26 @@
     "pts": 181
   },
   {
+    "name": "Josh Manson",
+    "pts": 181
+  },
+  {
+    "name": "Oskar Sundqvist",
+    "pts": 181
+  },
+  {
+    "name": "K'Andre Miller",
+    "pts": 181
+  },
+  {
+    "name": "Jake Sanderson",
+    "pts": 181
+  },
+  {
+    "name": "Mason McTavish",
+    "pts": 181
+  },
+  {
     "name": "Mike Rathje",
     "pts": 180
   },
@@ -7164,7 +7296,7 @@
     "pts": 180
   },
   {
-    "name": "Moritz Seider",
+    "name": "Marcus Pettersson",
     "pts": 180
   },
   {
@@ -7204,10 +7336,6 @@
     "pts": 179
   },
   {
-    "name": "Gustav Forsling",
-    "pts": 179
-  },
-  {
     "name": "Jack Crawford",
     "pts": 178
   },
@@ -7236,6 +7364,10 @@
     "pts": 178
   },
   {
+    "name": "Macklin Celebrini",
+    "pts": 178
+  },
+  {
     "name": "Tim Watters",
     "pts": 177
   },
@@ -7260,11 +7392,7 @@
     "pts": 177
   },
   {
-    "name": "Brian Dumoulin",
-    "pts": 177
-  },
-  {
-    "name": "Wyatt Johnston",
+    "name": "Connor Murphy",
     "pts": 177
   },
   {
@@ -7304,11 +7432,19 @@
     "pts": 176
   },
   {
-    "name": "Nic Dowd",
+    "name": "Vinnie Hinostroza",
     "pts": 176
   },
   {
     "name": "Dominik Kubalik",
+    "pts": 176
+  },
+  {
+    "name": "Freddy Gaudreau",
+    "pts": 176
+  },
+  {
+    "name": "Ross Colton",
     "pts": 176
   },
   {
@@ -7332,7 +7468,27 @@
     "pts": 175
   },
   {
-    "name": "Matt Grzelcyk",
+    "name": "Sean Kuraly",
+    "pts": 175
+  },
+  {
+    "name": "Stefan Noesen",
+    "pts": 175
+  },
+  {
+    "name": "Adam Pelech",
+    "pts": 175
+  },
+  {
+    "name": "Jake McCabe",
+    "pts": 175
+  },
+  {
+    "name": "Sam Steel",
+    "pts": 175
+  },
+  {
+    "name": "Philipp Kurashev",
     "pts": 175
   },
   {
@@ -7388,6 +7544,10 @@
     "pts": 173
   },
   {
+    "name": "Filip Chytil",
+    "pts": 173
+  },
+  {
     "name": "Punch Broadbent",
     "pts": 172
   },
@@ -7420,6 +7580,14 @@
     "pts": 172
   },
   {
+    "name": "Nick Jensen",
+    "pts": 172
+  },
+  {
+    "name": "Jason Dickinson",
+    "pts": 172
+  },
+  {
     "name": "Bob Goldham",
     "pts": 171
   },
@@ -7444,19 +7612,15 @@
     "pts": 171
   },
   {
+    "name": "Aliaksei Protas",
+    "pts": 171
+  },
+  {
     "name": "Leo Komarov",
     "pts": 170
   },
   {
     "name": "Marco Scandella",
-    "pts": 170
-  },
-  {
-    "name": "Ben Chiarot",
-    "pts": 170
-  },
-  {
-    "name": "Filip Chytil",
     "pts": 170
   },
   {
@@ -7488,6 +7652,14 @@
     "pts": 169
   },
   {
+    "name": "Teddy Blueger",
+    "pts": 169
+  },
+  {
+    "name": "Matias Maccelli",
+    "pts": 169
+  },
+  {
     "name": "Mike Craig",
     "pts": 168
   },
@@ -7516,11 +7688,7 @@
     "pts": 168
   },
   {
-    "name": "Stefan Noesen",
-    "pts": 168
-  },
-  {
-    "name": "Nikita Zadorov",
+    "name": "Luke Glendening",
     "pts": 168
   },
   {
@@ -7548,10 +7716,6 @@
     "pts": 167
   },
   {
-    "name": "Dawson Mercer",
-    "pts": 167
-  },
-  {
     "name": "Bob Brooke",
     "pts": 166
   },
@@ -7572,7 +7736,7 @@
     "pts": 166
   },
   {
-    "name": "Nicolas Roy",
+    "name": "Michael Amadio",
     "pts": 166
   },
   {
@@ -7600,7 +7764,7 @@
     "pts": 165
   },
   {
-    "name": "Ilya Mikheyev",
+    "name": "Jordan Greenway",
     "pts": 165
   },
   {
@@ -7632,10 +7796,6 @@
     "pts": 164
   },
   {
-    "name": "Oskar Sundqvist",
-    "pts": 164
-  },
-  {
     "name": "Frantisek Musil",
     "pts": 163
   },
@@ -7656,7 +7816,15 @@
     "pts": 163
   },
   {
-    "name": "Dylan DeMelo",
+    "name": "Brett Howden",
+    "pts": 163
+  },
+  {
+    "name": "Kailer Yamamoto",
+    "pts": 163
+  },
+  {
+    "name": "William Eklund",
     "pts": 163
   },
   {
@@ -7688,11 +7856,7 @@
     "pts": 162
   },
   {
-    "name": "Marcus Pettersson",
-    "pts": 162
-  },
-  {
-    "name": "Pius Suter",
+    "name": "Eetu Luostarinen",
     "pts": 162
   },
   {
@@ -7720,11 +7884,23 @@
     "pts": 161
   },
   {
+    "name": "Jamie Oleksiak",
+    "pts": 161
+  },
+  {
+    "name": "William Carrier",
+    "pts": 161
+  },
+  {
+    "name": "Trevor van Riemsdyk",
+    "pts": 161
+  },
+  {
     "name": "Daniel Sprong",
     "pts": 161
   },
   {
-    "name": "Kaapo Kakko",
+    "name": "David Kampf",
     "pts": 161
   },
   {
@@ -7756,7 +7932,11 @@
     "pts": 160
   },
   {
-    "name": "Connor Murphy",
+    "name": "Mathieu Joseph",
+    "pts": 160
+  },
+  {
+    "name": "Matthew Knies",
     "pts": 160
   },
   {
@@ -7780,23 +7960,15 @@
     "pts": 159
   },
   {
-    "name": "Luke Glendening",
-    "pts": 159
-  },
-  {
-    "name": "Adam Pelech",
-    "pts": 159
-  },
-  {
     "name": "Nick Ritchie",
     "pts": 159
   },
   {
-    "name": "Jordan Greenway",
+    "name": "Thomas Novak",
     "pts": 159
   },
   {
-    "name": "Morgan Geekie",
+    "name": "Eric Robinson",
     "pts": 159
   },
   {
@@ -7816,11 +7988,11 @@
     "pts": 158
   },
   {
-    "name": "Vinnie Hinostroza",
+    "name": "Danny DeKeyser",
     "pts": 158
   },
   {
-    "name": "Danny DeKeyser",
+    "name": "Brandon Tanev",
     "pts": 158
   },
   {
@@ -7840,11 +8012,15 @@
     "pts": 157
   },
   {
-    "name": "Anton Lundell",
+    "name": "Mark Jankowski",
     "pts": 157
   },
   {
-    "name": "Andrei Kuzmenko",
+    "name": "John Marino",
+    "pts": 157
+  },
+  {
+    "name": "Cole Perfetti",
     "pts": 157
   },
   {
@@ -7868,15 +8044,15 @@
     "pts": 156
   },
   {
+    "name": "Nils Hoglander",
+    "pts": 156
+  },
+  {
     "name": "Ray Allison",
     "pts": 155
   },
   {
     "name": "Real Lemieux",
-    "pts": 155
-  },
-  {
-    "name": "Nick Jensen",
     "pts": 155
   },
   {
@@ -7888,19 +8064,11 @@
     "pts": 155
   },
   {
-    "name": "Jason Dickinson",
+    "name": "Brett Kulak",
     "pts": 155
   },
   {
-    "name": "Brandon Tanev",
-    "pts": 155
-  },
-  {
-    "name": "David Kampf",
-    "pts": 155
-  },
-  {
-    "name": "Philipp Kurashev",
+    "name": "Barrett Hayton",
     "pts": 155
   },
   {
@@ -7928,11 +8096,11 @@
     "pts": 154
   },
   {
-    "name": "Eeli Tolvanen",
+    "name": "Brendan Smith",
     "pts": 154
   },
   {
-    "name": "Morgan Frost",
+    "name": "Connor McMichael",
     "pts": 154
   },
   {
@@ -7964,7 +8132,11 @@
     "pts": 153
   },
   {
-    "name": "Sean Kuraly",
+    "name": "Joel Edmundson",
+    "pts": 153
+  },
+  {
+    "name": "Shane Pinto",
     "pts": 153
   },
   {
@@ -7988,23 +8160,23 @@
     "pts": 152
   },
   {
-    "name": "Brendan Smith",
-    "pts": 152
-  },
-  {
     "name": "Carl Gunnarsson",
     "pts": 152
   },
   {
-    "name": "Teddy Blueger",
+    "name": "Jake Evans",
     "pts": 152
   },
   {
-    "name": "Freddy Gaudreau",
+    "name": "Mason Appleton",
     "pts": 152
   },
   {
-    "name": "Ross Colton",
+    "name": "Luke Kunin",
+    "pts": 152
+  },
+  {
+    "name": "Logan Cooley",
     "pts": 152
   },
   {
@@ -8036,7 +8208,7 @@
     "pts": 151
   },
   {
-    "name": "Nils Hoglander",
+    "name": "Alex Newhook",
     "pts": 151
   },
   {
@@ -8056,15 +8228,11 @@
     "pts": 150
   },
   {
-    "name": "Josh Manson",
+    "name": "Garnet Hathaway",
     "pts": 150
   },
   {
-    "name": "Jake McCabe",
-    "pts": 150
-  },
-  {
-    "name": "JJ Peterka",
+    "name": "Bowen Byram",
     "pts": 150
   },
   {
@@ -8096,7 +8264,19 @@
     "pts": 149
   },
   {
-    "name": "Mathieu Joseph",
+    "name": "Matt Roy",
+    "pts": 149
+  },
+  {
+    "name": "Fabian Zetterlund",
+    "pts": 149
+  },
+  {
+    "name": "Noah Cates",
+    "pts": 149
+  },
+  {
+    "name": "Pavel Dorofeyev",
     "pts": 149
   },
   {
@@ -8132,6 +8312,10 @@
     "pts": 148
   },
   {
+    "name": "Jack Quinn",
+    "pts": 148
+  },
+  {
     "name": "Red Beattie",
     "pts": 147
   },
@@ -8145,18 +8329,6 @@
   },
   {
     "name": "Danny Markov",
-    "pts": 147
-  },
-  {
-    "name": "Trevor van Riemsdyk",
-    "pts": 147
-  },
-  {
-    "name": "Garnet Hathaway",
-    "pts": 147
-  },
-  {
-    "name": "Vladislav Gavrikov",
     "pts": 147
   },
   {
@@ -8196,11 +8368,7 @@
     "pts": 146
   },
   {
-    "name": "Jamie Oleksiak",
-    "pts": 146
-  },
-  {
-    "name": "Matty Beniers",
+    "name": "Lane Hutson",
     "pts": 146
   },
   {
@@ -8240,6 +8408,18 @@
     "pts": 145
   },
   {
+    "name": "Sean Walker",
+    "pts": 145
+  },
+  {
+    "name": "Rasmus Sandin",
+    "pts": 145
+  },
+  {
+    "name": "Blake Lizotte",
+    "pts": 145
+  },
+  {
     "name": "Joe Benoit",
     "pts": 144
   },
@@ -8272,7 +8452,15 @@
     "pts": 144
   },
   {
-    "name": "K'Andre Miller",
+    "name": "Sonny Milano",
+    "pts": 144
+  },
+  {
+    "name": "Noel Acciari",
+    "pts": 144
+  },
+  {
+    "name": "Sean Durzi",
     "pts": 144
   },
   {
@@ -8300,11 +8488,7 @@
     "pts": 143
   },
   {
-    "name": "Brett Kulak",
-    "pts": 143
-  },
-  {
-    "name": "William Carrier",
+    "name": "Darren Raddysh",
     "pts": 143
   },
   {
@@ -8336,15 +8520,15 @@
     "pts": 142
   },
   {
-    "name": "Luke Kunin",
-    "pts": 142
-  },
-  {
-    "name": "Sam Steel",
+    "name": "Michael Rasmussen",
     "pts": 142
   },
   {
     "name": "Quinton Byfield",
+    "pts": 142
+  },
+  {
+    "name": "Luke Evangelista",
     "pts": 142
   },
   {
@@ -8376,11 +8560,7 @@
     "pts": 141
   },
   {
-    "name": "Brett Howden",
-    "pts": 141
-  },
-  {
-    "name": "Kirill Marchenko",
+    "name": "Leo Carlsson",
     "pts": 141
   },
   {
@@ -8416,15 +8596,31 @@
     "pts": 140
   },
   {
+    "name": "Ryan Reaves",
+    "pts": 140
+  },
+  {
     "name": "Matt Beleskey",
     "pts": 140
   },
   {
-    "name": "Kailer Yamamoto",
+    "name": "Erik Gudbranson",
     "pts": 140
   },
   {
-    "name": "Mason McTavish",
+    "name": "Scott Mayfield",
+    "pts": 140
+  },
+  {
+    "name": "Owen Power",
+    "pts": 140
+  },
+  {
+    "name": "Cole Sillinger",
+    "pts": 140
+  },
+  {
+    "name": "Adam Fantilli",
     "pts": 140
   },
   {
@@ -8449,6 +8645,14 @@
   },
   {
     "name": "Drew Miller",
+    "pts": 139
+  },
+  {
+    "name": "Ben Hutton",
+    "pts": 139
+  },
+  {
+    "name": "Thomas Harley",
     "pts": 139
   },
   {
@@ -8508,7 +8712,7 @@
     "pts": 138
   },
   {
-    "name": "Mason Appleton",
+    "name": "Kent Johnson",
     "pts": 138
   },
   {
@@ -8520,15 +8724,7 @@
     "pts": 137
   },
   {
-    "name": "Ryan Reaves",
-    "pts": 137
-  },
-  {
     "name": "Jordie Benn",
-    "pts": 137
-  },
-  {
-    "name": "Erik Gudbranson",
     "pts": 137
   },
   {
@@ -8596,11 +8792,11 @@
     "pts": 136
   },
   {
-    "name": "Mark Jankowski",
+    "name": "Kirby Dach",
     "pts": 136
   },
   {
-    "name": "Sonny Milano",
+    "name": "Marco Rossi",
     "pts": 136
   },
   {
@@ -8652,6 +8848,10 @@
     "pts": 134
   },
   {
+    "name": "Kiefer Sherwood",
+    "pts": 134
+  },
+  {
     "name": "Glenn Brydson",
     "pts": 133
   },
@@ -8661,6 +8861,14 @@
   },
   {
     "name": "Anton Volchenkov",
+    "pts": 133
+  },
+  {
+    "name": "Mike Reilly",
+    "pts": 133
+  },
+  {
+    "name": "Peyton Krebs",
     "pts": 133
   },
   {
@@ -8688,7 +8896,11 @@
     "pts": 132
   },
   {
-    "name": "Owen Tippett",
+    "name": "Dylan Holloway",
+    "pts": 132
+  },
+  {
+    "name": "Jake Neighbours",
     "pts": 132
   },
   {
@@ -8724,7 +8936,11 @@
     "pts": 131
   },
   {
-    "name": "Michael Amadio",
+    "name": "Curtis Lazar",
+    "pts": 131
+  },
+  {
+    "name": "Troy Stecher",
     "pts": 131
   },
   {
@@ -8760,19 +8976,7 @@
     "pts": 130
   },
   {
-    "name": "Joel Edmundson",
-    "pts": 130
-  },
-  {
-    "name": "Matt Roy",
-    "pts": 130
-  },
-  {
-    "name": "Barrett Hayton",
-    "pts": 130
-  },
-  {
-    "name": "Matias Maccelli",
+    "name": "Ridly Greig",
     "pts": 130
   },
   {
@@ -8797,10 +9001,6 @@
   },
   {
     "name": "Matt Hendricks",
-    "pts": 129
-  },
-  {
-    "name": "Eetu Luostarinen",
     "pts": 129
   },
   {
@@ -8848,23 +9048,15 @@
     "pts": 128
   },
   {
-    "name": "Jake Evans",
-    "pts": 128
-  },
-  {
     "name": "Jesse Puljujarvi",
     "pts": 128
   },
   {
-    "name": "Michael Rasmussen",
+    "name": "Ryan Poehling",
     "pts": 128
   },
   {
-    "name": "Ryan McLeod",
-    "pts": 128
-  },
-  {
-    "name": "Connor Bedard",
+    "name": "Luke Hughes",
     "pts": 128
   },
   {
@@ -8900,7 +9092,7 @@
     "pts": 127
   },
   {
-    "name": "Jake Sanderson",
+    "name": "Brock Faber",
     "pts": 127
   },
   {
@@ -8928,11 +9120,7 @@
     "pts": 126
   },
   {
-    "name": "Blake Lizotte",
-    "pts": 126
-  },
-  {
-    "name": "Alex Newhook",
+    "name": "Brandon Carlo",
     "pts": 126
   },
   {
@@ -8965,18 +9153,6 @@
   },
   {
     "name": "Dale Weise",
-    "pts": 125
-  },
-  {
-    "name": "Scott Mayfield",
-    "pts": 125
-  },
-  {
-    "name": "Curtis Lazar",
-    "pts": 125
-  },
-  {
-    "name": "Cole Perfetti",
     "pts": 125
   },
   {
@@ -9021,14 +9197,6 @@
   },
   {
     "name": "Magnus Paajarvi",
-    "pts": 124
-  },
-  {
-    "name": "Mike Reilly",
-    "pts": 124
-  },
-  {
-    "name": "Ben Hutton",
     "pts": 124
   },
   {
@@ -9077,10 +9245,6 @@
   },
   {
     "name": "Marcus Kruger",
-    "pts": 123
-  },
-  {
-    "name": "Eric Robinson",
     "pts": 123
   },
   {
@@ -9160,11 +9324,7 @@
     "pts": 121
   },
   {
-    "name": "John Marino",
-    "pts": 121
-  },
-  {
-    "name": "Kirby Dach",
+    "name": "Adam Gaudette",
     "pts": 121
   },
   {
@@ -9193,6 +9353,26 @@
   },
   {
     "name": "Brian Sutherby",
+    "pts": 120
+  },
+  {
+    "name": "Tomas Nosek",
+    "pts": 120
+  },
+  {
+    "name": "Erik Cernak",
+    "pts": 120
+  },
+  {
+    "name": "Keegan Kolesar",
+    "pts": 120
+  },
+  {
+    "name": "Yakov Trenin",
+    "pts": 120
+  },
+  {
+    "name": "Simon Holmstrom",
     "pts": 120
   },
   {
@@ -9248,11 +9428,15 @@
     "pts": 119
   },
   {
-    "name": "Noel Acciari",
+    "name": "Ryan Graves",
     "pts": 119
   },
   {
-    "name": "Aliaksei Protas",
+    "name": "Taylor Raddysh",
+    "pts": 119
+  },
+  {
+    "name": "Cody Glass",
     "pts": 119
   },
   {
@@ -9304,11 +9488,15 @@
     "pts": 118
   },
   {
+    "name": "Nicolas Deslauriers",
+    "pts": 118
+  },
+  {
     "name": "Travis Boyd",
     "pts": 118
   },
   {
-    "name": "Ryan Graves",
+    "name": "Jackson LaCombe",
     "pts": 118
   },
   {
@@ -9348,18 +9536,6 @@
     "pts": 117
   },
   {
-    "name": "Thomas Novak",
-    "pts": 117
-  },
-  {
-    "name": "Troy Stecher",
-    "pts": 117
-  },
-  {
-    "name": "Sean Durzi",
-    "pts": 117
-  },
-  {
     "name": "Mike Christie",
     "pts": 116
   },
@@ -9388,27 +9564,7 @@
     "pts": 116
   },
   {
-    "name": "Nicolas Deslauriers",
-    "pts": 116
-  },
-  {
     "name": "Andreas Johnsson",
-    "pts": 116
-  },
-  {
-    "name": "Tomas Nosek",
-    "pts": 116
-  },
-  {
-    "name": "Fabian Zetterlund",
-    "pts": 116
-  },
-  {
-    "name": "Rasmus Sandin",
-    "pts": 116
-  },
-  {
-    "name": "Kent Johnson",
     "pts": 116
   },
   {
@@ -9437,6 +9593,10 @@
   },
   {
     "name": "Brandon Prust",
+    "pts": 115
+  },
+  {
+    "name": "Tanner Jeannot",
     "pts": 115
   },
   {
@@ -9476,7 +9636,19 @@
     "pts": 114
   },
   {
-    "name": "Sean Walker",
+    "name": "Tyson Jost",
+    "pts": 114
+  },
+  {
+    "name": "Mario Ferraro",
+    "pts": 114
+  },
+  {
+    "name": "Cutter Gauthier",
+    "pts": 114
+  },
+  {
+    "name": "Matvei Michkov",
     "pts": 114
   },
   {
@@ -9505,6 +9677,14 @@
   },
   {
     "name": "Denis Gurianov",
+    "pts": 113
+  },
+  {
+    "name": "Dmitri Voronkov",
+    "pts": 113
+  },
+  {
+    "name": "Egor Chinakhov",
     "pts": 113
   },
   {
@@ -9540,7 +9720,7 @@
     "pts": 112
   },
   {
-    "name": "Brandon Carlo",
+    "name": "Henri Jokiharju",
     "pts": 112
   },
   {
@@ -9584,11 +9764,19 @@
     "pts": 111
   },
   {
-    "name": "Owen Power",
+    "name": "Tyler Pitlick",
     "pts": 111
   },
   {
-    "name": "Juraj Slafkovský",
+    "name": "Jake Walman",
+    "pts": 111
+  },
+  {
+    "name": "Ryan Lindgren",
+    "pts": 111
+  },
+  {
+    "name": "Alexandre Texier",
     "pts": 111
   },
   {
@@ -9617,14 +9805,6 @@
   },
   {
     "name": "Radek Martinek",
-    "pts": 110
-  },
-  {
-    "name": "William Eklund",
-    "pts": 110
-  },
-  {
-    "name": "Dylan Guenther",
     "pts": 110
   },
   {
@@ -9664,11 +9844,7 @@
     "pts": 109
   },
   {
-    "name": "Tyler Pitlick",
-    "pts": 109
-  },
-  {
-    "name": "Erik Cernak",
+    "name": "Alexandre Carrier",
     "pts": 109
   },
   {
@@ -9676,7 +9852,11 @@
     "pts": 109
   },
   {
-    "name": "Logan Cooley",
+    "name": "Dante Fabbro",
+    "pts": 109
+  },
+  {
+    "name": "Alex Laferriere",
     "pts": 109
   },
   {
@@ -9697,14 +9877,6 @@
   },
   {
     "name": "Stephane Veilleux",
-    "pts": 108
-  },
-  {
-    "name": "Bowen Byram",
-    "pts": 108
-  },
-  {
-    "name": "Connor McMichael",
     "pts": 108
   },
   {
@@ -9748,15 +9920,11 @@
     "pts": 107
   },
   {
-    "name": "Shane Pinto",
+    "name": "Jack McBain",
     "pts": 107
   },
   {
     "name": "Alexander Barabanov",
-    "pts": 107
-  },
-  {
-    "name": "Cole Sillinger",
     "pts": 107
   },
   {
@@ -9789,6 +9957,10 @@
   },
   {
     "name": "Paul Ranger",
+    "pts": 106
+  },
+  {
+    "name": "Colin Blackwell",
     "pts": 106
   },
   {
@@ -9825,6 +9997,18 @@
   },
   {
     "name": "Nikita Zaitsev",
+    "pts": 105
+  },
+  {
+    "name": "Jesper Boqvist",
+    "pts": 105
+  },
+  {
+    "name": "Logan O'Connor",
+    "pts": 105
+  },
+  {
+    "name": "Bobby McMann",
     "pts": 105
   },
   {
@@ -9872,6 +10056,22 @@
     "pts": 104
   },
   {
+    "name": "Samuel Blais",
+    "pts": 104
+  },
+  {
+    "name": "Drew O'Connor",
+    "pts": 104
+  },
+  {
+    "name": "Will Cuylle",
+    "pts": 104
+  },
+  {
+    "name": "Will Smith",
+    "pts": 104
+  },
+  {
     "name": "Christian Bordeleau",
     "pts": 103
   },
@@ -9916,15 +10116,15 @@
     "pts": 103
   },
   {
-    "name": "Keegan Kolesar",
+    "name": "Adam Boqvist",
     "pts": 103
   },
   {
-    "name": "Logan O'Connor",
+    "name": "Nico Sturm",
     "pts": 103
   },
   {
-    "name": "Thomas Harley",
+    "name": "Cam York",
     "pts": 103
   },
   {
@@ -9972,11 +10172,19 @@
     "pts": 102
   },
   {
-    "name": "Ryan Lindgren",
+    "name": "Zach Aston-Reese",
     "pts": 102
   },
   {
-    "name": "Noah Cates",
+    "name": "Mikey Anderson",
+    "pts": 102
+  },
+  {
+    "name": "Martin Fehervary",
+    "pts": 102
+  },
+  {
+    "name": "Jamie Drysdale",
     "pts": 102
   },
   {
@@ -10032,7 +10240,15 @@
     "pts": 101
   },
   {
-    "name": "Marco Rossi",
+    "name": "Artem Zub",
+    "pts": 101
+  },
+  {
+    "name": "Matt Coronato",
+    "pts": 101
+  },
+  {
+    "name": "Zach Benson",
     "pts": 101
   },
   {
@@ -10072,7 +10288,7 @@
     "pts": 100
   },
   {
-    "name": "Taylor Raddysh",
+    "name": "Tyson Foerster",
     "pts": 100
   },
   {
@@ -10116,7 +10332,15 @@
     "pts": 99
   },
   {
-    "name": "Adam Boqvist",
+    "name": "Carson Soucy",
+    "pts": 99
+  },
+  {
+    "name": "Adam Erne",
+    "pts": 99
+  },
+  {
+    "name": "Sam Lafferty",
     "pts": 99
   },
   {
@@ -10164,15 +10388,11 @@
     "pts": 98
   },
   {
-    "name": "Tyson Jost",
+    "name": "Nicolas Hague",
     "pts": 98
   },
   {
-    "name": "Dante Fabbro",
-    "pts": 98
-  },
-  {
-    "name": "Kiefer Sherwood",
+    "name": "Bobby Brink",
     "pts": 98
   },
   {
@@ -10212,23 +10432,7 @@
     "pts": 97
   },
   {
-    "name": "Sam Lafferty",
-    "pts": 97
-  },
-  {
-    "name": "Yakov Trenin",
-    "pts": 97
-  },
-  {
-    "name": "Zach Aston-Reese",
-    "pts": 97
-  },
-  {
-    "name": "Henri Jokiharju",
-    "pts": 97
-  },
-  {
-    "name": "Jack Quinn",
+    "name": "Justin Holl",
     "pts": 97
   },
   {
@@ -10264,15 +10468,23 @@
     "pts": 96
   },
   {
-    "name": "Samuel Blais",
+    "name": "Dakota Joshua",
     "pts": 96
   },
   {
-    "name": "Adam Gaudette",
+    "name": "Steven Lorentz",
     "pts": 96
   },
   {
-    "name": "Jake Neighbours",
+    "name": "Isac Lundeström",
+    "pts": 96
+  },
+  {
+    "name": "Vasily Podkolzin",
+    "pts": 96
+  },
+  {
+    "name": "Logan Stankoven",
     "pts": 96
   },
   {
@@ -10316,15 +10528,11 @@
     "pts": 95
   },
   {
-    "name": "Justin Holl",
-    "pts": 95
-  },
-  {
     "name": "Cedric Paquette",
     "pts": 95
   },
   {
-    "name": "Ridly Greig",
+    "name": "Philip Tomasino",
     "pts": 95
   },
   {
@@ -10344,15 +10552,7 @@
     "pts": 94
   },
   {
-    "name": "Peyton Krebs",
-    "pts": 94
-  },
-  {
-    "name": "Philip Tomasino",
-    "pts": 94
-  },
-  {
-    "name": "Matthew Knies",
+    "name": "Jake Middleton",
     "pts": 94
   },
   {
@@ -10408,15 +10608,7 @@
     "pts": 93
   },
   {
-    "name": "Tanner Jeannot",
-    "pts": 93
-  },
-  {
-    "name": "Cody Glass",
-    "pts": 93
-  },
-  {
-    "name": "Luke Hughes",
+    "name": "Timothy Liljegren",
     "pts": 93
   },
   {
@@ -10468,15 +10660,11 @@
     "pts": 92
   },
   {
-    "name": "Jesper Boqvist",
+    "name": "Mathieu Olivier",
     "pts": 92
   },
   {
-    "name": "Ryan Poehling",
-    "pts": 92
-  },
-  {
-    "name": "Nico Sturm",
+    "name": "Jordan Spence",
     "pts": 92
   },
   {
@@ -10525,22 +10713,6 @@
   },
   {
     "name": "James Sheppard",
-    "pts": 91
-  },
-  {
-    "name": "Colin Blackwell",
-    "pts": 91
-  },
-  {
-    "name": "Adam Erne",
-    "pts": 91
-  },
-  {
-    "name": "Jake Walman",
-    "pts": 91
-  },
-  {
-    "name": "Mario Ferraro",
     "pts": 91
   },
   {
@@ -10600,7 +10772,7 @@
     "pts": 90
   },
   {
-    "name": "Alexandre Texier",
+    "name": "Kevin Stenlund",
     "pts": 90
   },
   {
@@ -10648,6 +10820,22 @@
     "pts": 89
   },
   {
+    "name": "Sam Carrick",
+    "pts": 89
+  },
+  {
+    "name": "Carl Grundstrom",
+    "pts": 89
+  },
+  {
+    "name": "Parker Kelly",
+    "pts": 89
+  },
+  {
+    "name": "J.J. Moser",
+    "pts": 89
+  },
+  {
     "name": "Yvon Corriveau",
     "pts": 88
   },
@@ -10688,7 +10876,23 @@
     "pts": 88
   },
   {
+    "name": "Michael Carcone",
+    "pts": 88
+  },
+  {
+    "name": "Zach Whitecloud",
+    "pts": 88
+  },
+  {
     "name": "Filip Zadina",
+    "pts": 88
+  },
+  {
+    "name": "Nicholas Robertson",
+    "pts": 88
+  },
+  {
+    "name": "Pavel Mintyukov",
     "pts": 88
   },
   {
@@ -10752,11 +10956,11 @@
     "pts": 87
   },
   {
-    "name": "Carson Soucy",
+    "name": "Braden Schneider",
     "pts": 87
   },
   {
-    "name": "Alexandre Carrier",
+    "name": "Jackson Blake",
     "pts": 87
   },
   {
@@ -10812,7 +11016,11 @@
     "pts": 86
   },
   {
-    "name": "Luke Evangelista",
+    "name": "Joseph Veleno",
+    "pts": 86
+  },
+  {
+    "name": "Connor Zary",
     "pts": 86
   },
   {
@@ -10841,10 +11049,6 @@
   },
   {
     "name": "Brett Ritchie",
-    "pts": 85
-  },
-  {
-    "name": "Pavel Dorofeyev",
     "pts": 85
   },
   {
@@ -10900,7 +11104,15 @@
     "pts": 84
   },
   {
-    "name": "Isac Lundeström",
+    "name": "Mattias Samuelsson",
+    "pts": 84
+  },
+  {
+    "name": "Jack Drury",
+    "pts": 84
+  },
+  {
+    "name": "Alexander Romanov",
     "pts": 84
   },
   {
@@ -10948,11 +11160,19 @@
     "pts": 83
   },
   {
+    "name": "Connor Clifton",
+    "pts": 83
+  },
+  {
     "name": "Sven Andrighetto",
     "pts": 83
   },
   {
-    "name": "Nicolas Hague",
+    "name": "Will Borgen",
+    "pts": 83
+  },
+  {
+    "name": "Morgan Barron",
     "pts": 83
   },
   {
@@ -10960,11 +11180,7 @@
     "pts": 83
   },
   {
-    "name": "Alexander Romanov",
-    "pts": 83
-  },
-  {
-    "name": "Tyson Foerster",
+    "name": "Connor Dewar",
     "pts": 83
   },
   {
@@ -11012,15 +11228,15 @@
     "pts": 82
   },
   {
-    "name": "Mikey Anderson",
+    "name": "Nicolas Aube-Kubel",
     "pts": 82
   },
   {
-    "name": "Timothy Liljegren",
+    "name": "Jonas Siegenthaler",
     "pts": 82
   },
   {
-    "name": "Jack McBain",
+    "name": "Paul Cotter",
     "pts": 82
   },
   {
@@ -11076,23 +11292,15 @@
     "pts": 81
   },
   {
+    "name": "A.J. Greer",
+    "pts": 81
+  },
+  {
     "name": "Denis Malgin",
     "pts": 81
   },
   {
-    "name": "Joseph Veleno",
-    "pts": 81
-  },
-  {
-    "name": "Dmitri Voronkov",
-    "pts": 81
-  },
-  {
-    "name": "Dylan Holloway",
-    "pts": 81
-  },
-  {
-    "name": "Adam Fantilli",
+    "name": "Brandt Clarke",
     "pts": 81
   },
   {
@@ -11144,7 +11352,7 @@
     "pts": 80
   },
   {
-    "name": "Nicolas Aube-Kubel",
+    "name": "Jonatan Berggren",
     "pts": 80
   },
   {
@@ -11200,10 +11408,6 @@
     "pts": 79
   },
   {
-    "name": "Simon Holmstrom",
-    "pts": 79
-  },
-  {
     "name": "Bill Brydge",
     "pts": 78
   },
@@ -11252,15 +11456,11 @@
     "pts": 78
   },
   {
-    "name": "Dakota Joshua",
+    "name": "Nathan Bastian",
     "pts": 78
   },
   {
-    "name": "Jake Middleton",
-    "pts": 78
-  },
-  {
-    "name": "Steven Lorentz",
+    "name": "Shane Wright",
     "pts": 78
   },
   {
@@ -11308,7 +11508,7 @@
     "pts": 77
   },
   {
-    "name": "Connor Clifton",
+    "name": "Michael McCarron",
     "pts": 77
   },
   {
@@ -11321,10 +11521,6 @@
   },
   {
     "name": "Erik Brannstrom",
-    "pts": 77
-  },
-  {
-    "name": "Cam York",
     "pts": 77
   },
   {
@@ -11400,11 +11596,11 @@
     "pts": 76
   },
   {
-    "name": "Carl Grundstrom",
+    "name": "Arthur Kaliyev",
     "pts": 76
   },
   {
-    "name": "Brock Faber",
+    "name": "Philip Broberg",
     "pts": 76
   },
   {
@@ -11456,19 +11652,19 @@
     "pts": 75
   },
   {
+    "name": "Jalen Chatfield",
+    "pts": 75
+  },
+  {
+    "name": "Andrew Peeke",
+    "pts": 75
+  },
+  {
     "name": "Emil Bemstrom",
     "pts": 75
   },
   {
-    "name": "Martin Fehervary",
-    "pts": 75
-  },
-  {
-    "name": "Arthur Kaliyev",
-    "pts": 75
-  },
-  {
-    "name": "Drew O'Connor",
+    "name": "Zachary Bolduc",
     "pts": 75
   },
   {
@@ -11524,7 +11720,7 @@
     "pts": 74
   },
   {
-    "name": "Leo Carlsson",
+    "name": "Michael Eyssimont",
     "pts": 74
   },
   {
@@ -11572,11 +11768,7 @@
     "pts": 73
   },
   {
-    "name": "Sam Carrick",
-    "pts": 73
-  },
-  {
-    "name": "Darren Raddysh",
+    "name": "Alexander Petrovic",
     "pts": 73
   },
   {
@@ -11620,11 +11812,19 @@
     "pts": 72
   },
   {
-    "name": "Kevin Stenlund",
+    "name": "Ryan Lomberg",
+    "pts": 72
+  },
+  {
+    "name": "Jake Bean",
     "pts": 72
   },
   {
     "name": "Juuso Välimäki",
+    "pts": 72
+  },
+  {
+    "name": "Mason Lohrei",
     "pts": 72
   },
   {
@@ -11680,19 +11880,11 @@
     "pts": 71
   },
   {
-    "name": "Nathan Bastian",
+    "name": "Alexey Toropchenko",
     "pts": 71
   },
   {
-    "name": "Zach Whitecloud",
-    "pts": 71
-  },
-  {
-    "name": "Artem Zub",
-    "pts": 71
-  },
-  {
-    "name": "Egor Chinakhov",
+    "name": "Pontus Holmberg",
     "pts": 71
   },
   {
@@ -11756,11 +11948,15 @@
     "pts": 70
   },
   {
-    "name": "Jake Bean",
+    "name": "Brandon Duhaime",
     "pts": 70
   },
   {
-    "name": "Jamie Drysdale",
+    "name": "Ilya Lyubushkin",
+    "pts": 70
+  },
+  {
+    "name": "Alex Vlasic",
     "pts": 70
   },
   {
@@ -11840,7 +12036,15 @@
     "pts": 69
   },
   {
-    "name": "Braden Schneider",
+    "name": "Max Jones",
+    "pts": 69
+  },
+  {
+    "name": "Joel Kiviranta",
+    "pts": 69
+  },
+  {
+    "name": "Kaiden Guhle",
     "pts": 69
   },
   {
@@ -11896,15 +12100,7 @@
     "pts": 68
   },
   {
-    "name": "Will Borgen",
-    "pts": 68
-  },
-  {
-    "name": "Bobby Brink",
-    "pts": 68
-  },
-  {
-    "name": "Lane Hutson",
+    "name": "Frank Nazar",
     "pts": 68
   },
   {
@@ -11952,6 +12148,10 @@
     "pts": 67
   },
   {
+    "name": "Nathan Walker",
+    "pts": 67
+  },
+  {
     "name": "Oliver Kylington",
     "pts": 67
   },
@@ -11960,7 +12160,11 @@
     "pts": 67
   },
   {
-    "name": "Paul Cotter",
+    "name": "Niko Mikkola",
+    "pts": 67
+  },
+  {
+    "name": "Noah Gregor",
     "pts": 67
   },
   {
@@ -12032,19 +12236,11 @@
     "pts": 66
   },
   {
-    "name": "Jonas Siegenthaler",
+    "name": "Jonny Brodzinski",
     "pts": 66
   },
   {
-    "name": "Mathieu Olivier",
-    "pts": 66
-  },
-  {
-    "name": "Will Cuylle",
-    "pts": 66
-  },
-  {
-    "name": "Pavel Mintyukov",
+    "name": "Mavrik Bourque",
     "pts": 66
   },
   {
@@ -12108,11 +12304,23 @@
     "pts": 65
   },
   {
+    "name": "Nick Seeler",
+    "pts": 65
+  },
+  {
     "name": "Damien Brunner",
     "pts": 65
   },
   {
-    "name": "Alex Laferriere",
+    "name": "Dylan Samberg",
+    "pts": 65
+  },
+  {
+    "name": "Justin Barron",
+    "pts": 65
+  },
+  {
+    "name": "Sam Malinski",
     "pts": 65
   },
   {
@@ -12164,11 +12372,15 @@
     "pts": 64
   },
   {
-    "name": "Max Jones",
+    "name": "Justin Danforth",
     "pts": 64
   },
   {
-    "name": "Justin Danforth",
+    "name": "Cole Smith",
+    "pts": 64
+  },
+  {
+    "name": "Ivan Demidov",
     "pts": 64
   },
   {
@@ -12220,10 +12432,6 @@
     "pts": 63
   },
   {
-    "name": "Alexander Petrovic",
-    "pts": 63
-  },
-  {
     "name": "Carter Rowney",
     "pts": 63
   },
@@ -12232,15 +12440,15 @@
     "pts": 63
   },
   {
-    "name": "Ryan Lomberg",
+    "name": "Justin Brazeau",
     "pts": 63
   },
   {
-    "name": "Matvei Michkov",
+    "name": "Kevin Bahl",
     "pts": 63
   },
   {
-    "name": "Macklin Celebrini",
+    "name": "Mackie Samoskevich",
     "pts": 63
   },
   {
@@ -12312,6 +12520,14 @@
     "pts": 62
   },
   {
+    "name": "Logan Stanley",
+    "pts": 62
+  },
+  {
+    "name": "Lukas Reichel",
+    "pts": 62
+  },
+  {
     "name": "Fred Ahern",
     "pts": 61
   },
@@ -12352,23 +12568,19 @@
     "pts": 61
   },
   {
-    "name": "Andrew Peeke",
+    "name": "Kevin Rooney",
     "pts": 61
   },
   {
-    "name": "Brandon Duhaime",
+    "name": "Mark Kastelic",
     "pts": 61
   },
   {
-    "name": "Ilya Lyubushkin",
+    "name": "Ty Dellandrea",
     "pts": 61
   },
   {
-    "name": "Jordan Spence",
-    "pts": 61
-  },
-  {
-    "name": "Connor Zary",
+    "name": "Josh Doan",
     "pts": 61
   },
   {
@@ -12432,31 +12644,11 @@
     "pts": 60
   },
   {
-    "name": "Michael McCarron",
+    "name": "Simon Edvinsson",
     "pts": 60
   },
   {
-    "name": "Kevin Rooney",
-    "pts": 60
-  },
-  {
-    "name": "Alexey Toropchenko",
-    "pts": 60
-  },
-  {
-    "name": "Morgan Barron",
-    "pts": 60
-  },
-  {
-    "name": "Jackson LaCombe",
-    "pts": 60
-  },
-  {
-    "name": "Joel Kiviranta",
-    "pts": 60
-  },
-  {
-    "name": "J.J. Moser",
+    "name": "Beckett Sennecke",
     "pts": 60
   },
   {
@@ -12528,11 +12720,11 @@
     "pts": 59
   },
   {
-    "name": "Vasily Podkolzin",
+    "name": "Collin Graf",
     "pts": 59
   },
   {
-    "name": "Bobby McMann",
+    "name": "Matthew Schaefer",
     "pts": 59
   },
   {
@@ -12596,23 +12788,11 @@
     "pts": 58
   },
   {
-    "name": "Jalen Chatfield",
+    "name": "Jacob Bryson",
     "pts": 58
   },
   {
-    "name": "Noah Gregor",
-    "pts": 58
-  },
-  {
-    "name": "Jonatan Berggren",
-    "pts": 58
-  },
-  {
-    "name": "Kaiden Guhle",
-    "pts": 58
-  },
-  {
-    "name": "Zach Benson",
+    "name": "Nick Blankenburg",
     "pts": 58
   },
   {
@@ -12688,11 +12868,11 @@
     "pts": 57
   },
   {
-    "name": "Michael Carcone",
+    "name": "Josh Mahura",
     "pts": 57
   },
   {
-    "name": "Jack Drury",
+    "name": "Nick Perbix",
     "pts": 57
   },
   {
@@ -12776,27 +12956,19 @@
     "pts": 56
   },
   {
-    "name": "Nathan Walker",
+    "name": "Haydn Fleury",
     "pts": 56
   },
   {
-    "name": "Niko Mikkola",
+    "name": "Caleb Jones",
     "pts": 56
   },
   {
-    "name": "Michael Eyssimont",
+    "name": "Juuso Parssinen",
     "pts": 56
   },
   {
-    "name": "Nicholas Robertson",
-    "pts": 56
-  },
-  {
-    "name": "Justin Barron",
-    "pts": 56
-  },
-  {
-    "name": "Matt Coronato",
+    "name": "Marco Kasper",
     "pts": 56
   },
   {
@@ -12876,10 +13048,6 @@
     "pts": 55
   },
   {
-    "name": "Nick Seeler",
-    "pts": 55
-  },
-  {
     "name": "Josh Jooris",
     "pts": 55
   },
@@ -12888,11 +13056,27 @@
     "pts": 55
   },
   {
-    "name": "Caleb Jones",
+    "name": "Austin Czarnik",
     "pts": 55
   },
   {
-    "name": "Austin Czarnik",
+    "name": "Nils Lundkvist",
+    "pts": 55
+  },
+  {
+    "name": "Michael Kesselring",
+    "pts": 55
+  },
+  {
+    "name": "Tye Kartye",
+    "pts": 55
+  },
+  {
+    "name": "Alexander Holtz",
+    "pts": 55
+  },
+  {
+    "name": "Jimmy Snuggerud",
     "pts": 55
   },
   {
@@ -12956,7 +13140,7 @@
     "pts": 54
   },
   {
-    "name": "Josh Mahura",
+    "name": "Jansen Harkins",
     "pts": 54
   },
   {
@@ -12964,19 +13148,15 @@
     "pts": 54
   },
   {
+    "name": "Conor Timmins",
+    "pts": 54
+  },
+  {
     "name": "Maxime Comtois",
     "pts": 54
   },
   {
-    "name": "Parker Kelly",
-    "pts": 54
-  },
-  {
     "name": "Brett Leason",
-    "pts": 54
-  },
-  {
-    "name": "Lukas Reichel",
     "pts": 54
   },
   {
@@ -13048,15 +13228,11 @@
     "pts": 53
   },
   {
-    "name": "Michael Kesselring",
+    "name": "Johnathan Kovacevic",
     "pts": 53
   },
   {
-    "name": "Connor Dewar",
-    "pts": 53
-  },
-  {
-    "name": "Juuso Parssinen",
+    "name": "Gage Goncalves",
     "pts": 53
   },
   {
@@ -13140,19 +13316,11 @@
     "pts": 52
   },
   {
-    "name": "Haydn Fleury",
-    "pts": 52
-  },
-  {
     "name": "Sebastian Aho",
     "pts": 52
   },
   {
-    "name": "Cole Smith",
-    "pts": 52
-  },
-  {
-    "name": "Logan Stankoven",
+    "name": "Martin Pospisil",
     "pts": 52
   },
   {
@@ -13212,11 +13380,11 @@
     "pts": 51
   },
   {
-    "name": "Dylan Samberg",
+    "name": "Olen Zellweger",
     "pts": 51
   },
   {
-    "name": "Shane Wright",
+    "name": "Ryker Evans",
     "pts": 51
   },
   {
@@ -13261,18 +13429,6 @@
   },
   {
     "name": "Chad Ruhwedel",
-    "pts": 50
-  },
-  {
-    "name": "Jonny Brodzinski",
-    "pts": 50
-  },
-  {
-    "name": "Jacob Bryson",
-    "pts": 50
-  },
-  {
-    "name": "Ty Dellandrea",
     "pts": 50
   },
   {
@@ -13352,10 +13508,6 @@
     "pts": 49
   },
   {
-    "name": "A.J. Greer",
-    "pts": 49
-  },
-  {
     "name": "Rasmus Asplund",
     "pts": 49
   },
@@ -13364,15 +13516,15 @@
     "pts": 49
   },
   {
-    "name": "Pontus Holmberg",
+    "name": "Marat Khusnutdinov",
     "pts": 49
   },
   {
-    "name": "Martin Pospisil",
+    "name": "Emil Heineman",
     "pts": 49
   },
   {
-    "name": "Alex Vlasic",
+    "name": "Simon Nemec",
     "pts": 49
   },
   {
@@ -13476,6 +13628,14 @@
     "pts": 48
   },
   {
+    "name": "Beck Malenstyn",
+    "pts": 48
+  },
+  {
+    "name": "Urho Vaakanainen",
+    "pts": 48
+  },
+  {
     "name": "Jakob Pelletier",
     "pts": 48
   },
@@ -13533,6 +13693,14 @@
   },
   {
     "name": "Joey Anderson",
+    "pts": 47
+  },
+  {
+    "name": "Ty Emberson",
+    "pts": 47
+  },
+  {
+    "name": "Hendrix Lapierre",
     "pts": 47
   },
   {
@@ -13640,23 +13808,27 @@
     "pts": 46
   },
   {
+    "name": "Ross Johnston",
+    "pts": 46
+  },
+  {
     "name": "Nikolay Goldobin",
     "pts": 46
   },
   {
-    "name": "Jansen Harkins",
+    "name": "Parker Wotherspoon",
     "pts": 46
   },
   {
-    "name": "Conor Timmins",
+    "name": "Jeremy Lauzon",
     "pts": 46
   },
   {
-    "name": "Alexander Holtz",
+    "name": "Pierre-Olivier Joseph",
     "pts": 46
   },
   {
-    "name": "Mason Lohrei",
+    "name": "Ryan Leonard",
     "pts": 46
   },
   {
@@ -13720,6 +13892,10 @@
     "pts": 45
   },
   {
+    "name": "Joel Hanley",
+    "pts": 45
+  },
+  {
     "name": "Evgeny Svechnikov",
     "pts": 45
   },
@@ -13729,26 +13905,6 @@
   },
   {
     "name": "Michal Kempny",
-    "pts": 45
-  },
-  {
-    "name": "Johnathan Kovacevic",
-    "pts": 45
-  },
-  {
-    "name": "Kevin Bahl",
-    "pts": 45
-  },
-  {
-    "name": "Zachary Bolduc",
-    "pts": 45
-  },
-  {
-    "name": "Cutter Gauthier",
-    "pts": 45
-  },
-  {
-    "name": "Will Smith",
     "pts": 45
   },
   {
@@ -13820,11 +13976,7 @@
     "pts": 44
   },
   {
-    "name": "Nick Perbix",
-    "pts": 44
-  },
-  {
-    "name": "Nils Lundkvist",
+    "name": "Denton Mateychuk",
     "pts": 44
   },
   {
@@ -13924,7 +14076,15 @@
     "pts": 43
   },
   {
-    "name": "Mattias Samuelsson",
+    "name": "Philippe Myers",
+    "pts": 43
+  },
+  {
+    "name": "Egor Zamula",
+    "pts": 43
+  },
+  {
+    "name": "Alex Turcotte",
     "pts": 43
   },
   {
@@ -14036,19 +14196,15 @@
     "pts": 42
   },
   {
+    "name": "Dennis Cholowski",
+    "pts": 42
+  },
+  {
     "name": "Janne Kuokkanen",
     "pts": 42
   },
   {
     "name": "Jaret Anderson-Dolan",
-    "pts": 42
-  },
-  {
-    "name": "Urho Vaakanainen",
-    "pts": 42
-  },
-  {
-    "name": "Philip Broberg",
     "pts": 42
   },
   {
@@ -14136,7 +14292,7 @@
     "pts": 41
   },
   {
-    "name": "Philippe Myers",
+    "name": "Ryan Shea",
     "pts": 41
   },
   {
@@ -14144,7 +14300,7 @@
     "pts": 41
   },
   {
-    "name": "Brandt Clarke",
+    "name": "Linus Karlsson",
     "pts": 41
   },
   {
@@ -14260,10 +14416,6 @@
     "pts": 40
   },
   {
-    "name": "Dennis Cholowski",
-    "pts": 40
-  },
-  {
     "name": "Dylan Gambrell",
     "pts": 40
   },
@@ -14272,11 +14424,15 @@
     "pts": 40
   },
   {
-    "name": "Pierre-Olivier Joseph",
+    "name": "Oskar Bäck",
     "pts": 40
   },
   {
-    "name": "Egor Zamula",
+    "name": "Jordan Harris",
+    "pts": 40
+  },
+  {
+    "name": "Fraser Minten",
     "pts": 40
   },
   {
@@ -14348,6 +14504,10 @@
     "pts": 39
   },
   {
+    "name": "Liam O'Brien",
+    "pts": 39
+  },
+  {
     "name": "John Hayden",
     "pts": 39
   },
@@ -14356,7 +14516,15 @@
     "pts": 39
   },
   {
-    "name": "Mark Kastelic",
+    "name": "Oliver Kapanen",
+    "pts": 39
+  },
+  {
+    "name": "Uvis Balinskis",
+    "pts": 39
+  },
+  {
+    "name": "Maksim Tsyplakov",
     "pts": 39
   },
   {
@@ -14456,15 +14624,15 @@
     "pts": 38
   },
   {
-    "name": "Joel Hanley",
-    "pts": 38
-  },
-  {
     "name": "Michael Pezzetta",
     "pts": 38
   },
   {
     "name": "Rasmus Kupari",
+    "pts": 38
+  },
+  {
+    "name": "Matt Savoie",
     "pts": 38
   },
   {
@@ -14588,11 +14756,11 @@
     "pts": 37
   },
   {
-    "name": "Jordan Harris",
+    "name": "Cole Koepke",
     "pts": 37
   },
   {
-    "name": "Marco Kasper",
+    "name": "Kaedan Korczak",
     "pts": 37
   },
   {
@@ -14720,15 +14888,27 @@
     "pts": 36
   },
   {
+    "name": "Dominic Toninato",
+    "pts": 36
+  },
+  {
     "name": "Daniel Carr",
     "pts": 36
   },
   {
-    "name": "Logan Stanley",
+    "name": "Boris Katchouk",
     "pts": 36
   },
   {
-    "name": "Boris Katchouk",
+    "name": "Simon Benoit",
+    "pts": 36
+  },
+  {
+    "name": "Justin Sourdif",
+    "pts": 36
+  },
+  {
+    "name": "Emil Lilleberg",
     "pts": 36
   },
   {
@@ -14852,11 +15032,7 @@
     "pts": 35
   },
   {
-    "name": "Dominic Toninato",
-    "pts": 35
-  },
-  {
-    "name": "Liam O'Brien",
+    "name": "Brendan Gaunce",
     "pts": 35
   },
   {
@@ -14888,11 +15064,11 @@
     "pts": 35
   },
   {
-    "name": "Simon Edvinsson",
+    "name": "Wyatt Kaiser",
     "pts": 35
   },
   {
-    "name": "Maksim Tsyplakov",
+    "name": "Ben Kindel",
     "pts": 35
   },
   {
@@ -14992,19 +15168,11 @@
     "pts": 34
   },
   {
-    "name": "Beck Malenstyn",
+    "name": "Jayden Struble",
     "pts": 34
   },
   {
-    "name": "Jackson Blake",
-    "pts": 34
-  },
-  {
-    "name": "Ryker Evans",
-    "pts": 34
-  },
-  {
-    "name": "Nick Blankenburg",
+    "name": "Fedor Svechkov",
     "pts": 34
   },
   {
@@ -15104,11 +15272,11 @@
     "pts": 33
   },
   {
-    "name": "Jeremy Lauzon",
+    "name": "Alexander Nikishin",
     "pts": 33
   },
   {
-    "name": "Tye Kartye",
+    "name": "Arber Xhekaj",
     "pts": 33
   },
   {
@@ -15300,10 +15468,6 @@
     "pts": 32
   },
   {
-    "name": "Ross Johnston",
-    "pts": 32
-  },
-  {
     "name": "Kieffer Bellows",
     "pts": 32
   },
@@ -15317,6 +15481,14 @@
   },
   {
     "name": "Scott Perunovich",
+    "pts": 32
+  },
+  {
+    "name": "Elmer Soderblom",
+    "pts": 32
+  },
+  {
+    "name": "Louis Crevier",
     "pts": 32
   },
   {
@@ -15436,6 +15608,10 @@
     "pts": 31
   },
   {
+    "name": "Steven Santini",
+    "pts": 31
+  },
+  {
     "name": "Zack MacEwen",
     "pts": 31
   },
@@ -15444,11 +15620,23 @@
     "pts": 31
   },
   {
-    "name": "Hendrix Lapierre",
+    "name": "Arseny Gritsyuk",
     "pts": 31
   },
   {
-    "name": "Mackie Samoskevich",
+    "name": "Tyler Kleven",
+    "pts": 31
+  },
+  {
+    "name": "Calum Ritchie",
+    "pts": 31
+  },
+  {
+    "name": "Matthew Wood",
+    "pts": 31
+  },
+  {
+    "name": "Justin Hryckowian",
     "pts": 31
   },
   {
@@ -15560,10 +15748,6 @@
     "pts": 30
   },
   {
-    "name": "Steven Santini",
-    "pts": 30
-  },
-  {
     "name": "Dean Kukan",
     "pts": 30
   },
@@ -15572,7 +15756,11 @@
     "pts": 30
   },
   {
-    "name": "Simon Benoit",
+    "name": "Emmitt Finnie",
+    "pts": 30
+  },
+  {
+    "name": "Artyom Levshunov",
     "pts": 30
   },
   {
@@ -15676,15 +15864,11 @@
     "pts": 29
   },
   {
-    "name": "Brendan Gaunce",
-    "pts": 29
-  },
-  {
     "name": "Jiri Sekac",
     "pts": 29
   },
   {
-    "name": "Justin Brazeau",
+    "name": "Noah Juulsen",
     "pts": 29
   },
   {
@@ -15692,11 +15876,19 @@
     "pts": 29
   },
   {
+    "name": "Charle-Edouard D'Astous",
+    "pts": 29
+  },
+  {
+    "name": "Jacob Bernard-Docker",
+    "pts": 29
+  },
+  {
     "name": "Jesse Ylonen",
     "pts": 29
   },
   {
-    "name": "Alex Turcotte",
+    "name": "Drew Helleson",
     "pts": 29
   },
   {
@@ -15704,11 +15896,19 @@
     "pts": 29
   },
   {
-    "name": "Olen Zellweger",
+    "name": "Ryan Greene",
     "pts": 29
   },
   {
-    "name": "Arber Xhekaj",
+    "name": "Jiri Kulich",
+    "pts": 29
+  },
+  {
+    "name": "Adam Klapka",
+    "pts": 29
+  },
+  {
+    "name": "Easton Cowan",
     "pts": 29
   },
   {
@@ -15844,7 +16044,19 @@
     "pts": 28
   },
   {
+    "name": "Kurtis MacDermid",
+    "pts": 28
+  },
+  {
     "name": "Mirco Mueller",
+    "pts": 28
+  },
+  {
+    "name": "Juho Lammikko",
+    "pts": 28
+  },
+  {
+    "name": "Matt Luff",
     "pts": 28
   },
   {
@@ -15856,7 +16068,19 @@
     "pts": 28
   },
   {
+    "name": "Declan Chisholm",
+    "pts": 28
+  },
+  {
+    "name": "John Beecher",
+    "pts": 28
+  },
+  {
     "name": "Zachary Jones",
+    "pts": 28
+  },
+  {
+    "name": "Aatu Räty",
     "pts": 28
   },
   {
@@ -15956,10 +16180,6 @@
     "pts": 27
   },
   {
-    "name": "Kurtis MacDermid",
-    "pts": 27
-  },
-  {
     "name": "Jayce Hawryluk",
     "pts": 27
   },
@@ -15968,11 +16188,23 @@
     "pts": 27
   },
   {
-    "name": "Matt Luff",
+    "name": "Kyle MacLean",
     "pts": 27
   },
   {
-    "name": "Frank Nazar",
+    "name": "Noah Ostlund",
+    "pts": 27
+  },
+  {
+    "name": "Matthew Poitras",
+    "pts": 27
+  },
+  {
+    "name": "Danila Yurov",
+    "pts": 27
+  },
+  {
+    "name": "Gabe Perreault",
     "pts": 27
   },
   {
@@ -16076,10 +16308,6 @@
     "pts": 26
   },
   {
-    "name": "Juho Lammikko",
-    "pts": 26
-  },
-  {
     "name": "Logan Brown",
     "pts": 26
   },
@@ -16092,6 +16320,10 @@
     "pts": 26
   },
   {
+    "name": "Vincent Desharnais",
+    "pts": 26
+  },
+  {
     "name": "Sheldon Dries",
     "pts": 26
   },
@@ -16100,7 +16332,15 @@
     "pts": 26
   },
   {
-    "name": "Matthew Poitras",
+    "name": "Mitchell Chaffee",
+    "pts": 26
+  },
+  {
+    "name": "Braeden Bowman",
+    "pts": 26
+  },
+  {
+    "name": "Zeev Buium",
     "pts": 26
   },
   {
@@ -16256,15 +16496,7 @@
     "pts": 25
   },
   {
-    "name": "Mitchell Chaffee",
-    "pts": 25
-  },
-  {
-    "name": "Mavrik Bourque",
-    "pts": 25
-  },
-  {
-    "name": "Sam Malinski",
+    "name": "Liam Ohgren",
     "pts": 25
   },
   {
@@ -16388,6 +16620,10 @@
     "pts": 24
   },
   {
+    "name": "Mackenzie MacEachern",
+    "pts": 24
+  },
+  {
     "name": "Joakim Ryan",
     "pts": 24
   },
@@ -16400,23 +16636,15 @@
     "pts": 24
   },
   {
-    "name": "Jacob Bernard-Docker",
-    "pts": 24
-  },
-  {
     "name": "Valtteri Puustinen",
     "pts": 24
   },
   {
-    "name": "Emil Lilleberg",
+    "name": "Ethen Frank",
     "pts": 24
   },
   {
-    "name": "Jiri Kulich",
-    "pts": 24
-  },
-  {
-    "name": "Uvis Balinskis",
+    "name": "Noah Laba",
     "pts": 24
   },
   {
@@ -16604,7 +16832,7 @@
     "pts": 23
   },
   {
-    "name": "Ty Emberson",
+    "name": "Tyler Tucker",
     "pts": 23
   },
   {
@@ -16612,7 +16840,15 @@
     "pts": 23
   },
   {
-    "name": "Simon Nemec",
+    "name": "Samuel Helenius",
+    "pts": 23
+  },
+  {
+    "name": "Ben Meyers",
+    "pts": 23
+  },
+  {
+    "name": "Oliver Moore",
     "pts": 23
   },
   {
@@ -16824,6 +17060,10 @@
     "pts": 22
   },
   {
+    "name": "Shakir Mukhamadullin",
+    "pts": 22
+  },
+  {
     "name": "Walt Atanas",
     "pts": 21
   },
@@ -16960,6 +17200,10 @@
     "pts": 21
   },
   {
+    "name": "Dennis Gilbert",
+    "pts": 21
+  },
+  {
     "name": "Christian Wolanin",
     "pts": 21
   },
@@ -16968,7 +17212,11 @@
     "pts": 21
   },
   {
-    "name": "Declan Chisholm",
+    "name": "Jonah Gadjovich",
+    "pts": 21
+  },
+  {
+    "name": "Nick DeSimone",
     "pts": 21
   },
   {
@@ -16976,11 +17224,23 @@
     "pts": 21
   },
   {
-    "name": "Kaedan Korczak",
+    "name": "Adam Wilsby",
     "pts": 21
   },
   {
-    "name": "John Beecher",
+    "name": "Dalibor Dvorsky",
+    "pts": 21
+  },
+  {
+    "name": "Axel Sandin-Pellikka",
+    "pts": 21
+  },
+  {
+    "name": "Tom Willander",
+    "pts": 21
+  },
+  {
+    "name": "Michael Misa",
     "pts": 21
   },
   {
@@ -17192,19 +17452,11 @@
     "pts": 20
   },
   {
-    "name": "Mackenzie MacEachern",
-    "pts": 20
-  },
-  {
     "name": "Ben Harpur",
     "pts": 20
   },
   {
     "name": "Andreas Englund",
-    "pts": 20
-  },
-  {
-    "name": "Dennis Gilbert",
     "pts": 20
   },
   {
@@ -17220,15 +17472,23 @@
     "pts": 20
   },
   {
-    "name": "Cole Koepke",
+    "name": "Albert Johansson",
     "pts": 20
   },
   {
-    "name": "Kyle MacLean",
+    "name": "Emil Andrae",
     "pts": 20
   },
   {
-    "name": "Gage Goncalves",
+    "name": "Colton Dach",
+    "pts": 20
+  },
+  {
+    "name": "Zachary L'Heureux",
+    "pts": 20
+  },
+  {
+    "name": "Matvei Gridin",
     "pts": 20
   },
   {
@@ -17376,15 +17636,11 @@
     "pts": 19
   },
   {
-    "name": "Noah Juulsen",
-    "pts": 19
-  },
-  {
     "name": "Sergey Kalinin",
     "pts": 19
   },
   {
-    "name": "Vincent Desharnais",
+    "name": "Alex Barré-Boulet",
     "pts": 19
   },
   {
@@ -17404,7 +17660,35 @@
     "pts": 19
   },
   {
-    "name": "Elmer Soderblom",
+    "name": "Spencer Stastney",
+    "pts": 19
+  },
+  {
+    "name": "John Leonard",
+    "pts": 19
+  },
+  {
+    "name": "Tobias Bjornfot",
+    "pts": 19
+  },
+  {
+    "name": "Alex Steeves",
+    "pts": 19
+  },
+  {
+    "name": "Kevin Korchinski",
+    "pts": 19
+  },
+  {
+    "name": "Sam Rinzel",
+    "pts": 19
+  },
+  {
+    "name": "Max Sasson",
+    "pts": 19
+  },
+  {
+    "name": "Igor Chernyshov",
     "pts": 19
   },
   {
@@ -17600,11 +17884,11 @@
     "pts": 18
   },
   {
-    "name": "Alex Barré-Boulet",
+    "name": "Jake Christiansen",
     "pts": 18
   },
   {
-    "name": "Jonah Gadjovich",
+    "name": "Matthew Robertson",
     "pts": 18
   },
   {
@@ -17612,19 +17896,27 @@
     "pts": 18
   },
   {
-    "name": "Wyatt Kaiser",
-    "pts": 18
-  },
-  {
     "name": "Radim Zohorna",
     "pts": 18
   },
   {
-    "name": "Emil Heineman",
+    "name": "Mikael Pyyhtia",
     "pts": 18
   },
   {
     "name": "Walker Duehr",
+    "pts": 18
+  },
+  {
+    "name": "Logan Mailloux",
+    "pts": 18
+  },
+  {
+    "name": "Zack Ostapchuk",
+    "pts": 18
+  },
+  {
+    "name": "Maksim Shabanov",
     "pts": 18
   },
   {
@@ -17836,19 +18128,39 @@
     "pts": 17
   },
   {
+    "name": "Cole Reinhardt",
+    "pts": 17
+  },
+  {
     "name": "Reese Johnson",
     "pts": 17
   },
   {
-    "name": "Mikael Pyyhtia",
+    "name": "Vladislav Kolyachonok",
     "pts": 17
   },
   {
-    "name": "Fedor Svechkov",
+    "name": "Nikita Nesterenko",
     "pts": 17
   },
   {
-    "name": "Kevin Korchinski",
+    "name": "Landon Slaggert",
+    "pts": 17
+  },
+  {
+    "name": "Lian Bichsel",
+    "pts": 17
+  },
+  {
+    "name": "Conor Geekie",
+    "pts": 17
+  },
+  {
+    "name": "Denver Barkey",
+    "pts": 17
+  },
+  {
+    "name": "Berkly Catton",
     "pts": 17
   },
   {
@@ -18060,7 +18372,7 @@
     "pts": 16
   },
   {
-    "name": "Parker Wotherspoon",
+    "name": "Kyle Capobianco",
     "pts": 16
   },
   {
@@ -18072,15 +18384,15 @@
     "pts": 16
   },
   {
-    "name": "Oskar Bäck",
-    "pts": 16
-  },
-  {
-    "name": "Marat Khusnutdinov",
+    "name": "Adam Edstrom",
     "pts": 16
   },
   {
     "name": "David Jiricek",
+    "pts": 16
+  },
+  {
+    "name": "Marc Gatcomb",
     "pts": 16
   },
   {
@@ -18280,7 +18592,15 @@
     "pts": 15
   },
   {
+    "name": "Rodrigo Abols",
+    "pts": 15
+  },
+  {
     "name": "Lucas Carlsson",
+    "pts": 15
+  },
+  {
+    "name": "Jeffrey Viel",
     "pts": 15
   },
   {
@@ -18296,19 +18616,23 @@
     "pts": 15
   },
   {
-    "name": "John Leonard",
+    "name": "Cole Schwindt",
     "pts": 15
   },
   {
-    "name": "Jake Christiansen",
+    "name": "Ilya Solovyov",
     "pts": 15
   },
   {
-    "name": "Tobias Bjornfot",
+    "name": "Taylor Ward",
     "pts": 15
   },
   {
-    "name": "Zachary L'Heureux",
+    "name": "Dominic James",
+    "pts": 15
+  },
+  {
+    "name": "Nick Lardis",
     "pts": 15
   },
   {
@@ -18568,6 +18892,10 @@
     "pts": 14
   },
   {
+    "name": "Dakota Mermis",
+    "pts": 14
+  },
+  {
     "name": "Brendan Guhle",
     "pts": 14
   },
@@ -18592,23 +18920,19 @@
     "pts": 14
   },
   {
-    "name": "Drew Helleson",
+    "name": "Sam Colangelo",
     "pts": 14
   },
   {
-    "name": "Vladislav Kolyachonok",
+    "name": "Ville Koivunen",
     "pts": 14
   },
   {
-    "name": "Aatu Räty",
+    "name": "Nikita Grebenkin",
     "pts": 14
   },
   {
-    "name": "Samuel Helenius",
-    "pts": 14
-  },
-  {
-    "name": "Conor Geekie",
+    "name": "Sam Dickinson",
     "pts": 14
   },
   {
@@ -18856,7 +19180,11 @@
     "pts": 13
   },
   {
-    "name": "Dakota Mermis",
+    "name": "Scott Sabourin",
+    "pts": 13
+  },
+  {
+    "name": "Anton Blidh",
     "pts": 13
   },
   {
@@ -18880,11 +19208,19 @@
     "pts": 13
   },
   {
+    "name": "Dysin Mayo",
+    "pts": 13
+  },
+  {
     "name": "Yohann Auvitu",
     "pts": 13
   },
   {
-    "name": "Nick DeSimone",
+    "name": "Olle Lycksell",
+    "pts": 13
+  },
+  {
+    "name": "Jonathan Aspirot",
     "pts": 13
   },
   {
@@ -18892,19 +19228,31 @@
     "pts": 13
   },
   {
-    "name": "Tyler Kleven",
+    "name": "Ian Moore",
     "pts": 13
   },
   {
-    "name": "Sam Colangelo",
+    "name": "Matthew Kessel",
     "pts": 13
   },
   {
-    "name": "Denton Mateychuk",
+    "name": "Ivan Miroshnichenko",
     "pts": 13
   },
   {
-    "name": "Collin Graf",
+    "name": "Jani Nyman",
+    "pts": 13
+  },
+  {
+    "name": "Pavol Regenda",
+    "pts": 13
+  },
+  {
+    "name": "Elias Pettersson",
+    "pts": 13
+  },
+  {
+    "name": "Gavin Brindley",
     "pts": 13
   },
   {
@@ -19152,10 +19500,6 @@
     "pts": 12
   },
   {
-    "name": "Anton Blidh",
-    "pts": 12
-  },
-  {
     "name": "Carl Dahlstrom",
     "pts": 12
   },
@@ -19173,10 +19517,6 @@
   },
   {
     "name": "Clark Bishop",
-    "pts": 12
-  },
-  {
-    "name": "Dysin Mayo",
     "pts": 12
   },
   {
@@ -19200,11 +19540,27 @@
     "pts": 12
   },
   {
+    "name": "Victor Soderstrom",
+    "pts": 12
+  },
+  {
+    "name": "Max Crozier",
+    "pts": 12
+  },
+  {
     "name": "Nikolai Knyzhov",
     "pts": 12
   },
   {
+    "name": "Yan Kuznetsov",
+    "pts": 12
+  },
+  {
     "name": "Isaak Phillips",
+    "pts": 12
+  },
+  {
+    "name": "Scott Morrow",
     "pts": 12
   },
   {
@@ -19428,10 +19784,6 @@
     "pts": 11
   },
   {
-    "name": "Kyle Capobianco",
-    "pts": 11
-  },
-  {
     "name": "Adam Brooks",
     "pts": 11
   },
@@ -19441,10 +19793,6 @@
   },
   {
     "name": "Andreas Borgman",
-    "pts": 11
-  },
-  {
-    "name": "Olle Lycksell",
     "pts": 11
   },
   {
@@ -19468,15 +19816,15 @@
     "pts": 11
   },
   {
-    "name": "Victor Soderstrom",
-    "pts": 11
-  },
-  {
-    "name": "Adam Edstrom",
-    "pts": 11
-  },
-  {
     "name": "Connor Mackey",
+    "pts": 11
+  },
+  {
+    "name": "Matt Rempe",
+    "pts": 11
+  },
+  {
+    "name": "Ryan Ufko",
     "pts": 11
   },
   {
@@ -19484,11 +19832,27 @@
     "pts": 11
   },
   {
-    "name": "Adam Klapka",
+    "name": "Isak Rosen",
+    "pts": 11
+  },
+  {
+    "name": "Tyson Kozak",
+    "pts": 11
+  },
+  {
+    "name": "Luca Del Bel Belluz",
     "pts": 11
   },
   {
     "name": "Marcus Bjork",
+    "pts": 11
+  },
+  {
+    "name": "Stephen Halliday",
+    "pts": 11
+  },
+  {
+    "name": "Victor Mancini",
     "pts": 11
   },
   {
@@ -19796,11 +20160,19 @@
     "pts": 10
   },
   {
+    "name": "Justin Kirkland",
+    "pts": 10
+  },
+  {
     "name": "Max Willman",
     "pts": 10
   },
   {
     "name": "Filip Chlapik",
+    "pts": 10
+  },
+  {
+    "name": "Tanner Laczynski",
     "pts": 10
   },
   {
@@ -19812,7 +20184,11 @@
     "pts": 10
   },
   {
-    "name": "Jayden Struble",
+    "name": "Bo Groulx",
+    "pts": 10
+  },
+  {
+    "name": "Nolan Foote",
     "pts": 10
   },
   {
@@ -19828,27 +20204,31 @@
     "pts": 10
   },
   {
-    "name": "Shakir Mukhamadullin",
+    "name": "Jeff Malott",
     "pts": 10
   },
   {
-    "name": "Landon Slaggert",
+    "name": "Joel Nystrom",
     "pts": 10
   },
   {
-    "name": "Matt Rempe",
+    "name": "Zakhar Bardakov",
     "pts": 10
   },
   {
-    "name": "Matthew Kessel",
+    "name": "Otto Stenberg",
     "pts": 10
   },
   {
-    "name": "Luca Del Bel Belluz",
+    "name": "Zayne Parekh",
     "pts": 10
   },
   {
-    "name": "Ivan Miroshnichenko",
+    "name": "Cole Hutson",
+    "pts": 10
+  },
+  {
+    "name": "Porter Martone",
     "pts": 10
   },
   {
@@ -20232,7 +20612,7 @@
     "pts": 9
   },
   {
-    "name": "Spencer Stastney",
+    "name": "Jack St. Ivany",
     "pts": 9
   },
   {
@@ -20240,15 +20620,7 @@
     "pts": 9
   },
   {
-    "name": "Nolan Foote",
-    "pts": 9
-  },
-  {
     "name": "Nikita Alexandrov",
-    "pts": 9
-  },
-  {
-    "name": "Albert Johansson",
     "pts": 9
   },
   {
@@ -20260,15 +20632,31 @@
     "pts": 9
   },
   {
-    "name": "Josh Doan",
+    "name": "Brendan Brisson",
     "pts": 9
   },
   {
-    "name": "Lian Bichsel",
+    "name": "Jonathan Lekkerimäki",
     "pts": 9
   },
   {
-    "name": "Marc Gatcomb",
+    "name": "Rutger McGroarty",
+    "pts": 9
+  },
+  {
+    "name": "Alex Bump",
+    "pts": 9
+  },
+  {
+    "name": "Ivan Ivan",
+    "pts": 9
+  },
+  {
+    "name": "Nikolas Matinpalo",
+    "pts": 9
+  },
+  {
+    "name": "Anton Frondell",
     "pts": 9
   },
   {
@@ -20532,10 +20920,6 @@
     "pts": 8
   },
   {
-    "name": "Scott Sabourin",
-    "pts": 8
-  },
-  {
     "name": "Jean-Sebastien Dea",
     "pts": 8
   },
@@ -20544,11 +20928,11 @@
     "pts": 8
   },
   {
-    "name": "Justin Kirkland",
+    "name": "Nicolas Meloche",
     "pts": 8
   },
   {
-    "name": "Nicolas Meloche",
+    "name": "Colton White",
     "pts": 8
   },
   {
@@ -20561,6 +20945,10 @@
   },
   {
     "name": "Kole Lind",
+    "pts": 8
+  },
+  {
+    "name": "Jonas Rondbjerg",
     "pts": 8
   },
   {
@@ -20584,15 +20972,11 @@
     "pts": 8
   },
   {
-    "name": "Cole Schwindt",
+    "name": "Lassi Thomson",
     "pts": 8
   },
   {
-    "name": "Nikita Nesterenko",
-    "pts": 8
-  },
-  {
-    "name": "Brendan Brisson",
+    "name": "Donovan Sebrango",
     "pts": 8
   },
   {
@@ -20604,15 +20988,15 @@
     "pts": 8
   },
   {
-    "name": "Ben Meyers",
+    "name": "Brad Lambert",
     "pts": 8
   },
   {
-    "name": "Victor Mancini",
+    "name": "Reid Schaefer",
     "pts": 8
   },
   {
-    "name": "Ivan Ivan",
+    "name": "Lenni Hameenaho",
     "pts": 8
   },
   {
@@ -20984,7 +21368,7 @@
     "pts": 7
   },
   {
-    "name": "Jonas Rondbjerg",
+    "name": "Cale Fleury",
     "pts": 7
   },
   {
@@ -21016,23 +21400,11 @@
     "pts": 7
   },
   {
-    "name": "Louis Crevier",
+    "name": "Daemon Hunt",
     "pts": 7
   },
   {
-    "name": "Emil Andrae",
-    "pts": 7
-  },
-  {
-    "name": "Ilya Solovyov",
-    "pts": 7
-  },
-  {
-    "name": "Colton Dach",
-    "pts": 7
-  },
-  {
-    "name": "Ville Koivunen",
+    "name": "Ethan Del Mastro",
     "pts": 7
   },
   {
@@ -21040,7 +21412,11 @@
     "pts": 7
   },
   {
-    "name": "Liam Ohgren",
+    "name": "Hunter Brzustewicz",
+    "pts": 7
+  },
+  {
+    "name": "Nate Danielson",
     "pts": 7
   },
   {
@@ -21500,10 +21876,6 @@
     "pts": 6
   },
   {
-    "name": "Ryan Shea",
-    "pts": 6
-  },
-  {
     "name": "Brett Murray",
     "pts": 6
   },
@@ -21552,19 +21924,19 @@
     "pts": 6
   },
   {
-    "name": "Tyler Tucker",
-    "pts": 6
-  },
-  {
-    "name": "Linus Karlsson",
-    "pts": 6
-  },
-  {
     "name": "Jake Lucchini",
     "pts": 6
   },
   {
     "name": "Ronnie Attard",
+    "pts": 6
+  },
+  {
+    "name": "Ozzy Wiesblatt",
+    "pts": 6
+  },
+  {
+    "name": "Mike Benning",
     "pts": 6
   },
   {
@@ -21576,23 +21948,27 @@
     "pts": 6
   },
   {
-    "name": "Scott Morrow",
+    "name": "Matt Kiersted",
     "pts": 6
   },
   {
-    "name": "Ethan Del Mastro",
+    "name": "Jaroslav Chmelar",
     "pts": 6
   },
   {
-    "name": "Jonathan Lekkerimäki",
+    "name": "Arshdeep Bains",
     "pts": 6
   },
   {
-    "name": "Jani Nyman",
+    "name": "Isaiah George",
     "pts": 6
   },
   {
-    "name": "Artyom Levshunov",
+    "name": "Zach Metsa",
+    "pts": 6
+  },
+  {
+    "name": "Arttu Hyry",
     "pts": 6
   },
   {
@@ -22112,10 +22488,6 @@
     "pts": 5
   },
   {
-    "name": "Rodrigo Abols",
-    "pts": 5
-  },
-  {
     "name": "Andrew Poturalski",
     "pts": 5
   },
@@ -22129,14 +22501,6 @@
   },
   {
     "name": "Matthew Phillips",
-    "pts": 5
-  },
-  {
-    "name": "Tanner Laczynski",
-    "pts": 5
-  },
-  {
-    "name": "Jeffrey Viel",
     "pts": 5
   },
   {
@@ -22156,11 +22520,11 @@
     "pts": 5
   },
   {
-    "name": "Bo Groulx",
+    "name": "Angus Crookshank",
     "pts": 5
   },
   {
-    "name": "Lassi Thomson",
+    "name": "Noah Philp",
     "pts": 5
   },
   {
@@ -22168,19 +22532,19 @@
     "pts": 5
   },
   {
+    "name": "Andre Lee",
+    "pts": 5
+  },
+  {
+    "name": "Jack Finley",
+    "pts": 5
+  },
+  {
     "name": "Danil Gushchin",
     "pts": 5
   },
   {
-    "name": "Adam Wilsby",
-    "pts": 5
-  },
-  {
-    "name": "Matt Kiersted",
-    "pts": 5
-  },
-  {
-    "name": "Logan Mailloux",
+    "name": "Brennan Othmann",
     "pts": 5
   },
   {
@@ -22188,19 +22552,31 @@
     "pts": 5
   },
   {
-    "name": "Tyson Kozak",
+    "name": "Jacob Melanson",
     "pts": 5
   },
   {
-    "name": "Isaiah George",
+    "name": "Avery Hayes",
     "pts": 5
   },
   {
-    "name": "Fraser Minten",
+    "name": "Isaac Howard",
     "pts": 5
   },
   {
-    "name": "Sam Rinzel",
+    "name": "Elias Salomonsson",
+    "pts": 5
+  },
+  {
+    "name": "Sandis Vilmanis",
+    "pts": 5
+  },
+  {
+    "name": "David Tomasek",
+    "pts": 5
+  },
+  {
+    "name": "Tim Washe",
     "pts": 5
   },
   {
@@ -22784,7 +23160,7 @@
     "pts": 4
   },
   {
-    "name": "Colton White",
+    "name": "Riley Tufte",
     "pts": 4
   },
   {
@@ -22796,7 +23172,7 @@
     "pts": 4
   },
   {
-    "name": "Cale Fleury",
+    "name": "Dominik Shine",
     "pts": 4
   },
   {
@@ -22816,7 +23192,15 @@
     "pts": 4
   },
   {
-    "name": "Angus Crookshank",
+    "name": "Alec Regula",
+    "pts": 4
+  },
+  {
+    "name": "Filip Hallander",
+    "pts": 4
+  },
+  {
+    "name": "Curtis Douglas",
     "pts": 4
   },
   {
@@ -22840,6 +23224,10 @@
     "pts": 4
   },
   {
+    "name": "Josh Dunne",
+    "pts": 4
+  },
+  {
     "name": "James Malatesta",
     "pts": 4
   },
@@ -22852,23 +23240,55 @@
     "pts": 4
   },
   {
-    "name": "Zack Ostapchuk",
+    "name": "Vincent Iorio",
     "pts": 4
   },
   {
-    "name": "Jimmy Snuggerud",
+    "name": "Declan Carlile",
     "pts": 4
   },
   {
-    "name": "Oliver Moore",
+    "name": "Tristan Luneau",
     "pts": 4
   },
   {
-    "name": "Nikolas Matinpalo",
+    "name": "Adam Sykora",
+    "pts": 4
+  },
+  {
+    "name": "Jared Wright",
+    "pts": 4
+  },
+  {
+    "name": "Oliver Bonk",
+    "pts": 4
+  },
+  {
+    "name": "Samuel Honzek",
+    "pts": 4
+  },
+  {
+    "name": "Theo Lindstein",
+    "pts": 4
+  },
+  {
+    "name": "Bradly Nadeau",
+    "pts": 4
+  },
+  {
+    "name": "Josh Samanski",
+    "pts": 4
+  },
+  {
+    "name": "Konsta Helenius",
     "pts": 4
   },
   {
     "name": "Juha Jaaska",
+    "pts": 4
+  },
+  {
+    "name": "Ilya Protas",
     "pts": 4
   },
   {
@@ -23636,10 +24056,6 @@
     "pts": 3
   },
   {
-    "name": "Riley Tufte",
-    "pts": 3
-  },
-  {
     "name": "Nick Caamano",
     "pts": 3
   },
@@ -23648,7 +24064,19 @@
     "pts": 3
   },
   {
+    "name": "Keaton Middleton",
+    "pts": 3
+  },
+  {
+    "name": "Joona Koppanen",
+    "pts": 3
+  },
+  {
     "name": "C.J. Smith",
+    "pts": 3
+  },
+  {
+    "name": "Ben Jones",
     "pts": 3
   },
   {
@@ -23680,15 +24108,15 @@
     "pts": 3
   },
   {
+    "name": "Marshall Warren",
+    "pts": 3
+  },
+  {
     "name": "Nicholas Abruzzese",
     "pts": 3
   },
   {
-    "name": "Andre Lee",
-    "pts": 3
-  },
-  {
-    "name": "Alex Steeves",
+    "name": "Jack Ahcan",
     "pts": 3
   },
   {
@@ -23696,15 +24124,15 @@
     "pts": 3
   },
   {
+    "name": "Justin Robidas",
+    "pts": 3
+  },
+  {
+    "name": "Joakim Kemell",
+    "pts": 3
+  },
+  {
     "name": "Cam Lund",
-    "pts": 3
-  },
-  {
-    "name": "Tristan Luneau",
-    "pts": 3
-  },
-  {
-    "name": "Rutger McGroarty",
     "pts": 3
   },
   {
@@ -23716,15 +24144,15 @@
     "pts": 3
   },
   {
-    "name": "Pavol Regenda",
-    "pts": 3
-  },
-  {
-    "name": "Elias Pettersson",
+    "name": "Marek Alscher",
     "pts": 3
   },
   {
     "name": "Akito Hirose",
+    "pts": 3
+  },
+  {
+    "name": "Jacob Quillan",
     "pts": 3
   },
   {
@@ -24720,15 +25148,7 @@
     "pts": 2
   },
   {
-    "name": "Keaton Middleton",
-    "pts": 2
-  },
-  {
     "name": "Egor Korshkov",
-    "pts": 2
-  },
-  {
-    "name": "Joona Koppanen",
     "pts": 2
   },
   {
@@ -24748,6 +25168,10 @@
     "pts": 2
   },
   {
+    "name": "Patrick Giles",
+    "pts": 2
+  },
+  {
     "name": "Joel Persson",
     "pts": 2
   },
@@ -24756,19 +25180,11 @@
     "pts": 2
   },
   {
-    "name": "Jack St. Ivany",
+    "name": "Hugh McGing",
     "pts": 2
   },
   {
     "name": "Egor Sokolov",
-    "pts": 2
-  },
-  {
-    "name": "Cole Reinhardt",
-    "pts": 2
-  },
-  {
-    "name": "Noah Philp",
     "pts": 2
   },
   {
@@ -24788,10 +25204,6 @@
     "pts": 2
   },
   {
-    "name": "Max Crozier",
-    "pts": 2
-  },
-  {
     "name": "Brandon Biro",
     "pts": 2
   },
@@ -24804,6 +25216,10 @@
     "pts": 2
   },
   {
+    "name": "Ethan Cardwell",
+    "pts": 2
+  },
+  {
     "name": "Mathias Brome",
     "pts": 2
   },
@@ -24812,19 +25228,19 @@
     "pts": 2
   },
   {
-    "name": "Brennan Othmann",
+    "name": "Owen Beck",
     "pts": 2
   },
   {
-    "name": "Oliver Kapanen",
+    "name": "Hunter Haight",
     "pts": 2
   },
   {
-    "name": "Justin Robidas",
+    "name": "Kirill Kudryavtsev",
     "pts": 2
   },
   {
-    "name": "Brad Lambert",
+    "name": "Brian Halonen",
     "pts": 2
   },
   {
@@ -24840,7 +25256,15 @@
     "pts": 2
   },
   {
+    "name": "Parker Ford",
+    "pts": 2
+  },
+  {
     "name": "Luca Cagnoni",
+    "pts": 2
+  },
+  {
+    "name": "Oscar Fisker Molgaard",
     "pts": 2
   },
   {
@@ -24848,7 +25272,19 @@
     "pts": 2
   },
   {
-    "name": "Ivan Demidov",
+    "name": "Wilmer Skoog",
+    "pts": 2
+  },
+  {
+    "name": "Charles Alexis Legault",
+    "pts": 2
+  },
+  {
+    "name": "Carter Yakemchuk",
+    "pts": 2
+  },
+  {
+    "name": "Sacha Boisvert",
     "pts": 2
   },
   {
@@ -26420,6 +26856,10 @@
     "pts": 1
   },
   {
+    "name": "Cameron Hughes",
+    "pts": 1
+  },
+  {
     "name": "Kole Sherwood",
     "pts": 1
   },
@@ -26488,15 +26928,15 @@
     "pts": 1
   },
   {
-    "name": "Dominik Shine",
-    "pts": 1
-  },
-  {
     "name": "Joel Teasdale",
     "pts": 1
   },
   {
     "name": "Reilly Walsh",
+    "pts": 1
+  },
+  {
+    "name": "Cameron Crotty",
     "pts": 1
   },
   {
@@ -26524,15 +26964,7 @@
     "pts": 1
   },
   {
-    "name": "Patrick Giles",
-    "pts": 1
-  },
-  {
     "name": "Michael Callahan",
-    "pts": 1
-  },
-  {
-    "name": "Alec Regula",
     "pts": 1
   },
   {
@@ -26600,23 +27032,7 @@
     "pts": 1
   },
   {
-    "name": "Jack Ahcan",
-    "pts": 1
-  },
-  {
     "name": "Sean Farrell",
-    "pts": 1
-  },
-  {
-    "name": "Justin Sourdif",
-    "pts": 1
-  },
-  {
-    "name": "Daemon Hunt",
-    "pts": 1
-  },
-  {
-    "name": "Ozzy Wiesblatt",
     "pts": 1
   },
   {
@@ -26632,15 +27048,11 @@
     "pts": 1
   },
   {
+    "name": "Maxim Groshev",
+    "pts": 1
+  },
+  {
     "name": "Helge Grans",
-    "pts": 1
-  },
-  {
-    "name": "Ian Moore",
-    "pts": 1
-  },
-  {
-    "name": "Ethan Cardwell",
     "pts": 1
   },
   {
@@ -26656,10 +27068,6 @@
     "pts": 1
   },
   {
-    "name": "Jeff Malott",
-    "pts": 1
-  },
-  {
     "name": "Dylan Duke",
     "pts": 1
   },
@@ -26672,35 +27080,19 @@
     "pts": 1
   },
   {
-    "name": "Isak Rosen",
-    "pts": 1
-  },
-  {
-    "name": "Vincent Iorio",
-    "pts": 1
-  },
-  {
     "name": "Ville Ottavainen",
     "pts": 1
   },
   {
-    "name": "Arshdeep Bains",
+    "name": "Tristen Nielsen",
     "pts": 1
   },
   {
-    "name": "Declan Carlile",
+    "name": "Maveric Lamoureux",
     "pts": 1
   },
   {
-    "name": "Taylor Ward",
-    "pts": 1
-  },
-  {
-    "name": "Owen Beck",
-    "pts": 1
-  },
-  {
-    "name": "Matt Savoie",
+    "name": "Danil Zhilkin",
     "pts": 1
   },
   {
@@ -26712,23 +27104,35 @@
     "pts": 1
   },
   {
-    "name": "Parker Ford",
+    "name": "Adam Engstrom",
     "pts": 1
   },
   {
-    "name": "Ryan Leonard",
+    "name": "Cole O'Hara",
     "pts": 1
   },
   {
-    "name": "Bradly Nadeau",
+    "name": "Angus Booth",
     "pts": 1
   },
   {
-    "name": "Calum Ritchie",
+    "name": "Ludvig Jansson",
     "pts": 1
   },
   {
-    "name": "Matthew Wood",
+    "name": "Jared Davidson",
+    "pts": 1
+  },
+  {
+    "name": "Hunter McDonald",
+    "pts": 1
+  },
+  {
+    "name": "David Reinbacher",
+    "pts": 1
+  },
+  {
+    "name": "Aydar Suniev",
     "pts": 1
   },
   {
@@ -26740,6 +27144,10 @@
     "pts": 1
   },
   {
+    "name": "Travis Mitchell",
+    "pts": 1
+  },
+  {
     "name": "Cole McWard",
     "pts": 1
   },
@@ -26748,7 +27156,27 @@
     "pts": 1
   },
   {
-    "name": "Zayne Parekh",
+    "name": "Dmitri Simashev",
+    "pts": 1
+  },
+  {
+    "name": "Felix Unger Sorum",
+    "pts": 1
+  },
+  {
+    "name": "Florian Xhekaj",
+    "pts": 1
+  },
+  {
+    "name": "Ty Mueller",
+    "pts": 1
+  },
+  {
+    "name": "Connor Clattenburg",
+    "pts": 1
+  },
+  {
+    "name": "Michael Brandsegg-Nygård",
     "pts": 1
   },
   {
@@ -26756,11 +27184,35 @@
     "pts": 1
   },
   {
-    "name": "Justin Hryckowian",
+    "name": "Harrison Brunicke",
     "pts": 1
   },
   {
-    "name": "Arttu Hyry",
+    "name": "Mikulas Hovorka",
+    "pts": 1
+  },
+  {
+    "name": "Victor Eklund",
+    "pts": 1
+  },
+  {
+    "name": "James Hagens",
+    "pts": 1
+  },
+  {
+    "name": "Brady Martin",
+    "pts": 1
+  },
+  {
+    "name": "Luke Haymes",
+    "pts": 1
+  },
+  {
+    "name": "Quinn Hutson",
+    "pts": 1
+  },
+  {
+    "name": "Tyson Gross",
     "pts": 1
   },
   {
@@ -30496,10 +30948,6 @@
     "pts": 0
   },
   {
-    "name": "Cameron Hughes",
-    "pts": 0
-  },
-  {
     "name": "Samuel Laberge",
     "pts": 0
   },
@@ -30572,10 +31020,6 @@
     "pts": 0
   },
   {
-    "name": "Cameron Crotty",
-    "pts": 0
-  },
-  {
     "name": "Michael Kapla",
     "pts": 0
   },
@@ -30612,10 +31056,6 @@
     "pts": 0
   },
   {
-    "name": "Ben Jones",
-    "pts": 0
-  },
-  {
     "name": "Phil Kemp",
     "pts": 0
   },
@@ -30636,10 +31076,6 @@
     "pts": 0
   },
   {
-    "name": "Filip Hallander",
-    "pts": 0
-  },
-  {
     "name": "Sampo Ranta",
     "pts": 0
   },
@@ -30657,10 +31093,6 @@
   },
   {
     "name": "Hunter Drew",
-    "pts": 0
-  },
-  {
-    "name": "Hugh McGing",
     "pts": 0
   },
   {
@@ -30688,10 +31120,6 @@
     "pts": 0
   },
   {
-    "name": "Matthew Robertson",
-    "pts": 0
-  },
-  {
     "name": "Brayden Tracey",
     "pts": 0
   },
@@ -30701,6 +31129,10 @@
   },
   {
     "name": "Daniil Misyul",
+    "pts": 0
+  },
+  {
+    "name": "Simon Lundmark",
     "pts": 0
   },
   {
@@ -30744,6 +31176,10 @@
     "pts": 0
   },
   {
+    "name": "Hunter Skinner",
+    "pts": 0
+  },
+  {
     "name": "Matt Stienburg",
     "pts": 0
   },
@@ -30768,19 +31204,19 @@
     "pts": 0
   },
   {
-    "name": "Jack Finley",
+    "name": "Bogdan Trineyev",
     "pts": 0
   },
   {
-    "name": "Donovan Sebrango",
-    "pts": 0
-  },
-  {
-    "name": "Yan Kuznetsov",
+    "name": "William Villeneuve",
     "pts": 0
   },
   {
     "name": "Tristen Robins",
+    "pts": 0
+  },
+  {
+    "name": "Ronan Seeley",
     "pts": 0
   },
   {
@@ -30812,11 +31248,23 @@
     "pts": 0
   },
   {
+    "name": "Trevor Kuntar",
+    "pts": 0
+  },
+  {
     "name": "Chase Bradley",
     "pts": 0
   },
   {
-    "name": "Josh Dunne",
+    "name": "Ryan Tverberg",
+    "pts": 0
+  },
+  {
+    "name": "Xavier Bourgault",
+    "pts": 0
+  },
+  {
+    "name": "Tristan Broz",
     "pts": 0
   },
   {
@@ -30824,7 +31272,15 @@
     "pts": 0
   },
   {
-    "name": "Ryan Ufko",
+    "name": "Tyson Hinds",
+    "pts": 0
+  },
+  {
+    "name": "William Stromgren",
+    "pts": 0
+  },
+  {
+    "name": "Carson Lambos",
     "pts": 0
   },
   {
@@ -30836,6 +31292,10 @@
     "pts": 0
   },
   {
+    "name": "Ty Murchison",
+    "pts": 0
+  },
+  {
     "name": "Kirill Semyonov",
     "pts": 0
   },
@@ -30844,7 +31304,15 @@
     "pts": 0
   },
   {
-    "name": "Jacob Melanson",
+    "name": "Topias Vilen",
+    "pts": 0
+  },
+  {
+    "name": "Shane Lachance",
+    "pts": 0
+  },
+  {
+    "name": "Taylor Makar",
     "pts": 0
   },
   {
@@ -30868,7 +31336,15 @@
     "pts": 0
   },
   {
-    "name": "Ryan Greene",
+    "name": "Jack Devine",
+    "pts": 0
+  },
+  {
+    "name": "Jorian Donovan",
+    "pts": 0
+  },
+  {
+    "name": "Nathan Gaucher",
     "pts": 0
   },
   {
@@ -30876,19 +31352,7 @@
     "pts": 0
   },
   {
-    "name": "Joakim Kemell",
-    "pts": 0
-  },
-  {
-    "name": "Kirill Kudryavtsev",
-    "pts": 0
-  },
-  {
-    "name": "Noah Ostlund",
-    "pts": 0
-  },
-  {
-    "name": "Brian Halonen",
+    "name": "Aleksanteri Kaskimaki",
     "pts": 0
   },
   {
@@ -30904,7 +31368,11 @@
     "pts": 0
   },
   {
-    "name": "Nikita Grebenkin",
+    "name": "Kenny Connors",
+    "pts": 0
+  },
+  {
+    "name": "Abram Wiebe",
     "pts": 0
   },
   {
@@ -30912,31 +31380,23 @@
     "pts": 0
   },
   {
+    "name": "David Spacek",
+    "pts": 0
+  },
+  {
+    "name": "Xavier Parent",
+    "pts": 0
+  },
+  {
     "name": "Pierrick Dube",
     "pts": 0
   },
   {
-    "name": "Gavin Brindley",
+    "name": "Luca Pinelli",
     "pts": 0
   },
   {
-    "name": "Hunter Brzustewicz",
-    "pts": 0
-  },
-  {
-    "name": "Dalibor Dvorsky",
-    "pts": 0
-  },
-  {
-    "name": "Samuel Honzek",
-    "pts": 0
-  },
-  {
-    "name": "Gabe Perreault",
-    "pts": 0
-  },
-  {
-    "name": "Aydar Suniev",
+    "name": "Brayden Yager",
     "pts": 0
   },
   {
@@ -30948,15 +31408,7 @@
     "pts": 0
   },
   {
-    "name": "Ty Mueller",
-    "pts": 0
-  },
-  {
     "name": "Jett Luchanko",
-    "pts": 0
-  },
-  {
-    "name": "Jacob Quillan",
     "pts": 0
   },
   {
@@ -30968,15 +31420,23 @@
     "pts": 0
   },
   {
+    "name": "Kai Uchacz",
+    "pts": 0
+  },
+  {
+    "name": "Braeden Cootes",
+    "pts": 0
+  },
+  {
     "name": "Karsen Dorwart",
     "pts": 0
   },
   {
-    "name": "Quinn Hutson",
+    "name": "Viking Gustafsson Nyberg",
     "pts": 0
   },
   {
-    "name": "Tim Washe",
+    "name": "Jake Livanavage",
     "pts": 0
   }
 ]

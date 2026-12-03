@@ -2,20 +2,16 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { motion } from 'framer-motion'
 import { useStorage } from '@/lib/party/client'
 import { useClaimBoss, useJoinGame, useSetJersey } from '@/lib/party/mutations'
 import { getOrCreateGuest, updateGuestName } from '@/lib/guest'
 import { defaultJersey, nextFreeNumber } from '@/lib/jersey'
 import { loadSavedJersey, saveJersey } from '@/lib/jersey-storage'
 import type { Jersey as JerseyData, Player } from '@/types/game'
-import { Button, MonoLabel } from '@/components/design-system'
-import { PuckMark } from '@/components/arcade'
 import { Jersey } from '@/components/game/Jersey'
 import { SweaterPicker } from '@/components/game/SweaterPicker'
-
-const INK = '#14213d'
-const RED = '#2357ff'
+import { CaptainBadge, Wordmark } from '@/components/ice/game'
+import { RinkBackground } from '@/components/ice/RinkBackground'
 
 interface ConnectPageProps {
   params: Promise<{ roomId: string }>
@@ -77,143 +73,80 @@ export default function ConnectPage({ params }: ConnectPageProps) {
     )
   }
 
+  const nameId = 'join-name'
   return (
-    <main className="ice-bg relative flex min-h-screen flex-col overflow-x-hidden">
-      <header className="relative z-20">
-        <div className="flex h-[60px] items-center justify-between px-[18px]">
-          <div className="flex items-center gap-2.5">
-            <PuckMark size={26} />
-            <span className="font-display" style={{ fontSize: 22, letterSpacing: '0.02em' }}>
-              STATS MASTER
-            </span>
-          </div>
-          <MonoLabel>Joining</MonoLabel>
-        </div>
-      </header>
-
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, ease: 'easeOut' }}
-        className="relative z-[2] mx-auto flex w-full max-w-[420px] flex-1 flex-col justify-center gap-6 px-[18px] py-10"
-      >
-        {/* Room code - the same code the TV is showing. */}
-        <div
-          className="flex items-center justify-between gap-3 px-5 py-3"
-          style={{ background: '#fff', border: `3px solid ${INK}`, borderRadius: 16, boxShadow: `4px 4px 0 ${INK}` }}
-        >
-          <MonoLabel>Room code</MonoLabel>
-          <span className="font-display tabular-nums" style={{ fontSize: 46, lineHeight: 1, letterSpacing: '0.06em' }}>
-            {roomId || '-'}
+    <main data-theme="ice" className="sm-has-rink min-h-dvh">
+      <div className="sm-phone" style={{ gap: 18, paddingTop: 20 }}>
+        <header className="flex items-center justify-between">
+          <Wordmark size={26} />
+          <span className="sm-tnum" style={{ padding: '6px 12px', borderRadius: 999, background: 'var(--color-inverse)', color: 'var(--color-on-inverse)', fontSize: 14, fontWeight: 700, letterSpacing: 1 }}>
+            ROOM {roomId.toUpperCase() || '·'}
           </span>
-        </div>
+        </header>
 
         {bossToken && (
-          <div
-            className="flex flex-col gap-1.5 px-4 py-3"
-            style={{ background: RED, color: '#fff', border: `3px solid ${INK}`, borderRadius: 14 }}
-          >
-            <span className="font-mono" style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.06em' }}>
-              BOSS LINK
-            </span>
-            <span className="font-display" style={{ fontSize: 24, lineHeight: 1, textTransform: 'uppercase' }}>
-              You control the game
-            </span>
+          <div className="sm-captainbar">
+            <CaptainBadge />
+            <span className="sm-captainbar__text">You will be captain: pause, skip, reveal and move the game on.</span>
           </div>
         )}
 
-        {/* Your sweater: the preview updates as you pick. */}
-        <div className="on-ice flex flex-col gap-5 p-5">
-          <div className="flex items-center gap-4">
-            {jersey && (
-              <div style={{ transform: 'rotate(-3deg)' }}>
-                <Jersey jersey={jersey} name={name || undefined} size={120} />
-              </div>
-            )}
-            <div className="flex min-w-0 flex-col gap-1.5">
-              <MonoLabel>Pick your sweater</MonoLabel>
-              <span
-                className="font-display truncate"
-                style={{ fontSize: 34, lineHeight: 1, textTransform: 'uppercase' }}
-              >
-                {name || '-'}
-              </span>
-              {jersey && <MonoLabel color="var(--color-ink)">No. {jersey.number}</MonoLabel>}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <MonoLabel>Name on the board</MonoLabel>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor={nameId} style={{ fontSize: 14, fontWeight: 700, color: 'var(--color-text-2)' }}>
+            Your name
+          </label>
+          <div className="sm-field">
             <input
+              id={nameId}
               value={name}
               onChange={(e) => setName(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleJoin()}
-              maxLength={14}
-              placeholder="YOUR NAME"
-              aria-label="Your name"
-              className="w-full focus:outline-none"
-              style={{
-                background: '#ffffff',
-                border: '3px solid var(--color-ink)',
-                borderRadius: 14,
-                padding: '12px 16px',
-                fontFamily: 'var(--font-display)',
-                fontWeight: 400,
-                fontSize: 26,
-                lineHeight: 1,
-                letterSpacing: '0.04em',
-                textTransform: 'uppercase',
-                color: INK,
-              }}
+              maxLength={40}
+              autoComplete="nickname"
+              placeholder="Name on the board"
             />
+            <span className="sm-tnum" style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>
+              {name.length}/40
+            </span>
           </div>
-
-          {jersey && (
-            <SweaterPicker jersey={jersey} onChange={setPicked} taken={taken} takenBy={takenBy} />
-          )}
-
-          <Button
-            variant="primary"
-            size="md"
-            onClick={handleJoin}
-            disabled={!name.trim() || joining}
-            className="w-full"
-            style={{ minHeight: 52 }}
-          >
-            {joining ? 'Joining…' : 'Hit the ice'}
-          </Button>
         </div>
 
-        {/* Who is already seated. */}
-        {players.length > 0 && (
-          <div className="on-ice flex flex-col">
-            <div className="px-4 pt-4 pb-2">
-              <MonoLabel>Already in · {players.length}</MonoLabel>
+        {jersey && (
+          <div className="flex items-center gap-4 py-1">
+            <Jersey jersey={jersey} name={name || undefined} size={150} />
+            <div className="flex min-w-0 flex-col gap-1">
+              <span className="phone-title uppercase">Your sweater</span>
+              <span style={{ fontSize: 14, lineHeight: 1.4, color: 'var(--color-text-muted)' }}>This is how the room sees you. Saved on this phone for next time.</span>
             </div>
-            {players.map((p, i) => (
-              <div
-                key={p.id}
-                className="flex items-center gap-3 px-4 py-2"
-                style={{ borderBottom: '1px solid rgba(20, 33, 61,0.07)' }}
-              >
-                {p.jersey ? (
-                  <Jersey jersey={p.jersey} size={32} decorative />
-                ) : (
-                  <span className="font-mono" style={{ fontSize: 11, width: 32, color: '#4a5a78' }}>
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                )}
-                <span
-                  className="font-display flex-1 truncate"
-                  style={{ fontSize: 21, textTransform: 'uppercase', color: INK }}
-                >
-                  {p.name}
-                </span>
-              </div>
-            ))}
           </div>
         )}
-      </motion.div>
+
+        {jersey && <SweaterPicker jersey={jersey} onChange={setPicked} taken={taken} takenBy={takenBy} />}
+
+        {others.length > 0 && (
+          <section aria-label="On the bench" className="flex flex-col gap-2">
+            <span className="sm-label">On the bench · {others.length}</span>
+            <div className="flex flex-wrap gap-2">
+              {others.map((p) => (
+                <span key={p.id} className="flex items-center gap-1.5" style={{ padding: '4px 10px 4px 4px', borderRadius: 999, background: 'var(--color-panel)', fontSize: 14, fontWeight: 600 }}>
+                  {p.jersey && <Jersey jersey={p.jersey} size={28} decorative />}
+                  <span className="max-w-[140px] truncate">{p.name}</span>
+                </span>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <button type="button" className="sm-btn sm-btn--primary sm-btn--block mt-auto" onClick={handleJoin} disabled={!name.trim() || joining}>
+          {joining ? 'Taking the ice' : 'Take the ice'}
+        </button>
+        {!name.trim() && (
+          <p className="m-0 -mt-2 text-center" style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>
+            Add your name to join
+          </p>
+        )}
+      </div>
+      <RinkBackground fixed orient="v" />
     </main>
   )
 }

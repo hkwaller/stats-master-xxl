@@ -1,7 +1,7 @@
 /** Server-rendered explainer for the daily challenge. Kept in step with lib/data/daily-challenge.ts. */
 export function DailyAbout() {
   return (
-    <section className="daily-copy" aria-labelledby="daily-about-heading">
+    <section aria-labelledby="daily-about-heading">
       <h2 id="daily-about-heading">About the daily challenge</h2>
       <p>
         Every day Stats Master picks one real NHL season from a single skater and shows you the stat

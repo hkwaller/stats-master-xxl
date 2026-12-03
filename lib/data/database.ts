@@ -91,7 +91,8 @@ function mapRecord(r: RawStatsRecord): Question {
     goals: r.goals,
     assists: r.assists,
     penaltyMinutes: r.penaltyMinutes,
-    difficulty: getTierForPoints(r.points)!,
+    // Career seasons under 70 points have no tier; the room protocol rejects null.
+    difficulty: getTierForPoints(r.points) ?? 'expert',
   }
 }
 

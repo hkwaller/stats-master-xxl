@@ -1,11 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
 import { SignInButton, useUser } from '@clerk/nextjs'
-import { CardBack } from '@/components/cards/CardBack'
-import { AnswerRow } from './AnswerRow'
-import { Button, MonoLabel, TierBadge } from '@/components/design-system'
+import { Check, X } from 'lucide-react'
+import { AnswerButton, PuckLoader, ResultBadge, StatLine, StatStrip } from '@/components/ice/game'
+import { ChoiceList } from '@/components/ice/phone'
+import { TIER_INFO } from '@/components/ice/controls'
+import { NextPuck, Tabs } from '@/components/ice/solo'
 import { getDailyChallenge } from '@/app/actions/game-actions'
 import {
   getMyDailyChallengeScore,
@@ -16,18 +17,14 @@ import {
 } from '@/app/actions/daily-challenge-actions'
 import type { Question } from '@/types/game'
 
-const INK = '#14213d'
-
-const ANSWER_LETTERS = ['A', 'B', 'C', 'D']
-
-type StoredAnswer = { result: 'correct' | 'incorrect'; questionId: string }
+type StoredAnswer = { result: 'correct' | 'incorrect'; questionId: string; said?: string }
 
 type Phase =
   | { name: 'loading' }
   | { name: 'error' }
   | { name: 'playing'; question: Question }
-  | { name: 'answered'; result: 'correct' | 'incorrect'; question: Question }
-  | { name: 'already_answered'; result: 'correct' | 'incorrect'; question: Question }
+  | { name: 'answered'; result: 'correct' | 'incorrect'; question: Question; said?: string }
+  | { name: 'already_answered'; result: 'correct' | 'incorrect'; question: Question; said?: string }
 
 /** UTC date string, e.g. "2026-04-06". Computed locally - no server round-trip needed. */
 function getTodayDateString(): string {
@@ -51,7 +48,14 @@ function setLocalAnswer(today: string, answer: StoredAnswer) {
   }
 }
 
-export function DailyChallenge() {
+/**
+ * `compact` is the phone layout (solo page). `card` is the landing page's side card:
+ * the strip and the answers two by two. `hero` is the season at shared-screen size,
+ * answers two by two, and the result beside the numbers.
+ */
+export function DailyChallenge({ size = 'compact' }: { size?: 'compact' | 'card' | 'hero' }) {
+  const hero = size === 'hero'
+  const card = size === 'card'
   const { isLoaded, isSignedIn } = useUser()
   const [phase, setPhase] = useState<Phase>({ name: 'loading' })
   const [retryCount, setRetryCount] = useState(0)
@@ -74,7 +78,7 @@ export function DailyChallenge() {
         if (!q) throw new Error('Daily challenge unavailable')
 
         if (local) {
-          setPhase({ name: 'already_answered', result: local.result, question: q })
+          setPhase({ name: 'already_answered', result: local.result, question: q, said: local.said })
           return
         }
 
@@ -126,7 +130,7 @@ export function DailyChallenge() {
       choice.toLowerCase() === `${question.firstName} ${question.lastName}`.toLowerCase()
     const result = isCorrect ? 'correct' : 'incorrect'
 
-    setLocalAnswer(today, { result, questionId: String(question.id) })
+    setLocalAnswer(today, { result, questionId: String(question.id), said: isCorrect ? undefined : choice })
 
     if (isSignedIn) {
       saveDailyChallengeScore({
@@ -135,196 +139,196 @@ export function DailyChallenge() {
       }).catch(console.error)
     }
 
-    setPhase({ name: 'answered', result, question })
+    setPhase({ name: 'answered', result, question, said: isCorrect ? undefined : choice })
   }
 
   if (phase.name === 'error') {
-    return <div className="on-ice p-6"><p role="status" className="mb-4">The daily challenge is unavailable. Check your connection and try again.</p><Button onClick={() => { setPhase({ name: 'loading' }); setRetryCount(value => value + 1) }}>Try again</Button></div>
+    return (
+      <div className="flex flex-col items-start gap-4" style={{ padding: 20, borderRadius: 16, background: 'var(--color-panel)' }}>
+        <p role="status" className="m-0" style={{ fontSize: 16, lineHeight: 1.5 }}>
+          The daily challenge is unavailable. Check your connection and try again.
+        </p>
+        <button type="button" className="sm-btn sm-btn--primary" onClick={() => { setPhase({ name: 'loading' }); setRetryCount((value) => value + 1) }}>
+          Try again
+        </button>
+      </div>
+    )
   }
 
   if (phase.name === 'loading') {
     return (
-      <div className="on-ice flex min-h-[320px] items-center justify-center p-6">
-        <span className="animate-pulse">
-          <MonoLabel size={10} tracking="0.24em">
-            Loading today&apos;s skater
-          </MonoLabel>
-        </span>
+      <div className={`flex ${hero ? 'min-h-[420px]' : card ? 'min-h-[260px]' : 'min-h-[320px]'} items-center justify-center gap-3`} role="status" style={{ fontSize: 16, color: 'var(--color-text-muted)' }}>
+        <PuckLoader size={64} />
+        Loading today’s skater
       </div>
     )
   }
 
-  if (phase.name === 'already_answered') {
-    return <AlreadyAnswered result={phase.result} question={phase.question} />
-  }
-
-  if (phase.name === 'playing') {
-    const { question } = phase
-    const choices = question.choices ?? []
-
+  if (phase.name === 'already_answered' || phase.name === 'answered') {
     return (
-      <div className="on-ice overflow-hidden">
-        <ChallengeHeader question={question} />
-
-        <div className="flex flex-col gap-4 p-4 sm:gap-5 sm:p-5">
-          <CardBack question={question} size="phone" title={`${question.season.replace('-', '–')} · Regular season`} />
-
-          <div className="grid gap-2.5 sm:grid-cols-2">
-            {choices.map((choice, i) => (
-              <AnswerRow
-                key={choice}
-                letter={ANSWER_LETTERS[i] ?? '?'}
-                name={choice}
-                variant="phone"
-                onClick={() => handleGuess(choice)}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
+      <Done
+        result={phase.result}
+        question={phase.question}
+        said={phase.said}
+        again={phase.name === 'already_answered'}
+        isSignedIn={!!isSignedIn}
+        isLoaded={isLoaded}
+        hero={hero}
+      />
     )
   }
 
-  const { result, question } = phase as {
-    name: 'answered'
-    result: 'correct' | 'incorrect'
-    question: Question
-  }
-
-  return (
-    <div className="on-ice overflow-hidden">
-      <ChallengeHeader question={question} />
-      <div className="flex flex-col gap-4 p-4 sm:gap-5 sm:p-5">
-        <CardBack question={question} size="phone" title={`${question.season.replace('-', '–')} · Regular season`} />
-        <ResultPlane
-          result={result}
-          question={question}
-          note="New challenge drops at midnight UTC."
-          isSignedIn={!!isSignedIn}
-          isLoaded={isLoaded}
-        />
-        <LeaderboardPanel />
+  const { question } = phase
+  if (card) {
+    const letters = ['A', 'B', 'C', 'D']
+    return (
+      <div className="flex flex-col gap-3.5">
+        <ChallengeLine question={question} />
+        <StatStrip stats={question} />
+        <div className="grid gap-2.5 sm:grid-cols-2" role="group" aria-label="Answers">
+          {(question.choices ?? []).map((c, i) => (
+            <AnswerButton key={c} letter={letters[i] ?? '?'} name={c} onClick={() => handleGuess(c)} />
+          ))}
+        </div>
+        <p className="m-0" style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>
+          One shot. No changes after you pick.
+        </p>
       </div>
+    )
+  }
+  if (hero) {
+    const letters = ['A', 'B', 'C', 'D']
+    return (
+      <div className="flex flex-col gap-5">
+        <ChallengeLine question={question} />
+        <div className="hidden md:block">
+          <StatLine stats={question} compact />
+        </div>
+        <div className="md:hidden">
+          <StatStrip stats={question} />
+        </div>
+        <div className="grid gap-3 md:grid-cols-2" role="group" aria-label="Answers">
+          {(question.choices ?? []).map((c, i) => (
+            <AnswerButton key={c} letter={letters[i] ?? '?'} name={c} onClick={() => handleGuess(c)} />
+          ))}
+        </div>
+        <p className="m-0" style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>
+          One shot. No changes after you pick.
+        </p>
+      </div>
+    )
+  }
+  return (
+    <div className="flex flex-col gap-4">
+      <ChallengeLine question={question} />
+      <StatStrip stats={question} />
+      <span className="phone-title uppercase">Who is it?</span>
+      <ChoiceList choices={question.choices ?? []} onPick={handleGuess} />
+      <p className="m-0 text-center" style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>
+        One shot. No changes after you pick.
+      </p>
     </div>
   )
 }
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
-function shortDateLabel(): string {
-  return new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase()
-}
-
-/** A cobalt card band: the daily challenge, its tier and date. */
-function ChallengeHeader({ question }: { question: Question }) {
+/** Season and tier of today's card. */
+function ChallengeLine({ question }: { question: Question }) {
+  const tier = TIER_INFO[question.difficulty]
   return (
-    <div
-      className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
-      style={{ background: 'var(--color-cobalt)', color: '#ffffff', borderBottom: `3px solid ${INK}` }}
-    >
-      <span className="font-display" style={{ fontSize: 26, lineHeight: 1, textTransform: 'uppercase' }}>
-        Daily challenge
+    <div className="flex items-center justify-between gap-3" style={{ fontSize: 15, color: 'var(--color-text-2)' }}>
+      <span>
+        {question.season.replace('-', '–')} · Regular season
       </span>
-      <div className="flex items-center gap-2.5">
-        <TierBadge tier={question.difficulty} />
-        <span className="font-mono" style={{ fontSize: 12, fontWeight: 700 }}>
-          {shortDateLabel()}
-        </span>
-      </div>
+      <span style={{ padding: '4px 10px', borderRadius: 999, background: 'var(--color-panel)', fontSize: 13, fontWeight: 700 }}>
+        {tier?.name ?? question.difficulty}
+      </span>
     </div>
   )
 }
 
 /**
- * The outcome. Stated in words with the answer always spelled out, so nothing
- * depends on reading a colour.
+ * Done for today. GOAL is the lamp badge with a tick; MISSED an outline with a
+ * cross. The answer is always spelled out, so nothing depends on colour.
  */
-function ResultPlane({
+function Done({
   result,
   question,
-  note,
+  said,
+  again,
   isSignedIn,
   isLoaded,
+  hero = false,
 }: {
   result: 'correct' | 'incorrect'
   question: Question
-  note: string
-  isSignedIn?: boolean
-  isLoaded?: boolean
+  /** Your wrong answer, when this phone remembers it. */
+  said?: string
+  again: boolean
+  isSignedIn: boolean
+  isLoaded: boolean
+  hero?: boolean
 }) {
-  const correct = result === 'correct'
-
+  const goal = result === 'correct'
+  const [board, setBoard] = useState(false)
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2, ease: 'easeOut' }}
-      className="flex flex-col gap-4 p-5"
-      style={{
-        background: correct ? 'var(--color-mint)' : '#ffffff',
-        border: `3px solid ${INK}`,
-        borderRadius: 16,
-        boxShadow: `4px 4px 0 ${INK}`,
-      }}
-    >
-      <span
-        className="font-display"
-        style={{ fontSize: 40, lineHeight: 1, textTransform: 'uppercase', color: INK }}
-      >
-        {correct ? 'Goal!' : 'Wide'}
-      </span>
+    <div className={hero ? 'grid items-start gap-6 md:grid-cols-[1fr_1fr]' : 'flex flex-col gap-4'}>
+      {/* One weight per level: a small result chip, the answer as a light nameplate with the
+          season's numbers attached, then quieter lines for the guess and the countdown. */}
+      <section className={`sm-round-result flex flex-col gap-3.5 sm-slide-in ${goal ? 'sm-round-result--goal' : ''}`} aria-label="Your result" role="status" style={{ borderRadius: 20 }}>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <span className="sm-stamp">
+            <ResultBadge result={goal ? 'goal' : 'missed'} size="lg" />
+          </span>
+          <span style={{ fontSize: 15, lineHeight: 1.3, color: 'var(--color-text-2)', maxWidth: 220 }}>
+            {goal ? 'Top shelf. Same time tomorrow.' : said ? 'Wide of the net. New skater tomorrow.' : 'Not today. New skater tomorrow.'}
+          </span>
+        </div>
 
-      <div
-        className="flex flex-col gap-1.5 rounded-[10px] p-3"
-        style={{ background: 'var(--color-lemon)', border: `2px solid ${INK}` }}
-      >
-        <MonoLabel color={INK}>The card was</MonoLabel>
-        <span className="font-display" style={{ fontSize: 30, lineHeight: 1, textTransform: 'uppercase' }}>
-          {question.firstName} {question.lastName}
-        </span>
-        <MonoLabel color={INK}>
-          {question.season} · {question.teamAbbrevs} · {question.points} PTS
-        </MonoLabel>
-      </div>
+        <div className="sm-nameplate">
+          <div className="flex flex-col gap-1" style={{ padding: hero ? '22px 24px 18px' : '16px 18px 14px' }}>
+            <span className="sm-label" style={{ color: 'var(--color-on-inverse-2)' }}>{goal ? 'You got it' : 'It was'}</span>
+            <span className="sm-display sm-name-in" style={{ fontSize: hero ? 64 : 'clamp(34px, 9vw, 44px)', lineHeight: 0.92 }}>
+              {question.firstName} {question.lastName}
+            </span>
+            <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--color-on-inverse-2)' }}>
+              {question.season.replace('-', '–')} · {question.teamNames}
+            </span>
+          </div>
+          {!hero && <StatStrip stats={question} />}
+        </div>
+
+        {(said || again) && (
+          <span className="flex items-center gap-1.5" style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>
+            {said && <X size={14} strokeWidth={3} aria-hidden />}
+            {[said ? `You said ${said}` : '', again ? 'played on this phone today' : ''].filter(Boolean).join(' · ')}
+          </span>
+        )}
+      </section>
+
+      <div className="flex flex-col gap-4">
+      {hero && <StatStrip stats={question} size="lg" />}
+      <NextPuck inline={!hero} />
 
       {isLoaded && !isSignedIn && (
-        <div className="flex flex-col items-start gap-2 pt-1">
+        <div className="flex flex-col gap-2" style={{ padding: 14, borderRadius: 14, background: 'var(--color-panel)', fontSize: 14, lineHeight: 1.45, color: 'var(--color-text-2)' }}>
+          <span>Playing as a guest? Your result still counts on this phone. Sign in to get a rank on the leaderboard.</span>
           <SignInButton mode="modal">
-            <Button variant="secondary" size="sm">
-              Sign in to save your score
-            </Button>
+            <button type="button" className="sm-btn sm-btn--secondary" style={{ alignSelf: 'flex-start', height: 44 }}>
+              Sign in
+            </button>
           </SignInButton>
-          <MonoLabel color={INK}>
-            And appear on the leaderboard
-          </MonoLabel>
         </div>
       )}
 
-      <MonoLabel color={INK}>
-        {note}
-      </MonoLabel>
-    </motion.div>
-  )
-}
-
-function AlreadyAnswered({
-  result,
-  question,
-}: {
-  result: 'correct' | 'incorrect'
-  question: Question
-}) {
-  return (
-    <div className="on-ice overflow-hidden">
-      <ChallengeHeader question={question} />
-      <div className="flex flex-col gap-4 p-4 sm:gap-5 sm:p-5">
-        <CardBack question={question} size="phone" title={`${question.season.replace('-', '–')} · Regular season`} />
-        <ResultPlane
-          result={result}
-          question={question}
-          note="You already played today. New one at midnight UTC."
-        />
+      {board ? (
         <LeaderboardPanel />
+      ) : (
+        <button type="button" className="sm-textbtn" style={{ minHeight: 44, fontSize: 16 }} onClick={() => setBoard(true)}>
+          See today’s leaderboard
+        </button>
+      )}
       </div>
     </div>
   )
@@ -337,7 +341,7 @@ const PERIODS: { id: LeaderboardPeriod; label: string }[] = [
   { id: 'week', label: 'Week' },
   { id: 'month', label: 'Month' },
   { id: 'ytd', label: 'YTD' },
-  { id: 'all', label: 'All time' },
+  { id: 'all', label: 'All' },
 ]
 
 function LeaderboardPanel() {
@@ -355,88 +359,42 @@ function LeaderboardPanel() {
   }, [period])
 
   return (
-    <div
-      className="flex flex-col gap-3 pt-4"
-      style={{ borderTop: '2px solid var(--color-ice-2)' }}
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <MonoLabel>Leaderboard</MonoLabel>
-        <div className="flex flex-wrap gap-1.5">
-          {PERIODS.map((p) => {
-            const selected = period === p.id
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setPeriod(p.id)}
-                aria-pressed={selected}
-                className="btn-ice font-mono min-h-[36px]"
-                style={{
-                  border: `2px solid ${INK}`,
-                  padding: '4px 12px',
-                  fontSize: 11,
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  background: selected ? INK : '#ffffff',
-                  color: selected ? '#ffffff' : INK,
-                  cursor: 'pointer',
-                }}
-              >
-                {p.label}
-              </button>
-            )
-          })}
-        </div>
-      </div>
-
+    <section className="flex flex-col gap-3" aria-label="Leaderboard">
+      <h2 className="phone-title m-0 uppercase">Leaderboard</h2>
+      <Tabs tabs={PERIODS} value={period} onChange={setPeriod} label="Leaderboard period" />
       {loading ? (
-        <span className="animate-pulse py-2">
-          <MonoLabel>Loading</MonoLabel>
-        </span>
+        <span role="status" style={{ fontSize: 15, color: 'var(--color-text-muted)' }}>Loading</span>
       ) : entries.length === 0 ? (
-        <span className="py-2">
-          <MonoLabel>No entries yet</MonoLabel>
-        </span>
+        <span style={{ fontSize: 15, color: 'var(--color-text-muted)' }}>No entries yet</span>
       ) : (
-        <ol className="flex list-none flex-col p-0">
+        <ol className="m-0 flex list-none flex-col p-0" role="tabpanel">
           {entries.map((entry, i) => (
             <li
               key={entry.userId}
-              className="flex items-center gap-3 px-2 py-2"
+              className="flex items-center gap-3"
               style={{
-                borderBottom: '1px solid rgba(20, 33, 61,0.07)',
-                background: i === 0 ? 'var(--color-lemon)' : 'transparent',
+                height: 50,
+                padding: '0 12px',
+                borderBottom: '1px solid var(--color-line)',
+                background: i === 0 ? 'var(--color-panel)' : 'transparent',
                 borderRadius: i === 0 ? 10 : undefined,
               }}
             >
-              <span
-                className="font-mono shrink-0"
-                style={{ fontSize: 12, fontWeight: 700, width: 22, color: i === 0 ? INK : '#4a5a78' }}
-              >
-                {String(i + 1).padStart(2, '0')}
+              <span className="sm-tnum shrink-0" style={{ width: 32, fontWeight: 800, color: i === 0 ? 'var(--color-lamp-text)' : 'var(--color-text-muted)' }}>
+                {i + 1}
               </span>
-              <span
-                className="font-display min-w-0 flex-1 truncate"
-                style={{ fontSize: 21, textTransform: 'uppercase', color: INK }}
-              >
+              <span className="min-w-0 flex-1 truncate" style={{ fontSize: 16, fontWeight: 600 }}>
                 {entry.displayName}
               </span>
-              <span className="ml-auto shrink-0">
-                <MonoLabel color={INK}>
-                  {period === 'today' && entry.answeredAt
-                    ? new Date(entry.answeredAt).toLocaleTimeString([], {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                        timeZone: 'UTC',
-                        timeZoneName: 'short',
-                      })
-                    : `${entry.correctCount} correct`}
-                </MonoLabel>
+              <span className="sm-tnum shrink-0" style={{ fontSize: 16, fontWeight: 800 }}>
+                {period === 'today' && entry.answeredAt
+                  ? new Date(entry.answeredAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short' })
+                  : `${entry.correctCount} correct`}
               </span>
             </li>
           ))}
         </ol>
       )}
-    </div>
+    </section>
   )
 }

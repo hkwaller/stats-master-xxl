@@ -24,6 +24,23 @@ function load(file, mocks = {}) {
   return module.exports
 }
 
+// Loads a component with real '@/…' and relative modules, so the rendered markup is the shipped one.
+function loadUi(file, mocks = {}) {
+  const source = ts.transpileModule(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), {
+    compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
+  }).outputText
+  const module = { exports: {} }
+  new Function('require', 'module', 'exports', source)(id => {
+    if (id in mocks) return mocks[id]
+    if (id.startsWith('@/') || id.startsWith('.')) {
+      const base = id.startsWith('@/') ? id.slice(2) : path.join(path.dirname(file), id)
+      return loadUi(`${base}${fs.existsSync(path.join(__dirname, '..', `${base}.ts`)) ? '.ts' : '.tsx'}`, mocks)
+    }
+    return require(id)
+  }, module, module.exports)
+  return module.exports
+}
+
 const { CAREER_REVEAL_INTERVAL_MS } = load('types/game.ts')
 
 test('full careers survive pagination, era selection, and legacy reveal settings', async () => {
@@ -120,36 +137,19 @@ test('career countdown uses the full duration instead of the classic thirty seco
   assert.equal(useQuestionTimeLeft(new Date(1).toISOString(), true, 3000), 0)
 })
 
-test('only revealed rows render, with one scrolling table following each new season', () => {
-  const effects = [], scrolls = []
-  const container = { scrollHeight: 900, scrollTo: args => scrolls.push(args) }
-  const { CareerRevealCard } = load('components/game/CareerRevealCard.tsx', {
-    react: { ...React, useEffect: effect => effects.push(effect), useLayoutEffect: effect => effects.push(effect), useRef: () => ({ current: container }) },
-    'framer-motion': { motion: {
-      tr: ({ initial, animate, transition, ...props }) => React.createElement('tr', props),
-      div: ({ initial, animate, transition, ...props }) => React.createElement('div', props),
-    } },
-    '@/components/design-system': { MonoLabel: ({ children }) => React.createElement('span', null, children) },
-  })
-  const originalWindow = global.window
-  global.window = { matchMedia: () => ({ matches: true }) }
-  try {
-    const seasons = Array.from({ length: 25 }, (_, i) => ({ id: String(i), playerId: 1, seasonId: i, season: `${1980 + i}-${String(81 + i).slice(-2)}`, points: 100, gamesPlayed: 80, goals: 40, assists: 60, penaltyMinutes: 20 }))
-    for (const count of [1, 12, 25, 1]) {
-      effects.length = 0
-      const markup = renderToStaticMarkup(React.createElement(CareerRevealCard, { seasons, revealedCount: count }))
-      assert.equal((markup.match(/<table /g) || []).length, 1)
-      assert.equal((markup.match(/<tr/g) || []).length, count + 1)
-      if (count < 25) assert.ok(!markup.includes(seasons[count].season))
-      effects.forEach(effect => effect())
-      assert.equal(scrolls.at(-1).top, count === 1 ? 0 : 900)
-      assert.equal(scrolls.at(-1).behavior, 'instant')
-      assert.ok(markup.includes('table-fixed'))
-      assert.ok(!markup.includes('opacity'), 'reveals must never hide the numbers')
-      assert.ok(markup.includes(`${count} ${count === 1 ? 'season' : 'seasons'} revealed`))
-      assert.ok(!markup.includes('/ 25'), 'the total career length must stay hidden')
-    }
-  } finally { global.window = originalWindow }
+test('only revealed rows render, and long careers fold the oldest seasons into one row', () => {
+  const { CareerTable } = loadUi('components/ice/career.tsx')
+  const seasons = Array.from({ length: 25 }, (_, i) => ({ id: String(i), playerId: 1, seasonId: i, season: `${1980 + i}-${String(81 + i).slice(-2)}`, teamAbbrevs: 'TST', points: 100 + i, gamesPlayed: 80, goals: 40, assists: 60, penaltyMinutes: 20 }))
+  for (const count of [1, 12, 25, 1]) {
+    const markup = renderToStaticMarkup(React.createElement(CareerTable, { seasons, shown: count, showYears: true, showTeam: false, fold: 12 }))
+    if (count < 25) assert.ok(!markup.includes(seasons[count].season.replace('-', '–')), 'unrevealed seasons stay hidden')
+    assert.ok(markup.includes(seasons[count - 1].season.replace('-', '–')), 'the newest season is shown')
+    const rows = (markup.match(/class="grid items-center/g) || []).length
+    assert.equal(rows, Math.min(count, 12), 'at most fold rows, the oldest folded into one summary row')
+    if (count > 12) assert.match(markup, new RegExp(`${count - 11} earlier`))
+    assert.ok(!markup.includes('/ 25'), 'the total career length must stay hidden')
+    assert.ok(!markup.includes('opacity'), 'reveals must never hide the numbers')
+  }
 })
 
 test('legacy room careers are restored without restarting the round', () => {
@@ -179,25 +179,26 @@ test('legacy room careers are restored without restarting the round', () => {
   } finally { Date.now = originalNow }
 })
 
-test('career result shows Goal! with earned points even when the live answer list is empty', () => {
-  const { RevealResult } = load('components/game/RevealResult.tsx', {
-    'framer-motion': { motion: {
-      div: ({ initial, animate, transition, ...props }) => React.createElement('div', props),
-    } },
-    '@/components/design-system': { MonoLabel: ({ children }) => React.createElement('span', null, children) },
-  })
+test('career result shows GOAL with earned points from the history even when the live answer list is empty', () => {
+  const { roundRows } = loadUi('lib/room-view.ts')
+  const { RoundResult } = loadUi('components/ice/phone.tsx')
   const question = { firstName: 'Paul', lastName: 'Coffey', season: '1980-81' }
+  const players = [{ id: 'me', name: 'Me', score: 100 }, { id: 'you', name: 'You', score: 0 }]
   const history = [{ question, playerAnswers: { me: { answer: 'Paul Coffey', correct: true, points: 100 } } }]
-  const markup = renderToStaticMarkup(React.createElement(RevealResult, { question, history, myId: 'me', hasAnswered: false }))
-  assert.ok(markup.includes('Goal!'))
+  const mine = roundRows(players, history[0], {}).find(r => r.player.id === 'me')
+  assert.equal(mine.correct, true)
+  assert.equal(mine.points, 100)
+  assert.equal(mine.rank, 1)
+  const markup = renderToStaticMarkup(React.createElement(RoundResult, { ...mine, answer: 'Paul Coffey', total: 100, streak: 1 }))
+  assert.ok(markup.includes('GOAL'))
   assert.ok(markup.includes('+100'))
-  assert.ok(!markup.includes('No shot'))
-  for (const [answer, expected] of [['Wayne Gretzky', 'Wide'], ['', 'No shot']]) {
-    const resultHistory = [{ question, playerAnswers: { me: { answer, correct: false, points: 0 } } }]
-    const resultMarkup = renderToStaticMarkup(React.createElement(RevealResult, {
-      question, history: resultHistory, myId: 'me',
-    }))
-    assert.ok(resultMarkup.includes(expected))
+  assert.ok(!markup.includes('SAVED'))
+  for (const answer of ['Wayne Gretzky', '']) {
+    const row = roundRows(players, { question, playerAnswers: { me: { answer, correct: false, points: 0 } } }, {}).find(r => r.player.id === 'me')
+    assert.equal(row.answer, answer || 'No answer')
+    const resultMarkup = renderToStaticMarkup(React.createElement(RoundResult, { ...row, answer: 'Paul Coffey', total: 0, streak: 0 }))
+    assert.ok(resultMarkup.includes('SAVED'))
+    assert.ok(!resultMarkup.includes('GOAL'))
   }
 })
 
@@ -311,24 +312,16 @@ test('career answer totals include every season exactly once', () => {
 })
 
 test('setup cannot continue while pool eligibility is unknown', () => {
-  const { default: Setup } = load('app/[roomId]/setup/page.tsx', {
+  const { default: Setup } = loadUi('app/[roomId]/setup/page.tsx', {
     react: { ...React, useState: initial => [initial, () => {}], useEffect: () => {} },
     'next/navigation': { useRouter: () => ({}) },
-    'framer-motion': { motion: { div: ({ initial, animate, transition, ...props }) => React.createElement('div', props) } },
-    '@/components/arcade/RinkBg': { RinkBg: () => null },
-    '@/components/arcade': { PuckMark: () => null, JumbotronPanel: ({ children }) => React.createElement('div', null, children) },
     '@/lib/party/client': { useStorage: () => ({ hostId: '' }) },
     '@/lib/party/mutations': { useSaveSettings: () => () => {} },
-    '@/app/actions/game-actions': {},
     '@/components/game/AnimatedPoolCount': { AnimatedPoolCount: ({ count }) => React.createElement('span', null, count) },
-    '@/components/game/PowerPlayHelp': { PowerPlayHelp: () => null },
     '@/hooks/useSetupPool': { useSetupPool: () => ({ count: null, loading: true, error: false }) },
     '@/lib/guest': {},
-    '@/components/design-system': {
-      Button: ({ children, disabled }) => React.createElement('button', { disabled }, children),
-      MonoLabel: ({ children }) => React.createElement('span', null, children), Kickplate: () => null,
-    },
   })
   const markup = renderToStaticMarkup(React.createElement(Setup, { params: Promise.resolve({ roomId: 'TEST' }) }))
-  assert.match(markup, /<button disabled="">(?:Checking pool|Loading)/)
+  assert.match(markup, /<button[^>]*disabled=""[^>]*>Open lobby/)
+  assert.match(markup, /Checking the pool/)
 })

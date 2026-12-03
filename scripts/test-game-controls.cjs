@@ -28,7 +28,7 @@ const iso = ms => new Date(ms).toISOString()
 const clock = load('lib/game/room-clock.ts')
 
 function room(overrides = {}) {
-  const question = { id: 'q', playerId: 1, firstName: 'Paul', lastName: 'Coffey', difficulty: 'easy' }
+  const question = { id: 'q', playerId: 1, firstName: 'Paul', lastName: 'Coffey', difficulty: 'easy', season: '1980-81', era: '1980s', teamNames: 'Edmonton Oilers', teamAbbrevs: 'EDM', positionCode: 'D' }
   const game = new TestRecord({
     hostId: 'host', bossId: 'boss', command: 'answering', gameMode: 'career',
     questionCount: 2, currentQuestionIndex: 0, currentQuestion: question,
@@ -177,80 +177,74 @@ test('host state machine schedules no progression while paused', () => {
   }
 })
 
+// Renders a room page with the real Center Ice components; only room plumbing is mocked.
+function renderScreen(game, { shared, id, penalties = {} }) {
+  let stateIndex = 0
+  const realReact = { ...React, useEffect: () => {}, useLayoutEffect: () => {} }
+  const componentMocks = { react: realReact, '@/lib/data/player-photos': { getPlayerPhoto: () => undefined } }
+  const mocks = {
+    react: { ...React, useEffect: () => {}, useState: () => [(shared ? ['ROOM', id] : ['ROOM', 'player', id, false, '', null])[stateIndex++], () => {}] },
+    'next/navigation': { useRouter: () => ({ push: () => {} }) },
+    '@/lib/party/client': { useStorage: select => select({ game: game.toImmutable() }) },
+    '@/lib/party/mutations': new Proxy({}, { get: () => () => () => {} }),
+    '@/lib/guest': {},
+    '@/lib/data/player-photos': { getPlayerPhoto: () => undefined },
+    '@/hooks/useHostStateMachine': { useHostStateMachine: () => {} },
+    '@/hooks/useQuestionTimeLeft': { useQuestionTimeLeft: () => 20 },
+    '@/hooks/useCareerPenalties': { useCareerPenalties: () => penalties },
+  }
+  const file = shared ? 'app/[roomId]/game/page.tsx' : 'app/[roomId]/player/[playerId]/page.tsx'
+  const source = fs.readFileSync(path.join(__dirname, '..', file), 'utf8')
+  for (const match of source.matchAll(/from '(@\/components\/[^']+)'/g)) {
+    const base = match[1].slice(2)
+    mocks[match[1]] = load(`${base}${fs.existsSync(path.join(__dirname, '..', `${base}.ts`)) ? '.ts' : '.tsx'}`, componentMocks)
+  }
+  const Page = load(file, mocks).default
+  return renderToStaticMarkup(React.createElement(Page, { params: Promise.resolve({}) }))
+}
+
 test('both screens expose Pause/Resume to host and boss and disable player input while paused', () => {
   const { game } = room()
-  const Div = props => React.createElement('div', null, props.children)
   for (const gameMode of ['career', 'classic']) for (const shared of [false, true]) for (const id of ['host', 'boss', 'player']) for (const paused of [false, true]) {
     game.set('gameMode', gameMode)
     game.set('hintsEnabled', true)
     game.set('pausedAt', paused ? iso(102_000) : '')
-    let stateIndex = 0
-    const components = new Proxy({}, { get: (_, name) => {
-      if (name === 'ClockStamp' || name === 'ProgressTrack') return () => React.createElement('span', { 'data-component': name })
-      if (name === 'HintPanel') return () => React.createElement('span', { 'data-component': name })
-      if (name === 'GamePausedBanner') return () => React.createElement('div', { role: 'status' }, 'Game paused')
-      if (name === 'TvHeader') return props => React.createElement('div', null,
-        props.controls.map(c => React.createElement('button', { key: c.label }, c.label)))
-      return Div
-    } })
-    const mocks = {
-      react: { ...React, useEffect: () => {}, useState: () => [[ 'ROOM', ...(shared ? [] : ['player']), id ][stateIndex++], () => {}] },
-      'next/navigation': { useRouter: () => ({ push: () => {} }) },
-      '@/lib/party/client': { useStorage: select => select({ game: game.toImmutable() }) },
-      '@/lib/party/mutations': new Proxy({}, { get: () => () => () => {} }),
-      '@/lib/guest': {},
-      '@/hooks/useGameCompletion': { useGameCompletion: () => {} },
-      '@/hooks/useHostStateMachine': { useHostStateMachine: () => {} },
-      '@/hooks/useQuestionTimeLeft': { useQuestionTimeLeft: () => 20 },
-      '@/hooks/useCareerPenalties': { useCareerPenalties: () => ({}) },
-      '@/lib/streaks': { currentStreak: () => 0, streakLeader: () => null },
-      'framer-motion': { motion: new Proxy({}, { get: () => Div }), AnimatePresence: Div },
-      'lucide-react': components,
-    }
-    const file = shared ? 'app/[roomId]/game/page.tsx' : 'app/[roomId]/player/[playerId]/page.tsx'
-    const source = fs.readFileSync(path.join(__dirname, '..', file), 'utf8')
-    for (const match of source.matchAll(/from '(@\/components\/[^']+)'/g)) mocks[match[1]] = components
-    const Page = load(file, mocks).default
-    const markup = renderToStaticMarkup(React.createElement(Page, { params: Promise.resolve({}) }))
-    assert.equal(markup.includes(paused ? 'Resume' : 'Pause'), id !== 'player', `${file}: ${id}`)
-    assert.equal(markup.includes('Game paused'), paused)
+    const file = shared ? 'shared' : 'phone'
+    const markup = renderScreen(game, { shared, id })
+    const control = paused ? /\bResume\b/ : /aria-label="Pause"/
+    assert.equal(control.test(markup), id !== 'player', `${file} ${gameMode}: ${id} paused=${paused}`)
+    assert.equal(markup.includes('Timeout'), paused, `${file}: Timeout state`)
     if (!shared) {
-      assert.equal(/<fieldset disabled=""/.test(markup), paused)
-      assert.ok(markup.includes('data-component="HintPanel"'), `${gameMode}: players must be able to request enabled hints`)
+      assert.ok(markup.includes('sm-hint-btn'), `${gameMode}: players must be able to request enabled hints`)
+      assert.equal(/class="sm-hint-btn" disabled=""/.test(markup), paused, `${gameMode}: hints off while paused`)
+      if (gameMode === 'career') assert.equal(/<button[^>]*disabled=""[^>]*><span[^>]*>BUZZ/.test(markup), paused, 'buzzer off while paused')
     }
-    // Career's length must never leak through a countdown: no clock stamp, no progress track.
-    assert.equal(markup.includes('data-component="ClockStamp"'), gameMode !== 'career', `${file}: ClockStamp`)
-    assert.equal(markup.includes('data-component="ProgressTrack"'), gameMode !== 'career' && !shared, `${file}: ProgressTrack`)
+    // Career's length must never leak through a countdown: no faceoff clock, no timer bar.
+    assert.equal(markup.includes('sm-clock__fill'), gameMode !== 'career' && shared, `${file}: clock`)
+    assert.equal(markup.includes('sm-timerbar'), gameMode !== 'career' && !shared, `${file}: timer bar`)
   }
 })
 
 test('penalty display counts down and returns to the buzzer at expiry', () => {
-  const Div = props => React.createElement('div', null, props.children)
-  const { BuzzInButton } = load('components/game/BuzzInButton.tsx', {
-    react: { ...React, useEffect: () => {}, useState: () => ['', () => {}] },
-    'framer-motion': { motion: { button: ({ whileTap, transition, ...props }) => React.createElement('button', props) } },
-    '@/components/design-system': { MonoLabel: Div, Button: Div },
-    './PlayerNameInput': { PlayerNameInput: Div },
-  })
-  for (const penaltySeconds of [10, 1, 0]) {
-    const markup = renderToStaticMarkup(React.createElement(BuzzInButton, {
-      playerId: 'player', buzzedInPlayerId: '', penaltySeconds,
-      onBuzzIn: () => {}, onCancel: () => {}, onSubmitAnswer: () => {},
-    }))
-    assert.equal(markup.includes('Penalty box'), penaltySeconds > 0)
-    if (penaltySeconds > 0) assert.ok(markup.includes(`buzz again in ${penaltySeconds}s`))
-    else assert.ok(markup.includes('Buzz in'))
+  const { game } = room()
+  for (const seconds of [10, 1, 0]) {
+    const markup = renderScreen(game, { shared: false, id: 'player', penalties: seconds ? { player: seconds } : {} })
+    assert.equal(markup.includes('In the box'), seconds > 0)
+    if (seconds > 0) assert.ok(markup.includes(`0:${String(seconds).padStart(2, '0')}`))
+    else assert.ok(markup.includes('BUZZ'))
+    const shared = renderScreen(game, { shared: true, id: 'viewer', penalties: seconds ? { player: seconds } : {} })
+    assert.equal(shared.includes('In the box'), seconds > 0, 'the room sees who is in the box')
   }
 })
 
 test('career hint buttons reveal shared values on player phones and the shared display', () => {
   const { game, mutations: m } = room({ hintsEnabled: true, careerShowYears: false })
-  const Div = props => React.createElement('div', null, props.children)
-  const design = { MonoLabel: Div, Avatar: Div }
-  const { HintPanel } = load('components/game/HintPanel.tsx', { '@/components/design-system': design })
-  const { SideRail } = load('components/game/SideRail.tsx', { '@/components/design-system': design })
-  const question = { ...game.get('currentQuestion'), era: '1980s', teamNames: 'Edmonton Oilers', positionCode: 'D' }
-  const panelProps = () => ({ question, usedHints: game.get('hintsUsed') ?? [], hintsEnabled: game.get('hintsEnabled'), showEraHint: game.get('careerShowYears') === false, onRequestHint: hintType => m.useRequestHint()({ hintType }) })
+  const { PhoneHints } = load('components/ice/phone.tsx', { react: { ...React, useEffect: () => {} } })
+  const hints = [
+    { type: 'team', label: 'Team', value: 'In the table' },
+    { type: 'position', label: 'Position', value: 'Defence' },
+    { type: 'era', label: 'Era', value: '1980s' },
+  ]
   const buttons = []
   function findButtons(node) {
     if (Array.isArray(node)) return node.forEach(findButtons)
@@ -258,29 +252,26 @@ test('career hint buttons reveal shared values on player phones and the shared d
     if (node.type === 'button') buttons.push(node)
     findButtons(node.props.children)
   }
-  findButtons(HintPanel(panelProps()))
+  findButtons(PhoneHints({ hints, used: game.get('hintsUsed') ?? [], onUse: hintType => m.useRequestHint()({ hintType }) }))
   assert.equal(buttons.length, 3)
   for (const button of buttons) {
-    assert.match(button.props['aria-label'], /Reveal .* hint for everyone/)
+    assert.match(button.props['aria-label'], /Open the .* hint for everyone/)
     button.props.onClick()
   }
   // Repeated requests cannot duplicate a shared hint.
   buttons[0].props.onClick()
-  assert.deepEqual(game.get('hintsUsed'), ['era', 'team', 'position'])
-  const phone = renderToStaticMarkup(React.createElement(HintPanel, panelProps()))
-  const shared = renderToStaticMarkup(React.createElement(SideRail, {
-    question, usedHints: game.get('hintsUsed'), hintsEnabled: true, answeredCount: 0, totalPlayers: 3,
-  }))
-  for (const markup of [phone, shared]) for (const value of ['1980s', 'Edmonton Oilers', 'Defenseman']) assert.ok(markup.includes(value))
-  assert.ok(!phone.includes('<button'))
+  assert.deepEqual([...game.get('hintsUsed')].sort(), ['era', 'position', 'team'])
+  const phone = renderScreen(game, { shared: false, id: 'player' })
+  const shared = renderScreen(game, { shared: true, id: 'viewer' })
+  for (const markup of [phone, shared]) for (const value of ['1980s', 'In the table', 'Defence']) assert.ok(markup.includes(value), value)
+  assert.ok(!phone.includes('sm-hint-btn'))
   game.update({ hintsEnabled: false, hintsUsed: [] })
-  assert.equal(HintPanel(panelProps()), null)
+  assert.ok(!renderScreen(game, { shared: false, id: 'player' }).includes('sm-hint-btn'))
   m.useRequestHint()({ hintType: 'era' })
   assert.deepEqual(game.get('hintsUsed'), [])
 })
 
 test('career setup exposes the hints toggle, alongside classic', () => {
-  const Div = props => React.createElement('div', null, props.children)
   for (const gameMode of ['classic', 'career', 'h2h', 'higher-lower']) {
     const { default: Setup } = load('app/[roomId]/setup/page.tsx', {
       react: { ...React, useEffect: () => {}, useState: initial => [initial?.gameMode ? { ...initial, gameMode } : initial, () => {}] },
@@ -290,21 +281,18 @@ test('career setup exposes the hints toggle, alongside classic', () => {
       '@/lib/guest': {},
       '@/hooks/useSetupPool': { useSetupPool: () => ({ count: 20, loading: false, error: false }) },
       '@/components/game/AnimatedPoolCount': { AnimatedPoolCount: () => null },
-      '@/components/arcade/RinkBg': { RinkBg: () => null },
-      '@/components/arcade': { PuckMark: () => null, JumbotronPanel: Div },
-      '@/components/design-system': { Button: Div, Kickplate: Div, MonoLabel: Div },
     })
     const markup = renderToStaticMarkup(React.createElement(Setup, { params: Promise.resolve({}) }))
-    assert.equal(markup.includes('aria-label="Hints"'), gameMode === 'career' || gameMode === 'classic', gameMode)
-    assert.equal(markup.includes('aria-label="Power plays"'), gameMode === 'classic', gameMode)
-    assert.equal(markup.includes('aria-label="About Power Plays"'), gameMode === 'classic', gameMode)
+    assert.equal(markup.includes('sm-toggle__title">Hints<'), gameMode === 'career' || gameMode === 'classic', gameMode)
+    assert.equal(markup.includes('sm-toggle__title">Powerups<'), gameMode === 'classic', gameMode)
+    assert.equal(markup.includes('Cut, Double down, Freeze and Rush'), gameMode === 'classic', gameMode)
     if (gameMode === 'career') {
       assert.ok(!markup.includes('Multiple choice'))
-      assert.ok(markup.includes('Buzz in and type'))
-      assert.ok(markup.includes('Show years') && markup.includes('Hide years'))
+      assert.ok(markup.includes('Buzz when you know it'))
+      assert.ok(markup.includes('>Show<') && markup.includes('>Hide<'))
     } else {
-      assert.ok(markup.includes('Multiple choice'))
-      assert.ok(!markup.includes('Hide years'))
+      assert.equal(markup.includes('Multiple choice'), gameMode === 'classic', 'answer format is a Classic setting')
+      assert.ok(!markup.includes('>Hide<'))
     }
   }
 })

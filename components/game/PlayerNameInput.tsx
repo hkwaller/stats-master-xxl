@@ -4,8 +4,6 @@ import { useRef, useLayoutEffect, useId, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { usePlayerSearch } from '@/hooks/usePlayerSearch'
 
-const INK = '#14213d'
-const RED = '#2357ff'
 
 function HighlightMatch({ text, query }: { text: string; query: string }) {
   if (!query || query.length < 2) return <>{text}</>
@@ -14,7 +12,7 @@ function HighlightMatch({ text, query }: { text: string; query: string }) {
   return (
     <>
       {text.slice(0, idx)}
-      <span style={{ color: RED, fontWeight: 700 }}>{text.slice(idx, idx + query.length)}</span>
+      <b style={{ color: 'var(--color-blue-text)', fontWeight: 800 }}>{text.slice(idx, idx + query.length)}</b>
       {text.slice(idx + query.length)}
     </>
   )
@@ -31,16 +29,17 @@ interface PlayerNameInputProps {
 }
 
 /**
- * The freetext guess field: a square white plane with a hairline inset, paired
- * with a red submit. Suggestions drop below as hairline-divided rows.
+ * The freetext guess: a 56px field with a blue focus border and an autocomplete
+ * list (matched letters bold in blue text), then the lamp button that locks it in.
+ * One answer, no changes after this.
  */
 export function PlayerNameInput({
   value,
   setValue,
   onSubmit,
   disabled = false,
-  placeholder = 'Type a player name…',
-  submitLabel = 'Submit',
+  placeholder = 'Full name or last name',
+  submitLabel = 'Lock in',
   autoFocus = false,
 }: PlayerNameInputProps) {
   const inputRef = useRef<HTMLInputElement>(null)
@@ -106,56 +105,29 @@ export function PlayerNameInput({
 
   return (
     <div ref={anchorRef} className={`relative min-w-0 ${isOpen ? 'z-50' : ''}`}>
-      <div className="flex">
-        <input
-          ref={inputRef}
-          value={value}
-          onChange={(e) => handleChange(e.target.value)}
-          onKeyDown={handleKeyDown}
-          onFocus={handleFocus}
-          onBlur={handleBlur}
-          disabled={disabled}
-          placeholder={placeholder}
-          autoComplete="off"
-          role="combobox"
-          aria-label="Player name"
-          aria-autocomplete="list"
-          aria-expanded={isOpen}
-          aria-controls={isOpen ? listId : undefined}
-          aria-activedescendant={isOpen && activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined}
-          autoFocus={autoFocus}
-          className="min-w-0 flex-1 focus:outline-none disabled:opacity-50"
-          style={{
-            background: '#ffffff',
-            boxShadow: 'inset 0 0 0 2px rgba(20, 33, 61,0.14)',
-            borderRadius: 0,
-            border: 'none',
-            padding: '15px 16px',
-            fontFamily: 'var(--font-display)',
-            fontWeight: 700,
-            fontSize: 22,
-            lineHeight: 1,
-            color: INK,
-          }}
-        />
-        <button
-          type="button"
-          onClick={handleSubmit}
-          disabled={disabled || !value.trim()}
-          className="btn-ice font-display shrink-0"
-          style={{
-            background: RED,
-            border: 'none',
-            color: '#fff',
-            padding: '0 24px',
-            fontWeight: 700,
-            fontSize: 17,
-            letterSpacing: '0.14em',
-            textTransform: 'uppercase',
-            opacity: disabled || !value.trim() ? 0.4 : 1,
-            cursor: disabled || !value.trim() ? 'not-allowed' : 'pointer',
-          }}
-        >
+      <div className="flex flex-col gap-2.5">
+        <div className="sm-field">
+          <input
+            ref={inputRef}
+            value={value}
+            onChange={(e) => handleChange(e.target.value)}
+            onKeyDown={handleKeyDown}
+            onFocus={handleFocus}
+            onBlur={handleBlur}
+            disabled={disabled}
+            placeholder={placeholder}
+            autoComplete="off"
+            autoCapitalize="words"
+            role="combobox"
+            aria-label="Player name"
+            aria-autocomplete="list"
+            aria-expanded={isOpen}
+            aria-controls={isOpen ? listId : undefined}
+            aria-activedescendant={isOpen && activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined}
+            autoFocus={autoFocus}
+          />
+        </div>
+        <button type="button" onClick={handleSubmit} disabled={disabled || !value.trim()} className="sm-btn sm-btn--primary sm-btn--block">
           {submitLabel}
         </button>
       </div>
@@ -171,11 +143,14 @@ export function PlayerNameInput({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.14, ease: 'easeOut' }}
-            className="on-ice absolute inset-x-0 z-50 overflow-y-auto overscroll-contain"
+            className="absolute inset-x-0 z-50 overflow-y-auto overscroll-contain"
             style={{
-              top: placement.above ? undefined : 'calc(100% + 4px)',
+              top: placement.above ? undefined : 60,
               bottom: placement.above ? 'calc(100% + 4px)' : undefined,
               maxHeight: placement.maxHeight,
+              borderRadius: 14,
+              background: 'var(--color-panel)',
+              border: '1px solid var(--color-line-strong)',
             }}
           >
             {suggestions.map((name, i) => (
@@ -188,14 +163,16 @@ export function PlayerNameInput({
                 tabIndex={-1}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => handleSuggestionPick(name)}
-                className="block min-h-11 w-full px-4 py-3 text-left break-words transition-colors"
+                className="block min-h-[52px] w-full px-4 py-3 text-left break-words"
                 style={{
-                  fontFamily: 'var(--font-display)',
-                  fontWeight: 700,
-                  fontSize: 19,
-                  color: INK,
-                  background: i === activeIndex ? 'var(--color-ice-1)' : 'transparent',
-                  borderBottom: '1px solid rgba(20, 33, 61,0.07)',
+                  fontFamily: 'var(--font-body)',
+                  fontWeight: 500,
+                  fontSize: 18,
+                  color: 'var(--color-text)',
+                  background: i === activeIndex ? 'var(--color-blue-tint)' : 'transparent',
+                  border: 0,
+                  borderBottom: '1px solid var(--color-line)',
+                  cursor: 'pointer',
                 }}
               >
                 <HighlightMatch text={name} query={value} />

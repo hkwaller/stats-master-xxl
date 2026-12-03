@@ -52,7 +52,6 @@ function device(game, id, shared = false) {
     if (dep === '@/lib/party/client') return { useStorage: selector => selector({ game: game.toImmutable() }) }
     if (dep === '@/lib/party/mutations') return mutations
     if (dep === '@/lib/guest') return { getOrCreateGuest: () => ({ id }) }
-    if (dep === '@/hooks/useGameCompletion') return { useGameCompletion: () => {} }
     if (dep === '@/hooks/useHostStateMachine') return { useHostStateMachine: () => {} }
     if (dep === '@/hooks/useCareerPenalties') return { useCareerPenalties: () => ({}) }
     if (dep === '@/hooks/useQuestionTimeLeft') return { useQuestionTimeLeft: () => 0 }
@@ -60,6 +59,8 @@ function device(game, id, shared = false) {
     if (dep === '@/lib/game/room-clock') return load('lib/game/room-clock.ts', require)
     if (dep === '@/types/game') return types
     if (dep === '@/lib/jersey') return load('lib/jersey.ts', require)
+    if (dep === '@/lib/data/player-photos') return { getPlayerPhoto: () => undefined }
+    if (dep === '@/lib/room-view') return load('lib/room-view.ts', d => d === '@/types/game' ? types : require(d))
     if (dep === '@/lib/jersey-storage') return { saveJersey: () => {}, loadSavedJersey: () => null }
     if (dep === 'framer-motion') return { motion: new Proxy({}, { get: () => components.Div }), AnimatePresence: components.Div }
     if (dep === 'lucide-react' || dep.startsWith('@/components/')) return components
@@ -87,9 +88,9 @@ test('boss rematch keeps player devices on their player view and sends the share
   for (const id of ['boss', 'player']) {
     const waiting = device(game, id)
     assert.deepEqual(waiting.routes, [], `${id} must keep the player route`)
-    assert.match(waiting.markup, /on the hook/)
+    assert.match(waiting.markup, /on the bench/)
     game.set('command', 'starting')
-    assert.match(device(game, id).markup, /Get ready/)
+    assert.match(device(game, id).markup, /Puck drop in/)
     game.set('command', 'rematch')
   }
   assert.deepEqual(device(game, 'host', true).routes, ['/ROOM/lobby'])

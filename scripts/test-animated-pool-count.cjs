@@ -76,7 +76,7 @@ function harness(reduced = false) {
         React.createElement(module.exports.AnimatedPoolCount, { count }),
       )
       // Model React's text reconciliation: unchanged JSX children preserve imperative animation text.
-      const child = markup.match(/class="setup-pool-number[^"]*">([^<]*)</)[1]
+      const child = markup.match(/class="sm-tnum">([^<]*)</)[1]
       if (child !== this.previousChild) node.textContent = child
       this.previousChild = child
       cleanup = effect()

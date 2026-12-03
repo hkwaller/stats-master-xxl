@@ -4,7 +4,8 @@ import { createContext, useCallback, useContext } from 'react'
 import type { GameState } from '../../types/game'
 import type { ActionArgs, ActionType, RoomAction } from './protocol'
 
-export type RoomStatus = 'connecting' | 'connected' | 'reconnecting' | 'disconnected'
+/** `missing`: the code is not a room (never claimed, or released). */
+export type RoomStatus = 'connecting' | 'connected' | 'reconnecting' | 'disconnected' | 'missing'
 export type RoomContextValue = {
   game: GameState | null
   status: RoomStatus

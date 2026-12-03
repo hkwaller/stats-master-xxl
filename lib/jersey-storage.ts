@@ -1,5 +1,5 @@
 import type { Jersey } from '../types/game'
-import { isValidJersey } from './jersey'
+import { isValidJersey, toCurrentPalette } from './jersey'
 
 // Browser-only: the party server imports lib/jersey.ts, which must stay DOM-free.
 const STORAGE_KEY = 'statsmaster:jersey'
@@ -9,7 +9,7 @@ export function loadSavedJersey(): Jersey | null {
     const raw = window.localStorage.getItem(STORAGE_KEY)
     if (!raw) return null
     const parsed = JSON.parse(raw) as Jersey
-    return isValidJersey(parsed) ? parsed : null
+    return isValidJersey(parsed) ? toCurrentPalette(parsed) : null
   } catch {
     return null
   }

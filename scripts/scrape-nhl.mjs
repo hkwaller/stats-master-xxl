@@ -133,7 +133,7 @@ function writeFileSafe(dest, content) {
 // ─── Main ─────────────────────────────────────────────────────────────────────
 async function main() {
   const seasons = allSeasonIds()
-  console.log(`Fetching ${seasons.length} seasons (1917-18 → 2024-25, skipping 2004-05)\n`)
+  console.log(`Fetching ${seasons.length} seasons (1917-18 → 2025-26, skipping 2004-05)\n`)
 
   // Load checkpoint
   let completedSeasons = {}
@@ -259,7 +259,7 @@ async function main() {
     }
   }
 
-  // Derive activePlayer (appears in 2024-25)
+  // Derive activePlayer (appears in 2025-26)
   const activePlayers = new Set(
     allRecords.filter((r) => r.seasonId === 20252026).map((r) => r.playerId),
   )

@@ -1,20 +1,19 @@
 'use client'
 
-import { Check, Minus, Plus } from 'lucide-react'
+import { Minus, Plus } from 'lucide-react'
 import { useId, useState } from 'react'
 import type { Jersey as JerseyData } from '@/types/game'
-import { JERSEY_BODIES, JERSEY_NUMBER_MAX, JERSEY_NUMBER_MIN, JERSEY_PATTERNS, JERSEY_TRIMS, nextFreeNumber } from '@/lib/jersey'
-import { MonoLabel } from '@/components/design-system'
+import { JERSEY_COLOURS, JERSEY_NUMBER_MAX, JERSEY_NUMBER_MIN, JERSEY_PATTERNS, nextFreeNumber, toCurrentPalette } from '@/lib/jersey'
 import { Jersey } from './Jersey'
 
-const INK = 'var(--color-ink)'
-
 /**
- * Pick a pattern, body colour, trim colour and number. Numbers other players
- * wear are skipped by the stepper; the trim can't match the body.
+ * Center Ice "SweaterPicker": six pattern tiles in the current colours, nine body
+ * swatches, nine trim swatches (the body colour disabled) and a number stepper.
+ * Numbers other players wear are skipped; the trim never matches the body.
+ * Used on the phone (data-theme="ice"). The big preview lives on the page.
  */
 export function SweaterPicker({
-  jersey,
+  jersey: raw,
   onChange,
   taken,
   takenBy,
@@ -22,16 +21,17 @@ export function SweaterPicker({
   jersey: JerseyData
   onChange: (next: JerseyData) => void
   taken: ReadonlySet<number>
-  /** "4 Sara · 9 Mia" - shown under the number so players know what's gone. */
+  /** "4 Sara · 9 Mia": shown under the number so players know what's gone. */
   takenBy?: string
 }) {
+  const jersey = toCurrentPalette(raw)
   const numberId = useId()
   const [numberDraft, setNumberDraft] = useState<string | null>(null)
   const set = (patch: Partial<JerseyData>) => onChange({ ...jersey, ...patch })
 
   function pickBody(hex: string) {
     // Keep the pattern visible: a body that matches the trim swaps the trim out.
-    if (hex === jersey.trim) set({ body: hex, trim: hex === '#FFFFFF' ? '#14213D' : '#FFFFFF' })
+    if (hex === jersey.trim) set({ body: hex, trim: hex === '#FFFFFF' ? '#0A1622' : '#FFFFFF' })
     else set({ body: hex })
   }
 
@@ -48,165 +48,145 @@ export function SweaterPicker({
     if (!/^\d{1,2}$/.test(value) || number < JERSEY_NUMBER_MIN || number > JERSEY_NUMBER_MAX) {
       return `Enter a number from ${JERSEY_NUMBER_MIN} to ${JERSEY_NUMBER_MAX}.`
     }
-    return taken.has(number) ? `Number ${number} is already taken.` : null
+    return taken.has(number) ? `${number} is taken in this room.` : null
   }
 
   const error = numberDraft === null ? null : numberError(numberDraft)
-  const bodyLabel = JERSEY_BODIES.find((c) => c.hex === jersey.body)?.label ?? ''
-  const trimLabel = JERSEY_TRIMS.find((c) => c.hex === jersey.trim)?.label ?? ''
   const patternLabel = JERSEY_PATTERNS.find((p) => p.id === jersey.pattern)?.label ?? ''
+  const bodyLabel = JERSEY_COLOURS.find((c) => c.hex === jersey.body)?.label ?? ''
+  const trimLabel = JERSEY_COLOURS.find((c) => c.hex === jersey.trim)?.label ?? ''
+  const labelStyle = { fontSize: 14, fontWeight: 700, color: 'var(--color-text-2)' } as const
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
-        <legend className="mb-2 p-0">
-          <MonoLabel>Pattern · {patternLabel}</MonoLabel>
+        <legend className="mb-2 p-0" style={labelStyle}>
+          Pattern · {patternLabel}
         </legend>
-        <div className="grid grid-cols-6 gap-1.5">
+        <div className="flex justify-between gap-1">
           {JERSEY_PATTERNS.map((p) => {
             const selected = p.id === jersey.pattern
             return (
               <button
                 key={p.id}
                 type="button"
-                aria-pressed={selected}
                 aria-label={p.label}
+                aria-pressed={selected}
                 onClick={() => set({ pattern: p.id })}
-                className="flex min-h-[54px] items-center justify-center"
+                className="flex items-center justify-center"
                 style={{
-                  background: '#ffffff',
+                  width: 52,
+                  height: 52,
+                  padding: 2,
                   borderRadius: 12,
-                  border: selected ? '3px solid var(--color-cobalt)' : '2px solid #c9d8ea',
-                  boxShadow: selected ? `3px 3px 0 ${INK}` : 'none',
+                  border: `2px solid ${selected ? 'var(--color-text)' : 'var(--color-line)'}`,
+                  background: 'var(--color-panel)',
                   cursor: 'pointer',
                 }}
               >
-                <Jersey jersey={{ ...jersey, pattern: p.id }} size={38} showName={false} decorative />
+                <Jersey jersey={{ ...jersey, pattern: p.id }} size={42} decorative />
               </button>
             )
           })}
         </div>
       </fieldset>
 
-      <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
-        <legend className="mb-2 p-0">
-          <MonoLabel>Body · {bodyLabel}</MonoLabel>
-        </legend>
-        <div className="grid grid-cols-4 gap-1.5">
-          {JERSEY_BODIES.map((c) => {
-            const selected = c.hex === jersey.body
-            return (
-              <button
-                key={c.hex}
-                type="button"
-                aria-pressed={selected}
-                aria-label={`Body ${c.label}`}
-                onClick={() => pickBody(c.hex)}
-                className="flex h-11 items-center justify-center"
-                style={{
-                  background: c.hex,
-                  borderRadius: 999,
-                  border: selected ? `3px solid ${INK}` : '2px solid rgba(20,33,61,0.25)',
-                  cursor: 'pointer',
-                }}
-              >
-                {selected && <Check size={18} strokeWidth={3.2} color="#14213D" aria-hidden />}
-              </button>
-            )
-          })}
-        </div>
-      </fieldset>
-
-      <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
-        <legend className="mb-2 p-0">
-          <MonoLabel>Trim · {trimLabel}</MonoLabel>
-        </legend>
-        <div className="grid grid-cols-4 gap-1.5">
-          {JERSEY_TRIMS.map((c) => {
-            const selected = c.hex === jersey.trim
-            const same = c.hex === jersey.body
-            return (
-              <button
-                key={c.hex}
-                type="button"
-                aria-pressed={selected}
-                aria-label={same ? `Trim ${c.label}, same as body` : `Trim ${c.label}`}
-                disabled={same}
-                onClick={() => set({ trim: c.hex })}
-                className="flex h-11 items-center justify-center"
-                style={{
-                  background: c.hex,
-                  borderRadius: 12,
-                  border: same
-                    ? '2px dashed var(--color-edge-dead)'
-                    : selected
-                      ? `3px solid ${INK}`
-                      : '2px solid rgba(20,33,61,0.25)',
-                  opacity: same ? 0.45 : 1,
-                  cursor: same ? 'not-allowed' : 'pointer',
-                }}
-              >
-                {selected && (
-                  <Check size={18} strokeWidth={3.2} color={c.dark ? '#FFFFFF' : '#14213D'} aria-hidden />
-                )}
-              </button>
-            )
-          })}
-        </div>
-      </fieldset>
+      <Swatches label={`Body · ${bodyLabel}`} value={jersey.body} onPick={pickBody} />
+      <Swatches label={`Trim · ${trimLabel} · not the body colour`} value={jersey.trim} block={jersey.body} onPick={(hex) => set({ trim: hex })} />
 
       <div className="flex flex-col gap-2">
-        <label htmlFor={numberId}><MonoLabel>Number on the back</MonoLabel></label>
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            aria-label="Lower number"
-            onClick={() => step(-1)}
-            className="btn-ice flex h-12 w-12 shrink-0 items-center justify-center"
-            style={{ background: '#ffffff', border: `2.5px solid ${INK}`, color: INK, cursor: 'pointer' }}
-          >
-            <Minus size={20} strokeWidth={2.6} aria-hidden />
-          </button>
-          <input
-            id={numberId}
-            type="text"
-            inputMode="numeric"
-            value={numberDraft ?? jersey.number}
-            onChange={(event) => {
-              const value = event.currentTarget.value
-              setNumberDraft(value)
-              if (value && !numberError(value)) set({ number: Number(value) })
-            }}
-            onBlur={() => setNumberDraft(null)}
-            aria-invalid={Boolean(error)}
-            aria-describedby={error ? `${numberId}-error` : undefined}
-            className="font-display h-[52px] w-0 flex-1 text-center tabular-nums"
-            style={{
-              background: '#ffffff',
-              border: `3px solid ${error ? 'var(--color-alarm)' : INK}`,
-              borderRadius: 14,
-              boxShadow: `3px 3px 0 ${INK}`,
-              fontSize: 34,
-              color: INK,
-            }}
-          />
-          <button
-            type="button"
-            aria-label="Higher number"
-            onClick={() => step(1)}
-            className="btn-ice flex h-12 w-12 shrink-0 items-center justify-center"
-            style={{ background: '#ffffff', border: `2.5px solid ${INK}`, color: INK, cursor: 'pointer' }}
-          >
-            <Plus size={20} strokeWidth={2.6} aria-hidden />
-          </button>
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-col gap-0.5">
+            <label htmlFor={numberId} style={labelStyle}>
+              Number
+            </label>
+            <span style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>
+              {error ?? `${jersey.number} is free in this room`}
+            </span>
+          </div>
+          <div className="flex items-center gap-1">
+            <button type="button" aria-label="Lower number" onClick={() => step(-1)} className="flex items-center justify-center" style={stepBtn}>
+              <Minus size={22} strokeWidth={2.6} aria-hidden />
+            </button>
+            <input
+              id={numberId}
+              type="text"
+              inputMode="numeric"
+              value={numberDraft ?? jersey.number}
+              onChange={(event) => {
+                const value = event.currentTarget.value
+                setNumberDraft(value)
+                if (value && !numberError(value)) set({ number: Number(value) })
+              }}
+              onBlur={() => setNumberDraft(null)}
+              aria-invalid={Boolean(error)}
+              className="sm-display sm-tnum text-center"
+              style={{
+                width: 64,
+                height: 48,
+                fontSize: 36,
+                background: 'transparent',
+                border: error ? '2px solid var(--color-lamp)' : '2px solid transparent',
+                borderRadius: 10,
+                color: 'var(--color-text)',
+              }}
+            />
+            <button type="button" aria-label="Higher number" onClick={() => step(1)} className="flex items-center justify-center" style={stepBtn}>
+              <Plus size={22} strokeWidth={2.6} aria-hidden />
+            </button>
+          </div>
         </div>
-        {error && (
-          <span id={`${numberId}-error`} role="status" className="text-sm text-alarm">{error}</span>
-        )}
-        {takenBy && (
-          <span style={{ fontSize: 13, color: 'var(--color-ink-2)' }}>Taken in this room: {takenBy}</span>
-        )}
+        {takenBy && <span style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>Taken in this room: {takenBy}</span>}
       </div>
     </div>
+  )
+}
+
+const stepBtn = {
+  width: 48,
+  height: 48,
+  borderRadius: 12,
+  border: '1px solid var(--color-line-strong)',
+  background: 'var(--color-panel)',
+  color: 'var(--color-text)',
+  cursor: 'pointer',
+} as const
+
+function Swatches({ label, value, block, onPick }: { label: string; value: string; block?: string; onPick: (hex: string) => void }) {
+  return (
+    <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
+      <legend className="mb-2 p-0" style={{ fontSize: 14, fontWeight: 700, color: 'var(--color-text-2)' }}>
+        {label}
+      </legend>
+      <div className="grid grid-cols-9 justify-items-center gap-0.5" role="radiogroup">
+        {JERSEY_COLOURS.map((c) => {
+          const selected = c.hex === value
+          const blocked = c.hex === block
+          return (
+            <button
+              key={c.hex}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              aria-label={blocked ? `${c.label}, same as body` : c.label}
+              disabled={blocked}
+              onClick={() => onPick(c.hex)}
+              style={{
+                width: '100%',
+                maxWidth: 40,
+                aspectRatio: '1',
+                padding: 0,
+                borderRadius: '50%',
+                background: c.hex,
+                border: '2px solid rgba(10,22,34,0.2)',
+                boxShadow: selected ? 'inset 0 0 0 3px var(--color-ground), 0 0 0 3px var(--color-text)' : 'none',
+                opacity: blocked ? 0.25 : 1,
+                cursor: blocked ? 'not-allowed' : 'pointer',
+              }}
+            />
+          )
+        })}
+      </div>
+    </fieldset>
   )
 }

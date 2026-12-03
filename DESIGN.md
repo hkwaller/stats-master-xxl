@@ -1,56 +1,65 @@
-# Cards on Ice
+# Center Ice
 
-Approved November 2026. Replaces "On the Ice / Rinkside". Stats Master is a trading-card game played on the pond: every question is a card you are trying to name, and every player wears their own sweater.
+The source of truth is the **Stats Master** design system artifact (README, tokens, component guidelines) and the reference screens on the **Stats Master redesign** canvas. This file is the short version for working in the code.
+
+The shared screen is the dark arena, the phone is bright ice, and a faint rink is painted under every page.
 
 ## Surfaces
 
-- The pond is the page: `--color-ice-1` with two long white skate trails and a faint faceoff circle (`.ice-bg`). Keep interactive cards opaque over it.
-- UI is white card stock in a 3px `--color-ink` frame, rounded (`--radius-card`, 14-20px), with a hard ink offset (`--shadow-card`, larger cards up to 8px). Depth is the offset, never a blur.
-- Buttons, tags and chips are pills. Header bars end on a 3px ink rule. No left-edge accent bars, no gradients, no glows.
-- Stamps (GOAL!, LOCKED IN, PENALTY BOX, MVP, IN) are small tilted labels in an ink frame on lemon, mint or pink.
+- `data-theme="arena"`: shared screen, host setup, the landing hero. Anything read from across a room.
+- `data-theme="ice"`: phones, join, the daily page body, legal pages.
+- Both themes use the same token names (`--color-ground`, `--color-panel`, `--color-text`, `--color-lamp`, …), so every component works on either. Tokens live in `app/center-ice.css`; never hardcode a colour that has a token.
+- The shared screen is a fixed 1920 × 1080 stage scaled to the window (`TvStage` in `components/ice/game.tsx`). Phones are 390 wide with 16px gutters (`.sm-phone`).
+
+## The rink
+
+- `RinkBackground` (`components/ice/RinkBackground.tsx`) draws the real markings at low strength: lying down on landscape, standing up on portrait. Use `fixed` on pages that scroll.
+- The page root gets `sm-has-rink` (relative + isolate); the rink sits behind at `z-index: -1`. It is texture, never information. Leave it off the full-lamp GOAL result.
+- Top bars end on the red line: `border-redline` in `color-rink-red-strong`.
 
 ## Colour
 
-- `--color-ink` #14213d: text, frames, offsets. `--color-ink-2` #4a5a78: secondary text and labels (6.9:1 on white).
-- `--color-cobalt` #2357ff: primary action, your pick, the leader, focus ring. White text.
-- `--color-lemon` #ffd84d: the key stat (PTS), stamps, active power plays, the revealed nameplate. Ink text.
-- `--color-tangerine` #ff7a1a: the mystery nameplate ("WHO IS IT?"). Ink text.
-- `--color-mint` #2bc48a: goal / correct. Ink text.
-- `--color-pink` #ff6fa8: penalty box and WIDE stamps. Ink text.
-- `--color-alarm` #d92d20: the last 5 seconds and errors only.
-- Jersey colours are their own palette in `lib/jersey.ts` (8 bodies, 8 trims) and only appear on sweaters.
+- `color-lamp` is the goal lamp and always means something: GOAL, the key stat (PTS), the clock ring, the primary button, the leader, the picked mode or tier. White text on it only at 24px+ or 19px bold.
+- `color-blue` is the blue line: switches that are on, picked decades, armed powerups, locked-in answers.
+- `color-blue-tint` + `color-on-tint` for announcements (Ticker, reconnecting).
+- `color-warn` only with an icon or a word (offline, rank down).
+- Text steps: `color-text`, `color-text-2`, `color-text-muted` (lightest live text), `color-text-faint` (hidden marks, struck answers only).
+- Sweater colours are their own palette (`JERSEY_COLOURS` in `lib/jersey.ts`) and appear only on sweaters.
+- **Never colour alone.** GOAL is a filled badge with a tick and the word; MISSED is an outline with a cross and the word. Locked in has a tick and the words. Cut answers are struck through and say Cut. Rank changes use a triangle and a number.
 
 ## Type
 
-- Anton (`font-display`), one weight, uppercase: headings, names, big numbers. Font synthesis is off.
-- Space Mono bold (`font-mono`): labels, the card-back stat table, room codes, scores in lists. Never below 10px.
-- DM Sans (`font-body`): running text.
+- Barlow Condensed 800 (`font-display`, `.sm-display`) for anything read from the sofa: names, numbers, codes, results, buttons. Uppercase.
+- Inter (`font-body`) for running text, labels and tables. `sm-tnum` on every number that changes.
+- Section labels: `.sm-label` (13px bold caps, tracked 2px, muted).
+- Nothing on the TV smaller than 17px; nothing on the phone smaller than 12px.
 
-## The card pieces
+## Components
 
-- **MysteryCard** - tilted -3deg: cobalt season band, dotted photo slot with a silhouette and "?", hint chips (TEAM / POS / ERA) that flip face up, a tangerine "WHO IS IT?" nameplate that turns lemon with the name on reveal, and a GOAL! or SAVED stamp.
-- **CardBack** - the season line like the back of a real card: SEASON, TEAM (??? until hinted), GP, G, A, PTS on lemon, PIM. Stats light up left to right, 60ms apart.
-- **Binder** - standings as player cards in their jerseys. Live: a lemon IN stamp or "…". After a reveal: the points for that card with GOAL / WIDE / NO SHOT.
-- **AnswerRow** - answers as cards: cobalt letter badge; your pick turns cobalt with LOCKED IN; the right answer mint with a check; an eliminated answer is hatched, struck through and stamped PENALTY BOX.
+| Where | What |
+| --- | --- |
+| `components/ice/controls.tsx` | IceButton, Toggle, Stepper, Segmented, OptionTiles, OptionCards, TierCard, EraTimeline |
+| `components/ice/game.tsx` | Wordmark, CaptainBadge, ResultBadge, StatLine (TV tiles), StatStrip (5-cell strip), HintSlot, FaceoffClock, TimerBar, AnswerButton, PowerupTile, Ticker, RankMove, ResultRow, Standings, PlayerChip, RoomCode, TvTopBar, TvStage |
+| `components/ice/tv.tsx`, `tv-modes.tsx` | Shared-screen side column, countdown, Timeout, results list, final standings; Career, Head-to-Head and Higher / Lower boards |
+| `components/ice/phone.tsx` | PhoneHeader, PhoneHints, ChoiceList, PowerupTray, CaptainBar, LockedIn, Timeout, BackOnTheIce, RoundResult, BigPick, BuzzButton, InTheBox, FinalBoard |
+| `components/ice/career.tsx` | CareerTable (folds the oldest seasons past 12), WorthBands |
+| `components/ice/solo.tsx` | Daily helpers: next-puck countdown, leaderboard tabs, today's date |
+| `components/ice/preview.tsx` | Scaled TV and phone previews for the landing page |
+| `components/game/Jersey.tsx`, `SweaterPicker.tsx` | The sweater and its builder |
+| `lib/room-view.ts` | Pure helpers: captain, mode names, settings chips, ranking, round results, career worth |
 
-## Jerseys
+Class-level styles (`sm-btn`, `sm-stat`, `sm-answer`, …) are in `app/center-ice.css`, ported from the system's `bundle.css`.
 
-- Every player picks a sweater on joining: one of six patterns (plain, hoops, yoke, sleeves, sash, chevron), a body colour, a trim colour (never the same as the body) and a number from 1 to 99.
-- The number is the identity and is unique per room (the room server enforces it). Colour and pattern can repeat.
-- The jersey is drawn as the back of a hockey sweater: boxy body, long sleeves to the wrist, nickname on the nameplate, number in ink with a trim edge. Below 72px the name drops off.
-- Sweaters change in the lobby, between games or on the final board, never mid-game. The device remembers the last one, so a rematch keeps it.
-- The host wears a lemon C patch next to their jersey, never on it.
+## Sweaters
 
-## Screens
+- Long-sleeved sweater: pattern (plain, hoops, yoke, sleeves, sash, chevron), body, trim (never the body colour), number 1–99 unique in the room. Nine colours for both body and trim.
+- The sweater is the player everywhere. No photo avatars. The captain's C sits next to the name, never on the sweater.
+- The room server still accepts the Cards on Ice colours so older rooms and saved sweaters stay valid; `toCurrentPalette` maps them for display.
 
-- **Lobby** is the locker room: jerseys on hooks along an ink rail, open hooks for free seats, room code and QR below, "Deal cards" in the bar.
-- **TV question**: mystery card left, title + clock stamp, card back, four answer cards, binder along the bottom, host controls in the header.
-- **Reveal** happens in place: name on the card, stamp, mint answer with pick counts, round points in the binder.
-- **Final whistle**: a podium of jerseys, MVP stamp, the rest of the binder, two awards, "Rematch · same jerseys".
-- **Phone**: jersey header with rank and score, card back, answer cards, power plays docked at the bottom, standings as jersey cards.
+## Words
+
+GOAL, MISSED, Locked in, Drop the puck, Take the ice, On the bench, Captain (the C), Timeout, In the box, "Sofie has the floor", Back on the ice, Full time. Join label and value with a middle dot. No em dashes, no exclamation marks, no emoji.
 
 ## Motion
 
-- Presses sink 2px into the offset. Stamps slap in, names wipe in (380ms), scores settle 5px (260ms), stats light up 60ms apart.
-- Under 5 seconds the clock turns alarm red and its ring pulses at 1Hz. Nothing shakes.
-- Respect `prefers-reduced-motion`: drop the animations, keep the end states.
+The faceoff ring empties with the seconds, stat tiles come in left to right 60ms apart, rows and tickers slide in under 300ms. With `prefers-reduced-motion` all of it is off and the numbers carry the meaning. Nothing shakes or flashes.
