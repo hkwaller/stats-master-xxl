@@ -25,7 +25,7 @@ The shared screen is the dark arena, the phone is bright ice, and a faint rink i
 - `color-warn` only with an icon or a word (offline, rank down).
 - Text steps: `color-text`, `color-text-2`, `color-text-muted` (lightest live text), `color-text-faint` (hidden marks, struck answers only).
 - Sweater colours are their own palette (`JERSEY_COLOURS` in `lib/jersey.ts`) and appear only on sweaters.
-- **Never colour alone.** GOAL is a filled badge with a tick and the word; SAVED is an outline with a cross and the word. Locked in has a tick and the words. Cut answers are struck through and say Cut. Rank changes use a triangle and a number.
+- **Never colour alone.** GOAL is a filled badge with a tick and the word; MISSED is an outline with a cross and the word. Locked in has a tick and the words. Cut answers are struck through and say Cut. Rank changes use a triangle and a number.
 
 ## Type
 
@@ -58,7 +58,7 @@ Class-level styles (`sm-btn`, `sm-stat`, `sm-answer`, …) are in `app/center-ic
 
 ## Words
 
-GOAL, SAVED, Locked in, Drop the puck, Take the ice, On the bench, Captain (the C), Timeout, In the box, "Sofie has the floor", Back on the ice, Full time. Join label and value with a middle dot. No em dashes, no exclamation marks, no emoji.
+GOAL, MISSED, Locked in, Drop the puck, Take the ice, On the bench, Captain (the C), Timeout, In the box, "Sofie has the floor", Back on the ice, Full time. Join label and value with a middle dot. No em dashes, no exclamation marks, no emoji.
 
 ## Motion
 

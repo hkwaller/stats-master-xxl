@@ -14,18 +14,28 @@ function untilMidnightUtc(now: number) {
 }
 
 /** "Next puck drops in 14:22:05": the next daily challenge, at midnight UTC. */
-export function NextPuck() {
+export function NextPuck({ inline = false }: { inline?: boolean }) {
   const [now, setNow] = useState<number | null>(null)
   useEffect(() => {
     setNow(Date.now())
     const id = window.setInterval(() => setNow(Date.now()), 1000)
     return () => window.clearInterval(id)
   }, [])
+  const time = now === null ? '··:··:··' : untilMidnightUtc(now)
+  if (inline)
+    return (
+      <div className="flex items-baseline justify-between gap-3" style={{ paddingTop: 12, borderTop: '1px solid var(--color-line)' }}>
+        <span style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>Next puck drops in</span>
+        <span className="sm-display sm-tnum" style={{ fontSize: 28, lineHeight: 1, color: 'var(--color-text-2)' }} aria-live="off">
+          {time}
+        </span>
+      </div>
+    )
   return (
     <div className="flex flex-col gap-1" style={{ padding: 16, borderRadius: 16, background: 'var(--color-panel)' }}>
       <span style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>Next puck drops in</span>
       <span className="sm-display sm-tnum" style={{ fontSize: 48, lineHeight: 1 }} aria-live="off">
-        {now === null ? '··:··:··' : untilMidnightUtc(now)}
+        {time}
       </span>
       <span style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>One shot a day. Same player for everyone.</span>
     </div>

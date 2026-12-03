@@ -320,14 +320,18 @@ export default function PlayerPage({ params: paramsPromise }: PlayerPageProps) {
 
   // The result of the round just revealed, for me.
   const lastResult = isRevealing ? history[history.length - 1] : undefined
-  const myRow = lastResult ? roundRows(players, lastResult, answeredAt).find((r) => r.player.id === myId) : undefined
-  const resultCard = (answerText: string, detail?: string) =>
+  const lastRows = lastResult ? roundRows(players, lastResult, answeredAt) : []
+  const myRow = lastRows.find((r) => r.player.id === myId)
+  const resultCard = (answerText: string, extra: { detail?: string; said?: string; stats?: Parameters<typeof RoundResult>[0]['stats'] } = {}) =>
     myRow && me ? (
       <RoundResult
         correct={myRow.correct}
         points={myRow.points}
         answer={answerText}
-        detail={detail}
+        {...extra}
+        answered={Boolean(lastResult?.playerAnswers?.[myId]?.answer)}
+        room={{ goals: lastRows.filter((r) => r.correct).length, players: lastRows.length }}
+        fastest={myRow.extra === 'Fastest'}
         total={me.score}
         rank={myRow.rank}
         move={myRow.move}
@@ -470,8 +474,11 @@ export default function PlayerPage({ params: paramsPromise }: PlayerPageProps) {
       return shell(
         <>
           {header}
-          {resultCard(fullName(q), mine?.correct ? (activePowerup?.playerId === myId && activePowerup.type === 'doubledown' ? 'doubled' : undefined) : said ? `you said ${said}` : 'no answer')}
-          <StatStrip stats={q} />
+          {resultCard(fullName(q), {
+            detail: mine?.correct && activePowerup?.playerId === myId && activePowerup.type === 'doubledown' ? 'Double down · points doubled' : undefined,
+            said: mine?.correct ? undefined : said,
+            stats: q,
+          })}
           <p className="m-0 text-center" style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>
             {[q.teamNames, POSITIONS[q.positionCode] ?? q.positionCode, season(q.season)].filter(Boolean).join(' · ')}
           </p>
@@ -542,7 +549,7 @@ export default function PlayerPage({ params: paramsPromise }: PlayerPageProps) {
       return shell(
         <>
           {header}
-          {resultCard(fullName(currentQuestion), mine?.answer && !mine.correct ? `you said ${mine.answer}` : mine?.correct ? `${total} seasons` : 'no buzz')}
+          {resultCard(fullName(currentQuestion), mine?.answer && !mine.correct ? { said: mine.answer } : { detail: mine?.correct ? `${total} seasons` : undefined })}
           {captainBar}
           {timeout}
         </>,
@@ -606,7 +613,7 @@ export default function PlayerPage({ params: paramsPromise }: PlayerPageProps) {
       return shell(
         <>
           {header}
-          {resultCard(`${pair.targetName} was ${side.toLowerCase()}`, mine?.answer ? undefined : 'no pick')}
+          {resultCard(`${pair.targetName} was ${side.toLowerCase()}`)}
           {captainBar}
           {timeout}
         </>,
@@ -664,7 +671,7 @@ export default function PlayerPage({ params: paramsPromise }: PlayerPageProps) {
       return shell(
         <>
           {header}
-          {resultCard(`${pair.challengeValue} ${statName} · ${pair.correctAnswer}`, mine?.answer ? undefined : 'no call')}
+          {resultCard(`${pair.challengeValue} ${statName} · ${pair.correctAnswer}`)}
           {captainBar}
           {timeout}
         </>,

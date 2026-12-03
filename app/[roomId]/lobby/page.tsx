@@ -7,7 +7,7 @@ import { QRCodeSVG } from 'qrcode.react'
 import { useStorage } from '@/lib/party/client'
 import { useAssignBoss, useJoinGame, useStartGame } from '@/lib/party/mutations'
 import { getOrCreateGuest } from '@/lib/guest'
-import { Check, Copy, Play, Settings } from 'lucide-react'
+import { Check, Copy, Play, Settings, Shirt } from 'lucide-react'
 import { Jersey } from '@/components/game/Jersey'
 import { jerseyFor } from '@/lib/jersey'
 import { CaptainBadge, PlayerChip, RoomCode, TvStage, Wordmark } from '@/components/ice/game'
@@ -334,7 +334,7 @@ export default function LobbyPage({ params }: LobbyPageProps) {
             <span style={{ fontSize: 16, fontWeight: 600, color: 'var(--color-text-2)' }}>Room code</span>
             {roomId && <RoomCode code={roomId} size="sm" />}
             <span style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>
-              Open {joinHost || 'the join page'} and type the six letters.
+              Open {joinHost || 'the join page'} and type the four letters.
             </span>
             {copyButton}
           </section>
@@ -389,43 +389,51 @@ export default function LobbyPage({ params }: LobbyPageProps) {
         {captainPatch}
       </header>
 
-      <div className="flex min-h-0 flex-1 px-16 pt-6">
-        <div className="flex w-[1000px] shrink-0 flex-col gap-10 pt-6">
-          <div style={{ fontSize: 30, fontWeight: 600, color: 'var(--color-text-2)' }}>Grab your phone and join</div>
-          {roomId && <RoomCode code={roomId} />}
-          <div className="flex items-center gap-10">
+      <div className="flex min-h-0 flex-1 gap-14 px-16 pt-4">
+        <section className="sm-join-card flex w-[780px] shrink-0 flex-col gap-7 self-start" aria-label="Join the game">
+          <div className="flex flex-col gap-1.5">
+            <span className="sm-label" style={{ fontSize: 16, color: 'var(--color-lamp-text)' }}>Grab your phone</span>
+            <span style={{ fontSize: 34, fontWeight: 700, lineHeight: 1.15 }}>
+              Join at <span style={{ color: 'var(--color-text)' }}>{joinHost || 'the join page'}</span>
+            </span>
+          </div>
+          <div className="flex items-center gap-7">
+            {roomId && <RoomCode code={roomId} />}
             {connectUrl && (
-              <div className="shrink-0" style={{ width: 264, height: 264, padding: 16, boxSizing: 'border-box', background: '#ffffff', borderRadius: 16 }} role="img" aria-label="QR code that opens the join page">
-                <QRCodeSVG value={connectUrl} size={232} bgColor="#ffffff" fgColor="#0a1622" level="M" />
+              <div className="shrink-0" style={{ width: 168, height: 168, padding: 10, boxSizing: 'border-box', background: '#ffffff', borderRadius: 16 }} role="img" aria-label="QR code that opens the join page">
+                <QRCodeSVG value={connectUrl} size={148} bgColor="#ffffff" fgColor="#0a1622" level="M" />
               </div>
             )}
-            <div className="flex flex-col gap-5">
-              <p className="m-0" style={{ fontSize: 26, lineHeight: 1.45, color: 'var(--color-text-2)', maxWidth: 560 }}>
-                Scan the code, or open <span style={{ color: 'var(--color-text)', fontWeight: 700 }}>{joinHost}</span> and type the six letters.
-              </p>
-              {copyButton}
-            </div>
           </div>
-        </div>
+          <div className="flex items-center justify-between gap-6">
+            <p className="m-0" style={{ fontSize: 22, lineHeight: 1.4, color: 'var(--color-text-2)' }}>
+              Scan the code, or type the four letters.
+            </p>
+            {copyButton}
+          </div>
+        </section>
 
-        <section className="flex min-w-0 flex-1 flex-col gap-5 pt-6 pl-20" aria-label="On the bench">
+        <section className="flex min-w-0 flex-1 flex-col gap-5" aria-label="On the bench">
           <div className="flex items-baseline justify-between">
             <h1 className="tv-heading m-0 uppercase">On the bench</h1>
             <span style={{ fontSize: 22, color: 'var(--color-text-muted)' }}>
-              <b style={{ color: 'var(--color-text)' }}>{players.length}</b> {players.length === 1 ? 'player' : 'players'}
+              <b className="sm-tnum" style={{ color: 'var(--color-text)' }}>{players.length}</b> {players.length === 1 ? 'player' : 'players'}
             </span>
           </div>
-          {players.length === 0 ? (
-            <p className="m-0" style={{ padding: 24, borderRadius: 14, border: '2px dashed var(--color-line-strong)', fontSize: 22, color: 'var(--color-text-muted)' }}>
-              Nobody on the bench yet.
-            </p>
-          ) : (
-            <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${many ? 3 : 2}, minmax(0, 1fr))` }}>
-              {players.map((p) => (
-                <PlayerChip key={p.id} name={p.name} jersey={jerseyFor(p)} online={p.isConnected !== false} captain={captain?.id === p.id} compact={many} />
-              ))}
-            </div>
-          )}
+          <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${many ? 3 : 2}, minmax(0, 1fr))` }}>
+            {players.map((p) => (
+              <div key={p.id} className="sm-slide-in">
+                <PlayerChip name={p.name} jersey={jerseyFor(p)} online={p.isConnected !== false} captain={captain?.id === p.id} compact={many} />
+              </div>
+            ))}
+            {/* Open seats fill the bench up to four, so an empty lobby looks like it is waiting, not broken. */}
+            {Array.from({ length: Math.max(0, 4 - players.length) }, (_, i) => (
+              <div key={`open-${i}`} className="sm-open-seat" style={{ animationDelay: `${i * 0.25}s` }}>
+                <Shirt size={48} strokeWidth={2} aria-hidden />
+                <span>{players.length === 0 && i === 0 ? 'Waiting for the first player' : 'Open seat'}</span>
+              </div>
+            ))}
+          </div>
         </section>
       </div>
 

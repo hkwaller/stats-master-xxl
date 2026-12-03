@@ -28,12 +28,12 @@ export function CaptainBadge({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
 
 // ─── ResultBadge ──────────────────────────────────────────────────────────────
 
-export function ResultBadge({ result, size = 'md' }: { result: 'goal' | 'saved'; size?: 'sm' | 'md' | 'lg' }) {
+export function ResultBadge({ result, size = 'md' }: { result: 'goal' | 'missed'; size?: 'sm' | 'md' | 'lg' }) {
   const goal = result === 'goal'
   return (
-    <span className={`sm-result sm-result--${goal ? 'goal' : 'saved'} ${size !== 'md' ? `sm-result--${size}` : ''}`}>
+    <span className={`sm-result sm-result--${goal ? 'goal' : 'missed'} ${size !== 'md' ? `sm-result--${size}` : ''}`}>
       {goal ? <Check className="sm-icon" strokeWidth={3} aria-hidden /> : <X className="sm-icon" strokeWidth={3} aria-hidden />}
-      {goal ? 'GOAL' : 'SAVED'}
+      {goal ? 'GOAL' : 'MISSED'}
     </span>
   )
 }
@@ -356,7 +356,7 @@ export function ResultRow({
         <span className="sm-row__answer">{answer || 'No answer'}</span>
       </div>
       <div className="sm-row__result">
-        <ResultBadge result={correct ? 'goal' : 'saved'} size="sm" />
+        <ResultBadge result={correct ? 'goal' : 'missed'} size="sm" />
         {extra && <div className="sm-row__extra">{extra}</div>}
       </div>
       <span className="sm-row__pts" style={{ color: points > 0 ? 'var(--color-text)' : 'var(--color-text-muted)' }}>
@@ -433,6 +433,32 @@ export function RoomCode({ code, size = 'tv' }: { code: string; size?: 'tv' | 's
         </span>
       ))}
     </div>
+  )
+}
+
+// ─── PuckLoader ───────────────────────────────────────────────────────────────
+
+/**
+ * Waiting for the room: a puck rides the faceoff circle with a blue trail while the
+ * dot pulses. Still under prefers-reduced-motion. Decorative; pair it with words.
+ */
+export function PuckLoader({ size = 168 }: { size?: number }) {
+  const hash = 'M18 72h-10M18 88h-10M142 72h10M142 88h10'
+  return (
+    <svg className="sm-puck-loader" width={size} height={size} viewBox="0 0 160 160" aria-hidden="true">
+      <circle cx="80" cy="80" r="62" fill="none" stroke="var(--color-rink-red-strong)" strokeWidth="5" />
+      <path d={hash} stroke="var(--color-rink-red-strong)" strokeWidth="5" strokeLinecap="round" />
+      <circle className="sm-puck-loader__dot" cx="80" cy="80" r="9" fill="var(--color-lamp)" />
+      <g className="sm-puck-loader__orbit">
+        <circle cx="80" cy="80" r="62" fill="none" stroke="var(--color-blue)" strokeWidth="7" strokeLinecap="round" strokeDasharray="0 58 150 182" opacity="0.35" />
+        <circle cx="80" cy="80" r="62" fill="none" stroke="var(--color-blue)" strokeWidth="7" strokeLinecap="round" strokeDasharray="0 150 58 182" />
+        <g transform="translate(80 18)">
+          <ellipse cx="0" cy="3" rx="16" ry="9" fill="var(--color-text)" opacity="0.18" />
+          <ellipse cx="0" cy="0" rx="16" ry="10" fill="var(--color-ground)" stroke="var(--color-text)" strokeWidth="3" />
+          <path d="M-9 -2h18" stroke="var(--color-text)" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+        </g>
+      </g>
+    </svg>
   )
 }
 

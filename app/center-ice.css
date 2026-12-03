@@ -157,7 +157,7 @@
 .sm-result { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 10px; border-radius: var(--radius-md); font-family: var(--font-display); font-weight: 800; font-size: 28px; letter-spacing: 0.04em; line-height: 1; border: var(--border-control) solid transparent; }
 .sm-result .sm-icon { width: 24px; height: 24px; }
 .sm-result--goal { background: var(--color-lamp); border-color: var(--color-lamp); color: var(--color-on-lamp); }
-.sm-result--saved { background: transparent; border-color: var(--color-text-faint); color: var(--color-text-2); }
+.sm-result--missed { background: transparent; border-color: var(--color-text-faint); color: var(--color-text-2); }
 .sm-result--sm { font-size: 20px; padding: 5px 10px 5px 7px; gap: 5px; }
 .sm-result--sm .sm-icon { width: 18px; height: 18px; }
 .sm-result--lg { font-size: 44px; padding: 10px 22px 10px 14px; }
@@ -323,10 +323,21 @@
 .sm-era--join-r .sm-era__bar { border-top-right-radius: 2px; border-bottom-right-radius: 2px; }
 
 /* ── RoomCode ─────────────────────────────────────────────────────────────── */
-.sm-code { display: flex; gap: var(--space-4); }
-.sm-code span { width: 144px; height: 188px; border-radius: var(--radius-tile); background: var(--color-inverse); color: var(--color-on-inverse); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 164px; line-height: 1; }
+.sm-code { display: flex; gap: 14px; }
+.sm-code:not(.sm-code--sm) span { animation: sm-tile-in 380ms cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.sm-code span:nth-child(2) { animation-delay: 70ms; }
+.sm-code span:nth-child(3) { animation-delay: 140ms; }
+.sm-code span:nth-child(4) { animation-delay: 210ms; }
+@keyframes sm-tile-in { from { transform: translateY(-24px) rotateX(70deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.sm-code span { width: 112px; height: 148px; border-radius: var(--radius-tile); background: var(--color-inverse); color: var(--color-on-inverse); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 128px; line-height: 1; box-shadow: inset 0 -6px 0 rgba(10, 22, 34, 0.12); }
 .sm-code--sm { gap: 8px; }
-.sm-code--sm span { width: 48px; height: 64px; border-radius: var(--radius-sm); font-size: 52px; }
+.sm-code--sm span { width: 48px; height: 64px; border-radius: var(--radius-sm); font-size: 52px; box-shadow: none; }
+
+/* Lobby join card: the code, the QR and the address in one panel that ends on the red line. */
+.sm-join-card { padding: 36px 40px; border-radius: 28px; background: var(--color-panel); border-bottom: var(--border-redline) solid var(--color-rink-red-strong); }
+/* An open seat on the bench: a dashed sweater that breathes while it waits. */
+.sm-open-seat { display: flex; align-items: center; gap: 16px; height: 96px; padding: 0 20px; border-radius: 16px; border: 2px dashed var(--color-line-strong); color: var(--color-text-muted); font-size: 20px; font-weight: 600; animation: sm-wait 2.4s ease-in-out infinite; }
+.sm-open-seat svg { flex-shrink: 0; stroke-dasharray: 5 5; }
 
 /* ── Ticker ───────────────────────────────────────────────────────────────── */
 .sm-ticker { display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-radius: var(--radius-card); background: var(--color-blue-tint); color: var(--color-on-tint); font-size: 22px; line-height: 1.3; }
@@ -406,6 +417,27 @@
 .sm-dots-wait i:nth-child(3) { animation-delay: 0.4s; }
 @keyframes sm-wait { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
 
+/* RoundResult: the word lands like a stamp, the lamp flashes on a goal, a miss rings off the post. */
+.sm-stamp { animation: sm-stamp 420ms cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+.sm-pop { animation: sm-stamp 420ms 180ms cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+.sm-post { animation: sm-post 520ms 120ms ease-out both; }
+.sm-round-result { position: relative; isolation: isolate; overflow: hidden; }
+.sm-round-result--goal::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.55), transparent 60%); animation: sm-lamp 900ms ease-out 3 both; }
+@keyframes sm-stamp { from { transform: scale(1.7) rotate(-5deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sm-post { 0% { transform: translateX(0); } 20% { transform: translateX(-9px) rotate(-8deg); } 45% { transform: translateX(7px) rotate(6deg); } 70% { transform: translateX(-4px); } 100% { transform: none; } }
+@keyframes sm-lamp { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Daily result nameplate: the answer on a light plate, its stat line attached underneath. */
+.sm-nameplate { border-radius: 18px; overflow: hidden; background: var(--color-inverse); color: var(--color-on-inverse); }
+.sm-nameplate .sm-strip { border-radius: 0; color: var(--color-text); }
+
+/* PuckLoader: the puck circles the faceoff ring, quick out of the turn, slower into it. */
+.sm-puck-loader { overflow: visible; }
+.sm-puck-loader__orbit { transform-box: view-box; transform-origin: 80px 80px; animation: sm-orbit 1.15s cubic-bezier(0.55, 0.1, 0.45, 0.9) infinite; }
+.sm-puck-loader__dot { transform-box: view-box; transform-origin: 80px 80px; animation: sm-faceoff 1.15s ease-in-out infinite; }
+@keyframes sm-orbit { to { transform: rotate(360deg); } }
+@keyframes sm-faceoff { 0%, 100% { transform: scale(0.7); opacity: 0.55; } 50% { transform: scale(1.25); opacity: 1; } }
+
 /* The TV stage: a fixed 1920×1080 board scaled to the window. */
 .sm-stage-outer { position: fixed; inset: 0; overflow: hidden; background: var(--color-ground); }
 .sm-stage { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0; display: flex; flex-direction: column; overflow: hidden; }
@@ -438,5 +470,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sm-toggle__knob, .sm-clock__fill, .sm-timerbar > span { transition: none; }
-  .sm-stat--in, .sm-slide-in, .sm-name-in, .sm-dots-wait i { animation: none; }
+  .sm-stat--in, .sm-slide-in, .sm-name-in, .sm-dots-wait i, .sm-puck-loader__orbit, .sm-puck-loader__dot, .sm-code span, .sm-open-seat, .sm-stamp, .sm-pop, .sm-post, .sm-round-result--goal::before { animation: none; }
 }

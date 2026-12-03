@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { SignInButton, useUser } from '@clerk/nextjs'
 import { Check, X } from 'lucide-react'
-import { AnswerButton, StatLine, StatStrip } from '@/components/ice/game'
+import { AnswerButton, PuckLoader, ResultBadge, StatLine, StatStrip } from '@/components/ice/game'
 import { ChoiceList } from '@/components/ice/phone'
 import { TIER_INFO } from '@/components/ice/controls'
 import { NextPuck, Tabs } from '@/components/ice/solo'
@@ -17,14 +17,14 @@ import {
 } from '@/app/actions/daily-challenge-actions'
 import type { Question } from '@/types/game'
 
-type StoredAnswer = { result: 'correct' | 'incorrect'; questionId: string }
+type StoredAnswer = { result: 'correct' | 'incorrect'; questionId: string; said?: string }
 
 type Phase =
   | { name: 'loading' }
   | { name: 'error' }
   | { name: 'playing'; question: Question }
-  | { name: 'answered'; result: 'correct' | 'incorrect'; question: Question }
-  | { name: 'already_answered'; result: 'correct' | 'incorrect'; question: Question }
+  | { name: 'answered'; result: 'correct' | 'incorrect'; question: Question; said?: string }
+  | { name: 'already_answered'; result: 'correct' | 'incorrect'; question: Question; said?: string }
 
 /** UTC date string, e.g. "2026-04-06". Computed locally - no server round-trip needed. */
 function getTodayDateString(): string {
@@ -78,7 +78,7 @@ export function DailyChallenge({ size = 'compact' }: { size?: 'compact' | 'card'
         if (!q) throw new Error('Daily challenge unavailable')
 
         if (local) {
-          setPhase({ name: 'already_answered', result: local.result, question: q })
+          setPhase({ name: 'already_answered', result: local.result, question: q, said: local.said })
           return
         }
 
@@ -130,7 +130,7 @@ export function DailyChallenge({ size = 'compact' }: { size?: 'compact' | 'card'
       choice.toLowerCase() === `${question.firstName} ${question.lastName}`.toLowerCase()
     const result = isCorrect ? 'correct' : 'incorrect'
 
-    setLocalAnswer(today, { result, questionId: String(question.id) })
+    setLocalAnswer(today, { result, questionId: String(question.id), said: isCorrect ? undefined : choice })
 
     if (isSignedIn) {
       saveDailyChallengeScore({
@@ -139,7 +139,7 @@ export function DailyChallenge({ size = 'compact' }: { size?: 'compact' | 'card'
       }).catch(console.error)
     }
 
-    setPhase({ name: 'answered', result, question })
+    setPhase({ name: 'answered', result, question, said: isCorrect ? undefined : choice })
   }
 
   if (phase.name === 'error') {
@@ -158,7 +158,7 @@ export function DailyChallenge({ size = 'compact' }: { size?: 'compact' | 'card'
   if (phase.name === 'loading') {
     return (
       <div className={`flex ${hero ? 'min-h-[420px]' : card ? 'min-h-[260px]' : 'min-h-[320px]'} items-center justify-center gap-3`} role="status" style={{ fontSize: 16, color: 'var(--color-text-muted)' }}>
-        <span className="sm-dots-wait" aria-hidden="true"><i /><i /><i /></span>
+        <PuckLoader size={64} />
         Loading today’s skater
       </div>
     )
@@ -169,6 +169,7 @@ export function DailyChallenge({ size = 'compact' }: { size?: 'compact' | 'card'
       <Done
         result={phase.result}
         question={phase.question}
+        said={phase.said}
         again={phase.name === 'already_answered'}
         isSignedIn={!!isSignedIn}
         isLoaded={isLoaded}
@@ -248,12 +249,13 @@ function ChallengeLine({ question }: { question: Question }) {
 }
 
 /**
- * Done for today. GOAL is the lamp card with a tick; SAVED an outline with a
+ * Done for today. GOAL is the lamp badge with a tick; MISSED an outline with a
  * cross. The answer is always spelled out, so nothing depends on colour.
  */
 function Done({
   result,
   question,
+  said,
   again,
   isSignedIn,
   isLoaded,
@@ -261,6 +263,8 @@ function Done({
 }: {
   result: 'correct' | 'incorrect'
   question: Question
+  /** Your wrong answer, when this phone remembers it. */
+  said?: string
   again: boolean
   isSignedIn: boolean
   isLoaded: boolean
@@ -269,38 +273,43 @@ function Done({
   const goal = result === 'correct'
   const [board, setBoard] = useState(false)
   return (
-    <div className={hero ? 'grid items-start gap-5 md:grid-cols-[1fr_1fr]' : 'flex flex-col gap-4'}>
-      <section
-        className="flex flex-col gap-2 sm-slide-in"
-        aria-label="Your result"
-        role="status"
-        style={{
-          padding: 22,
-          borderRadius: 20,
-          background: goal ? 'var(--color-lamp)' : 'transparent',
-          color: goal ? 'var(--color-on-lamp)' : 'var(--color-text)',
-          border: goal ? '2px solid var(--color-lamp)' : '2px solid var(--color-text-faint)',
-        }}
-      >
-        <span className="flex items-center gap-2.5">
-          {goal ? <Check size={hero ? 64 : 44} strokeWidth={3} aria-hidden /> : <X size={44} strokeWidth={3} aria-hidden style={{ color: 'var(--color-text-2)' }} />}
-          <span className="sm-display" style={{ fontSize: hero ? 104 : 56, lineHeight: 0.9 }}>
-            {goal ? 'GOAL' : 'SAVED'}
+    <div className={hero ? 'grid items-start gap-6 md:grid-cols-[1fr_1fr]' : 'flex flex-col gap-4'}>
+      {/* One weight per level: a small result chip, the answer as a light nameplate with the
+          season's numbers attached, then quieter lines for the guess and the countdown. */}
+      <section className={`sm-round-result flex flex-col gap-3.5 sm-slide-in ${goal ? 'sm-round-result--goal' : ''}`} aria-label="Your result" role="status" style={{ borderRadius: 20 }}>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <span className="sm-stamp">
+            <ResultBadge result={goal ? 'goal' : 'missed'} size="lg" />
           </span>
-        </span>
-        <span className={hero ? 'sm-display' : ''} style={hero ? { fontSize: 48, lineHeight: 0.95, marginTop: 8 } : { fontSize: 18, fontWeight: 700 }}>
-          {question.firstName} {question.lastName}
-          {hero ? '' : ` · ${question.season.replace('-', '–')}`}
-        </span>
-        <span style={{ fontSize: 15 }}>
-          {question.season.replace('-', '–')} · {question.teamNames}
-          {again ? ' · you played today' : ''}
-        </span>
+          <span style={{ fontSize: 15, lineHeight: 1.3, color: 'var(--color-text-2)', maxWidth: 220 }}>
+            {goal ? 'Top shelf. Same time tomorrow.' : said ? 'Wide of the net. New skater tomorrow.' : 'Not today. New skater tomorrow.'}
+          </span>
+        </div>
+
+        <div className="sm-nameplate">
+          <div className="flex flex-col gap-1" style={{ padding: hero ? '22px 24px 18px' : '16px 18px 14px' }}>
+            <span className="sm-label" style={{ color: 'var(--color-on-inverse-2)' }}>{goal ? 'You got it' : 'It was'}</span>
+            <span className="sm-display sm-name-in" style={{ fontSize: hero ? 64 : 'clamp(34px, 9vw, 44px)', lineHeight: 0.92 }}>
+              {question.firstName} {question.lastName}
+            </span>
+            <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--color-on-inverse-2)' }}>
+              {question.season.replace('-', '–')} · {question.teamNames}
+            </span>
+          </div>
+          {!hero && <StatStrip stats={question} />}
+        </div>
+
+        {(said || again) && (
+          <span className="flex items-center gap-1.5" style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>
+            {said && <X size={14} strokeWidth={3} aria-hidden />}
+            {[said ? `You said ${said}` : '', again ? 'played on this phone today' : ''].filter(Boolean).join(' · ')}
+          </span>
+        )}
       </section>
 
       <div className="flex flex-col gap-4">
-      <StatStrip stats={question} size={hero ? 'lg' : 'md'} />
-      <NextPuck />
+      {hero && <StatStrip stats={question} size="lg" />}
+      <NextPuck inline={!hero} />
 
       {isLoaded && !isSignedIn && (
         <div className="flex flex-col gap-2" style={{ padding: 14, borderRadius: 14, background: 'var(--color-panel)', fontSize: 14, lineHeight: 1.45, color: 'var(--color-text-2)' }}>

@@ -2,12 +2,14 @@
 
 import { useState, type ReactNode } from 'react'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, Lock, Pause, Play, RotateCcw, Settings, Triangle, X } from 'lucide-react'
-import type { AnswerMode, HintType, Jersey as JerseyData, Player, PowerupType, QuestionResult, RevealMode } from '@/types/game'
+import type { AnswerMode, HintType, Jersey as JerseyData, Player, PowerupType, Question, QuestionResult, RevealMode } from '@/types/game'
+
+type StatSource = Pick<Question, 'gamesPlayed' | 'goals' | 'assists' | 'penaltyMinutes' | 'points'>
 import { jerseyFor } from '@/lib/jersey'
 import { longestStreak, playerSummary } from '@/lib/streaks'
 import { Jersey } from '@/components/game/Jersey'
 import { POWERUP_DETAILS } from '@/lib/game/powerups'
-import { AnswerButton, CaptainBadge, POWERUP_VIEW, PowerupTile, Standings, type AnswerState } from './game'
+import { AnswerButton, CaptainBadge, POWERUP_VIEW, PowerupTile, PuckLoader, Standings, StatStrip, type AnswerState } from './game'
 import { IceModal } from './Modal'
 import { ordinal, ranked } from '@/lib/room-view'
 
@@ -284,31 +286,47 @@ export function Timeout({ by, clock }: { by?: string; clock?: string }) {
   )
 }
 
+/**
+ * The phone's in-between state (also reached between rounds), so it stays on the ice
+ * with the shell's header. The puck circles while the room catches up.
+ */
 export function BackOnTheIce({ jersey, room, score }: { jersey?: JerseyData; room: string; score?: number }) {
   return (
     <CentreState>
-      {jersey && <Jersey jersey={jersey} size={120} decorative />}
-      <span className="sm-dots-wait" aria-hidden="true">
-        <i />
-        <i />
-        <i />
+      <span className="relative flex items-center justify-center">
+        <PuckLoader size={jersey ? 200 : 168} />
+        {jersey && (
+          <span className="absolute">
+            <Jersey jersey={jersey} size={84} decorative />
+          </span>
+        )}
       </span>
-      <span className="sm-display" style={{ fontSize: 44 }}>
+      <span className="sm-display" style={{ fontSize: 48, lineHeight: 0.95 }}>
         Back on the ice
       </span>
-      <span style={{ fontSize: 17, lineHeight: 1.45, color: 'var(--color-text-muted)', maxWidth: 290 }} role="status">
-        Finding room {room.toUpperCase()}.{score != null ? ` Your seat and your ${score.toLocaleString('en-US')} points are kept.` : ' Your seat is kept.'}
+      <span style={{ fontSize: 17, lineHeight: 1.45, color: 'var(--color-text-muted)', maxWidth: 300 }} role="status">
+        Finding room <b className="sm-display" style={{ fontSize: 22, letterSpacing: '0.08em', color: 'var(--color-text)' }}>{room.toUpperCase()}</b>.
+        {score != null ? ` Your seat and your ${score.toLocaleString('en-US')} points are kept.` : ' Your seat is kept.'}
       </span>
     </CentreState>
   )
 }
 
-/** The round result. GOAL fills the phone with the lamp; SAVED is an outline. */
+/**
+ * The round result. GOAL fills the phone with the lamp and flashes it like the goal
+ * light; MISSED is an outline whose cross rings off the post. Either way the right
+ * answer is the hero, then the stat line, how the room did and your scoreboard.
+ */
 export function RoundResult({
   correct,
   points,
   answer,
   detail,
+  said,
+  answered,
+  stats,
+  room,
+  fastest,
   total,
   rank,
   move,
@@ -319,6 +337,15 @@ export function RoundResult({
   points: number
   answer: string
   detail?: string
+  /** Your wrong answer, shown with a cross under the right one. */
+  said?: string
+  /** False when you sent nothing this round. */
+  answered?: boolean
+  /** The season's stat line, for modes that have one. */
+  stats?: StatSource
+  /** How many in the room scored this round. */
+  room?: { goals: number; players: number }
+  fastest?: boolean
   total: number
   rank: number
   move: number
@@ -326,12 +353,14 @@ export function RoundResult({
   footer?: ReactNode
 }) {
   const goal = correct
+  const tile = goal ? 'rgba(10,22,34,0.2)' : 'var(--color-panel)'
+  const tagline = goal ? (fastest ? 'Fastest in the room' : streak > 2 ? `${streak} in a row` : 'Top shelf') : answered === false ? 'No shot on goal' : 'Wide of the net'
   return (
     <div
-      className="flex flex-1 flex-col items-center justify-center gap-3 text-center sm-slide-in"
+      className={`sm-round-result flex flex-1 flex-col items-stretch justify-center gap-4 text-center sm-slide-in ${goal ? 'sm-round-result--goal' : ''}`}
       style={{
         margin: '0 -16px',
-        padding: '24px 16px',
+        padding: '22px 18px',
         borderRadius: 'var(--radius-phone)',
         background: goal ? 'var(--color-lamp)' : 'transparent',
         color: goal ? 'var(--color-on-lamp)' : 'var(--color-text)',
@@ -339,35 +368,76 @@ export function RoundResult({
       }}
       role="status"
     >
-      <span
-        className="flex size-[112px] items-center justify-center rounded-full"
-        style={{ background: goal ? 'var(--color-on-lamp)' : 'transparent', color: goal ? 'var(--color-lamp)' : 'var(--color-text-2)', border: goal ? 'none' : '4px solid var(--color-text-faint)' }}
-      >
-        {goal ? <Check size={60} strokeWidth={3.2} aria-hidden /> : <X size={56} strokeWidth={3.2} aria-hidden />}
-      </span>
-      <span className="phone-hero uppercase">{goal ? 'GOAL' : 'SAVED'}</span>
-      <span className="sm-display sm-tnum" style={{ fontSize: 56, lineHeight: 1 }}>
-        {points > 0 ? `+${points}` : points}
-      </span>
-      <span style={{ fontSize: 17, fontWeight: 600 }}>
-        {answer}
-        {detail ? ` · ${detail}` : ''}
-      </span>
-      <span className="mt-2 flex gap-2.5">
-        <span style={{ padding: '10px 14px', borderRadius: 12, background: goal ? 'rgba(10,22,34,0.22)' : 'var(--color-panel)', fontSize: 16 }}>
-          <b className="sm-tnum">{total.toLocaleString('en-US')}</b> total
+      <div className="flex items-center justify-center gap-3">
+        <span
+          className={`flex size-[64px] shrink-0 items-center justify-center rounded-full ${goal ? 'sm-stamp' : 'sm-post'}`}
+          style={{ background: goal ? 'var(--color-on-lamp)' : 'transparent', color: goal ? 'var(--color-lamp)' : 'var(--color-text-2)', border: goal ? 'none' : '4px solid var(--color-text-faint)' }}
+        >
+          {goal ? <Check size={36} strokeWidth={3.4} aria-hidden /> : <X size={34} strokeWidth={3.4} aria-hidden />}
         </span>
-        <span className="flex items-center gap-1.5" style={{ padding: '10px 14px', borderRadius: 12, background: goal ? 'rgba(10,22,34,0.22)' : 'var(--color-panel)', fontSize: 16 }}>
-          {move !== 0 && <Triangle size={12} fill="currentColor" strokeWidth={0} aria-hidden style={move < 0 ? { transform: 'rotate(180deg)' } : undefined} />}
-          <b>{ordinal(rank)}</b>
-          {move > 0 ? ` up ${move}` : move < 0 ? ` down ${-move}` : ''}
+        <span className="sm-stamp sm-display uppercase" style={{ fontSize: 'clamp(72px, 24vw, 104px)', lineHeight: 0.85 }}>
+          {goal ? 'GOAL' : 'MISSED'}
         </span>
-      </span>
-      {streak > 1 && (
-        <span className="mt-1.5" style={{ fontSize: 16, fontWeight: 700 }}>
-          {streak} in a row
+      </div>
+      <div className="flex items-center justify-center gap-2.5">
+        <span className="sm-display sm-tnum sm-pop" style={{ fontSize: 44, lineHeight: 1, padding: '4px 14px', borderRadius: 12, background: goal ? 'var(--color-on-lamp)' : 'var(--color-panel)', color: goal ? 'var(--color-lamp)' : 'var(--color-text)' }}>
+          {points > 0 ? `+${points}` : points}
+        </span>
+        <span style={{ fontSize: 16, fontWeight: 700, opacity: 0.85, textAlign: 'left', lineHeight: 1.2, maxWidth: 150 }}>{tagline}</span>
+      </div>
+
+      <div className="flex flex-col items-center gap-1" style={{ padding: '14px 12px', borderRadius: 16, background: tile }}>
+        <span className="sm-label" style={{ color: 'inherit', opacity: 0.75 }}>{goal ? 'You got it' : 'It was'}</span>
+        <span className="sm-display sm-name-in" style={{ fontSize: 'clamp(30px, 10vw, 40px)', lineHeight: 0.95 }}>
+          {answer}
+        </span>
+        {said && (
+          <span className="flex items-center gap-1.5" style={{ fontSize: 15, fontWeight: 600, opacity: 0.8 }}>
+            <X size={14} strokeWidth={3} aria-hidden /> You said {said}
+          </span>
+        )}
+        {detail && <span style={{ fontSize: 15, fontWeight: 600, opacity: 0.8 }}>{detail}</span>}
+        {stats && (
+          <div className="mt-2 w-full">
+            <StatStrip stats={stats} />
+          </div>
+        )}
+      </div>
+
+      {room && room.players > 1 && (
+        <span className="flex items-center justify-center gap-2" style={{ fontSize: 15, fontWeight: 600 }}>
+          <span className="flex gap-1" aria-hidden="true">
+            {Array.from({ length: Math.min(room.players, 12) }, (_, i) => (
+              <i
+                key={i}
+                className="block size-2.5 rounded-full"
+                style={{ background: i < room.goals ? 'currentColor' : 'transparent', border: '2px solid currentColor', opacity: i < room.goals ? 1 : 0.45 }}
+              />
+            ))}
+          </span>
+          {room.goals === 0 ? 'Nobody scored' : room.goals === room.players ? 'Everyone scored' : `${room.goals} of ${room.players} scored`}
         </span>
       )}
+
+      <div className="grid grid-cols-3 gap-2">
+        {[
+          { label: 'Total', value: total.toLocaleString('en-US') },
+          {
+            label: move > 0 ? `Up ${move}` : move < 0 ? `Down ${-move}` : 'Place',
+            value: ordinal(rank),
+            icon: move !== 0 ? <Triangle size={14} fill="currentColor" strokeWidth={0} aria-hidden style={move < 0 ? { transform: 'rotate(180deg)' } : undefined} /> : null,
+          },
+          { label: 'Streak', value: String(streak) },
+        ].map((t) => (
+          <span key={t.label} className="flex flex-col items-center gap-0.5" style={{ padding: '10px 6px', borderRadius: 14, background: tile }}>
+            <span className="sm-display sm-tnum flex items-center gap-1" style={{ fontSize: 30, lineHeight: 1 }}>
+              {t.icon}
+              {t.value}
+            </span>
+            <span style={{ fontSize: 13, fontWeight: 700, opacity: 0.8 }}>{t.label}</span>
+          </span>
+        ))}
+      </div>
       {footer}
     </div>
   )

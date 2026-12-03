@@ -167,7 +167,7 @@ function SideStats({ q, size = 76 }: { q: Question; size?: number }) {
   )
 }
 
-/** Players grouped under the side they picked, with GOAL or SAVED above each group. */
+/** Players grouped under the side they picked, with GOAL or MISSED above each group. */
 function PickGroups({
   groups,
 }: {
@@ -178,7 +178,7 @@ function PickGroups({
       {groups.map((g) => (
         <div key={g.key} className="flex flex-1 flex-col gap-4">
           <div className="flex items-center gap-3.5">
-            <ResultBadge result={g.correct ? 'goal' : 'saved'} />
+            <ResultBadge result={g.correct ? 'goal' : 'missed'} />
             <span style={{ fontSize: 24, color: 'var(--color-text-2)' }}>
               picked <b style={{ color: 'var(--color-text)' }}>{g.word}</b>
             </span>
@@ -283,7 +283,7 @@ export function TvH2H({
                     {s.icon}
                   </span>
                   <span className="tv-heading uppercase">{s.label}</span>
-                  {revealing && <ResultBadge result={right ? 'goal' : 'saved'} size="sm" />}
+                  {revealing && <ResultBadge result={right ? 'goal' : 'missed'} size="sm" />}
                 </div>
                 <span style={{ fontSize: 24, color: 'var(--color-text-2)' }}>
                   {revealing ? `${fullName(s.q)} · ` : ''}

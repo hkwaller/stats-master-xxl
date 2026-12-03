@@ -217,7 +217,7 @@ export function TvFinal({
           <span style={{ width: 60 }} />
           <span className="flex-1">Player</span>
           <span style={{ width: 110, textAlign: 'right' }}>Goals</span>
-          <span style={{ width: 110, textAlign: 'right' }}>Saved</span>
+          <span style={{ width: 110, textAlign: 'right' }}>Missed</span>
           <span style={{ width: 130, textAlign: 'right' }}>Best streak</span>
           <span style={{ width: 130, textAlign: 'right' }}>Points</span>
         </div>

@@ -3,7 +3,6 @@
 import { useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { nanoid } from 'nanoid'
 import { Play } from 'lucide-react'
 import { SignInButton, useAuth, UserButton } from '@clerk/nextjs'
 import { DailyChallenge } from '@/components/game/DailyChallenge'
@@ -14,6 +13,8 @@ import { RinkBackground } from '@/components/ice/RinkBackground'
 import { TodayLabel } from '@/components/ice/solo'
 import { PlayamAppBanner, PlayamAppStrip } from '@/lib/playam-app-promo'
 import { webHostGate, type WebHostGate } from '@/lib/playam-web-gate'
+import { cleanRoomCodeInput, parseRoomCode } from '@/lib/playam-room-code'
+import { getOrCreateGuest } from '@/lib/guest'
 import {
   CAREER_SCORE_TIERS,
   H2H_SCORE_CORRECT,
@@ -75,15 +76,38 @@ export default function LandingPage() {
   // Playam web gate: on iPhone and iPad, hosting happens in the Playam app.
   const gate = useSyncExternalStore<WebHostGate>(noSubscribe, webHostGate, () => 'pending')
 
-  function handleCreate() {
-    const roomId = nanoid(6).toUpperCase()
-    router.push(`/${roomId}/setup`)
+  const [busy, setBusy] = useState<'create' | 'join' | null>(null)
+
+  // The site claims a free four-letter code from the room server, so two hosts never share a room.
+  async function handleCreate() {
+    setBusy('create')
+    setError('')
+    try {
+      const res = await fetch('/api/rooms', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ guestId: getOrCreateGuest().id }),
+      })
+      if (!res.ok) throw new Error(String(res.status))
+      router.push(((await res.json()) as { path: string }).path)
+    } catch {
+      setError('Could not open a room. Try again in a moment.')
+      setBusy(null)
+    }
   }
 
-  function handleJoin() {
-    const code = joinCode.trim().toUpperCase()
-    if (code.length < 4) {
-      setError('Enter a valid room code')
+  async function handleJoin() {
+    const code = parseRoomCode(joinCode)
+    if (!code) {
+      setError('Room codes are four letters')
+      return
+    }
+    setBusy('join')
+    setError('')
+    const res = await fetch(`/api/rooms/${code}`).catch(() => null)
+    if (res?.status === 404) {
+      setError(`No room with the code ${code}`)
+      setBusy(null)
       return
     }
     router.push(`/${code}/lobby`)
@@ -105,18 +129,18 @@ export default function LandingPage() {
           id={id}
           value={joinCode}
           onChange={(e) => {
-            setJoinCode(e.target.value.toUpperCase())
+            setJoinCode(cleanRoomCodeInput(e.target.value))
             setError('')
           }}
           placeholder="Room code"
-          maxLength={8}
+          maxLength={4}
           autoComplete="off"
           autoCapitalize="characters"
           className="sm-tnum"
           style={{ fontSize: 17, letterSpacing: '0.08em' }}
         />
       </div>
-      <button type="submit" className="sm-btn sm-btn--secondary">
+      <button type="submit" className="sm-btn sm-btn--secondary" disabled={busy === 'join'}>
         Join
       </button>
     </form>
@@ -125,7 +149,10 @@ export default function LandingPage() {
   return (
     <main className="flex min-h-dvh flex-col">
       <div data-theme="arena" className="sm-has-rink">
-        <nav className="sm-redline flex h-[76px] items-center justify-between gap-4 px-5 md:px-10" aria-label="Main">
+        <nav
+          className="sm-redline flex h-[76px] items-center justify-between gap-4 px-5 md:px-10"
+          aria-label="Main"
+        >
           <Wordmark size={30} />
           <div className="flex items-center gap-3">
             <div className="hidden md:block">{joinForm('nav-code')}</div>
@@ -142,28 +169,48 @@ export default function LandingPage() {
           </div>
         </nav>
         {error && (
-          <p className="m-0 px-5 pt-3 text-right md:px-10" role="alert" style={{ color: 'var(--color-lamp-text)', fontSize: 15, fontWeight: 600 }}>
+          <p
+            className="m-0 px-5 pt-3 text-right md:px-10"
+            role="alert"
+            style={{ color: 'var(--color-lamp-text)', fontSize: 15, fontWeight: 600 }}
+          >
             {error}
           </p>
         )}
 
-        <section className="mx-auto grid w-full max-w-[1180px] items-start gap-10 px-5 pt-10 pb-12 md:px-10 md:pt-14 lg:grid-cols-[1fr_480px]" aria-labelledby="game-title">
+        <section
+          className="mx-auto grid w-full max-w-[1180px] items-start gap-10 px-5 pt-10 pb-12 md:px-10 md:pt-14 lg:grid-cols-[1fr_480px]"
+          aria-labelledby="game-title"
+        >
           <div className="flex min-w-0 flex-col gap-6">
             <span className="sm-label" style={{ color: 'var(--color-lamp-text)' }}>
               NHL trivia for the living room
             </span>
-            <h1 id="game-title" className="sm-display m-0" style={{ fontSize: 'clamp(44px, 6vw, 76px)', lineHeight: 0.92 }}>
+            <h1
+              id="game-title"
+              className="sm-display m-0"
+              style={{ fontSize: 'clamp(44px, 6vw, 76px)', lineHeight: 0.92 }}
+            >
               Name the player from his numbers
             </h1>
-            <p className="m-0 max-w-[540px]" style={{ fontSize: 18, lineHeight: 1.5, color: 'var(--color-text-2)' }}>
-              The stat line goes up on the TV, everyone answers on their phone. Real seasons from 1917 to today, four modes, two to eight players. No account
-              needed.
+            <p
+              className="m-0 max-w-[540px]"
+              style={{ fontSize: 18, lineHeight: 1.5, color: 'var(--color-text-2)' }}
+            >
+              The stat line goes up on the TV, everyone answers on their phone. Real seasons from
+              1917 to today, four modes, two to eight players. No account needed.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               {gate === 'gated' ? (
                 <PlayamAppStrip className="min-w-0 grow basis-[260px]" />
               ) : (
-                <button type="button" className="sm-btn sm-btn--primary" onClick={handleCreate} disabled={gate === 'pending'} style={{ padding: '0 28px' }}>
+                <button
+                  type="button"
+                  className="sm-btn sm-btn--primary"
+                  onClick={handleCreate}
+                  disabled={gate === 'pending' || busy === 'create'}
+                  style={{ padding: '0 28px' }}
+                >
                   <Play size={22} fill="currentColor" strokeWidth={0} aria-hidden /> Host a game
                 </button>
               )}
@@ -171,7 +218,16 @@ export default function LandingPage() {
             </div>
             <ul className="m-0 flex list-none flex-wrap gap-2 p-0" aria-label="Modes">
               {MODES.map((m) => (
-                <li key={m.name} style={{ padding: '8px 14px', borderRadius: 999, background: 'var(--color-panel)', fontSize: 15, fontWeight: 600 }}>
+                <li
+                  key={m.name}
+                  style={{
+                    padding: '8px 14px',
+                    borderRadius: 999,
+                    background: 'var(--color-panel)',
+                    fontSize: 15,
+                    fontWeight: 600,
+                  }}
+                >
                   {m.name}
                 </li>
               ))}
@@ -180,13 +236,25 @@ export default function LandingPage() {
               {BENCH.map((j) => (
                 <Jersey key={j.number} jersey={j} size={52} decorative />
               ))}
-              <span className="ml-3 pb-2" style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>
+              <span
+                className="ml-3 pb-2"
+                style={{ fontSize: 14, color: 'var(--color-text-muted)' }}
+              >
                 Everyone picks a sweater
               </span>
             </div>
           </div>
 
-          <section className="flex min-w-0 flex-col gap-4" aria-labelledby="daily-title" style={{ padding: 22, borderRadius: 'var(--radius-panel)', background: 'var(--color-panel-glass)', border: '1px solid var(--color-line-strong)' }}>
+          <section
+            className="flex min-w-0 flex-col gap-4"
+            aria-labelledby="daily-title"
+            style={{
+              padding: 22,
+              borderRadius: 'var(--radius-panel)',
+              background: 'var(--color-panel-glass)',
+              border: '1px solid var(--color-line-strong)',
+            }}
+          >
             <div className="flex flex-col gap-1">
               <span className="flex items-center gap-2.5">
                 <span className="sm-label" style={{ color: 'var(--color-lamp-text)' }}>
@@ -208,27 +276,56 @@ export default function LandingPage() {
           <PlayamAppBanner />
         </div>
 
-        <section className="mx-auto w-full max-w-[1180px] px-5 pt-14 pb-16 md:px-10" aria-labelledby="screens-title">
+        <section
+          className="mx-auto w-full max-w-[1180px] px-5 pt-14 pb-16 md:px-10"
+          aria-labelledby="screens-title"
+        >
           <div className="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-            <h2 id="screens-title" className="sm-display m-0" style={{ fontSize: 'clamp(36px, 4.5vw, 52px)' }}>
+            <h2
+              id="screens-title"
+              className="sm-display m-0"
+              style={{ fontSize: 'clamp(36px, 4.5vw, 52px)' }}
+            >
               On the TV, on your phone
             </h2>
-            <p className="m-0 max-w-[460px]" style={{ fontSize: 16, lineHeight: 1.5, color: 'var(--color-text-2)' }}>
-              The shared screen shows the season, the clock and who has locked in. Each phone holds your answers, hints and powerups.
+            <p
+              className="m-0 max-w-[460px]"
+              style={{ fontSize: 16, lineHeight: 1.5, color: 'var(--color-text-2)' }}
+            >
+              The shared screen shows the season, the clock and who has locked in. Each phone holds
+              your answers, hints and powerups.
             </p>
           </div>
           <div className="grid items-end gap-6 md:grid-cols-[1fr_230px]">
             <figure className="m-0 flex flex-col gap-3">
-              <div style={{ padding: 10, borderRadius: 22, background: '#05101a', border: '1px solid var(--color-line-strong)' }}>
+              <div
+                style={{
+                  padding: 10,
+                  borderRadius: 22,
+                  background: '#05101a',
+                  border: '1px solid var(--color-line-strong)',
+                }}
+              >
                 <TvPreview />
               </div>
-              <figcaption style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>Classic, round 4 · the Era hint is open, PTS comes last</figcaption>
+              <figcaption style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>
+                Classic, round 4 · the Era hint is open, PTS comes last
+              </figcaption>
             </figure>
             <figure className="m-0 mx-auto flex w-full max-w-[230px] flex-col gap-3">
-              <div style={{ padding: 8, borderRadius: 36, background: '#05101a', border: '1px solid var(--color-line-strong)' }}>
+              <div
+                style={{
+                  padding: 8,
+                  borderRadius: 36,
+                  background: '#05101a',
+                  border: '1px solid var(--color-line-strong)',
+                }}
+              >
                 <PhonePreview />
               </div>
-              <figcaption style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>Jonas has locked in</figcaption>
+              <figcaption style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>
+                Jonas has locked in
+              </figcaption>
             </figure>
           </div>
         </section>
@@ -236,12 +333,28 @@ export default function LandingPage() {
       </div>
 
       <div data-theme="ice" className="flex flex-col">
-        <section className="mx-auto w-full max-w-[1180px] px-5 pt-16 pb-20 md:px-10" aria-labelledby="modes-title">
-          <h2 id="modes-title" className="sm-display m-0 mb-6" style={{ fontSize: 'clamp(36px, 4.5vw, 52px)' }}>
+        <section
+          className="mx-auto w-full max-w-[1180px] px-5 pt-16 pb-20 md:px-10"
+          aria-labelledby="modes-title"
+        >
+          <h2
+            id="modes-title"
+            className="sm-display m-0 mb-6"
+            style={{ fontSize: 'clamp(36px, 4.5vw, 52px)' }}
+          >
             Four modes
           </h2>
-          <div role="table" aria-label="Game modes" className="flex flex-col" style={{ borderTop: '2px solid var(--color-text)' }}>
-            <div role="row" className="hidden gap-6 py-3 md:grid md:grid-cols-[280px_1fr_1fr_220px]" style={{ borderBottom: '1px solid var(--color-line-strong)' }}>
+          <div
+            role="table"
+            aria-label="Game modes"
+            className="flex flex-col"
+            style={{ borderTop: '2px solid var(--color-text)' }}
+          >
+            <div
+              role="row"
+              className="hidden gap-6 py-3 md:grid md:grid-cols-[280px_1fr_1fr_220px]"
+              style={{ borderBottom: '1px solid var(--color-line-strong)' }}
+            >
               {['Mode', 'On the screen', 'On your phone', 'Points'].map((h) => (
                 <span key={h} role="columnheader" className="sm-label">
                   {h}
@@ -249,10 +362,32 @@ export default function LandingPage() {
               ))}
             </div>
             {MODES.map((m) => (
-              <div key={m.name} role="row" className="grid gap-x-6 gap-y-1 py-5 md:grid-cols-[280px_1fr_1fr_220px] md:items-baseline" style={{ borderBottom: '1px solid var(--color-line-strong)' }}>
-                <span role="rowheader" className="sm-display flex items-center gap-3" style={{ fontSize: 32 }}>
-                  <span className="flex size-11 shrink-0 items-center justify-center" style={{ borderRadius: 10, background: 'var(--color-inverse)', color: 'var(--color-on-inverse)' }}>
-                    <svg width="26" height="26" viewBox="0 0 44 44" fill="currentColor" aria-hidden="true">
+              <div
+                key={m.name}
+                role="row"
+                className="grid gap-x-6 gap-y-1 py-5 md:grid-cols-[280px_1fr_1fr_220px] md:items-baseline"
+                style={{ borderBottom: '1px solid var(--color-line-strong)' }}
+              >
+                <span
+                  role="rowheader"
+                  className="sm-display flex items-center gap-3"
+                  style={{ fontSize: 32 }}
+                >
+                  <span
+                    className="flex size-11 shrink-0 items-center justify-center"
+                    style={{
+                      borderRadius: 10,
+                      background: 'var(--color-inverse)',
+                      color: 'var(--color-on-inverse)',
+                    }}
+                  >
+                    <svg
+                      width="26"
+                      height="26"
+                      viewBox="0 0 44 44"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
                       <path d={m.glyph} />
                     </svg>
                   </span>
@@ -264,7 +399,11 @@ export default function LandingPage() {
                 <span role="cell" style={{ fontSize: 16, color: 'var(--color-text-2)' }}>
                   {m.play}
                 </span>
-                <span role="cell" className="sm-tnum" style={{ fontSize: 15, fontWeight: 600, color: 'var(--color-text-muted)' }}>
+                <span
+                  role="cell"
+                  className="sm-tnum"
+                  style={{ fontSize: 15, fontWeight: 600, color: 'var(--color-text-muted)' }}
+                >
                   {m.pays}
                 </span>
               </div>
@@ -275,17 +414,23 @@ export default function LandingPage() {
           </p>
         </section>
 
-        <section aria-label="The data" style={{ background: 'var(--color-lamp)', color: 'var(--color-on-lamp)' }}>
+        <section
+          aria-label="The data"
+          style={{ background: 'var(--color-lamp)', color: 'var(--color-on-lamp)' }}
+        >
           <dl className="mx-auto m-0 grid w-full max-w-[1180px] grid-cols-2 gap-6 px-5 py-12 md:grid-cols-4 md:px-10">
             {[
               ['46,704', 'player seasons'],
               ['7,745', 'skaters'],
               ['1917–18', 'first season'],
-              ['2024–25', 'latest season'],
+              ['2025–26', 'latest season'],
             ].map(([v, l]) => (
               <div key={l} className="flex flex-col-reverse gap-1">
                 <dt style={{ fontSize: 16, fontWeight: 600 }}>{l}</dt>
-                <dd className="sm-display sm-tnum m-0" style={{ fontSize: 'clamp(44px, 5vw, 64px)', lineHeight: 0.95 }}>
+                <dd
+                  className="sm-display sm-tnum m-0"
+                  style={{ fontSize: 'clamp(44px, 5vw, 64px)', lineHeight: 0.95 }}
+                >
                   {v}
                 </dd>
               </div>
@@ -293,10 +438,18 @@ export default function LandingPage() {
           </dl>
         </section>
 
-        <footer className="flex flex-wrap items-center justify-between gap-4 px-5 py-6 md:px-10" style={{ borderTop: '1px solid var(--color-line)', fontSize: 14, color: 'var(--color-text-muted)' }}>
+        <footer
+          className="flex flex-wrap items-center justify-between gap-4 px-5 py-6 md:px-10"
+          style={{
+            borderTop: '1px solid var(--color-line)',
+            fontSize: 14,
+            color: 'var(--color-text-muted)',
+          }}
+        >
           <span>Stats Master · Amalies Utviklingsfabrikk · not affiliated with any league</span>
           <nav aria-label="Legal and Playam">
-            <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://playam.app">A game from Playam</a>
+            <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> ·{' '}
+            <a href="https://playam.app">A game from Playam</a>
           </nav>
         </footer>
       </div>

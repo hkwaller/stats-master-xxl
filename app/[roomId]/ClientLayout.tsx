@@ -20,7 +20,8 @@ export function ClientLayout({ roomId, children }: ClientLayoutProps) {
   if (!hostId) return null
 
   return (
-    <GameRoomProvider roomId={roomId} hostId={hostId}>
+    // Durable Object names are case-sensitive; codes are uppercase everywhere.
+    <GameRoomProvider roomId={roomId.toUpperCase()} hostId={hostId}>
       {children}
     </GameRoomProvider>
   )
