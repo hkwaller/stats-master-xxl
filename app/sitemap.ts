@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: SITE_URL,
       images: [`${SITE_URL}/opengraph-image`],
     },
+    // Server-rendered text changes daily (yesterday's answer).
+    { url: `${SITE_URL}/daily`, changeFrequency: 'daily' },
     {
       url: `${SITE_URL}/privacy`,
     },

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { nanoid } from 'nanoid'
@@ -258,7 +259,10 @@ export default function LandingPage() {
           >
             <DailyChallenge />
             <p className="m-0" style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--color-ink-2)' }}>
-              Same card for everyone. New challenge at midnight UTC. No room needed.
+              Same card for everyone. New challenge at midnight UTC. No room needed.{' '}
+              <Link href="/daily" style={{ textDecoration: 'underline' }}>
+                How it works and yesterday&apos;s answer
+              </Link>
             </p>
           </motion.div>
         </div>

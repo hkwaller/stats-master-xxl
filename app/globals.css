@@ -623,3 +623,13 @@ a { text-underline-offset: .2em; }
 @media (max-width: 640px) {
   .power-play-help-panel { position: fixed; left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: auto; max-height: 75dvh; overflow-y: auto; }
 }
+
+/* Public /daily page: server-rendered explainer and yesterday's answer. */
+.daily-copy { margin-top: 32px; line-height: 1.65; color: var(--color-ink); }
+.daily-copy h2 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; line-height: 1.1; margin: 0 0 12px; }
+.daily-copy p { margin: 0 0 12px; }
+.daily-statline { border-collapse: collapse; margin: 4px 0 16px; font-variant-numeric: tabular-nums; }
+.daily-statline th, .daily-statline td { padding: 6px 14px; text-align: center; border: 1px solid var(--color-hairline); }
+.daily-statline th { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; color: var(--color-ink-2); }
+.daily-statline abbr { text-decoration: none; }
+.daily-statline td { font-weight: 700; font-size: 1.125rem; }
