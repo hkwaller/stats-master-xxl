@@ -4,10 +4,12 @@
  * Server code only: it sends PARTY_SECRET.
  */
 function roomUrl(code: string) {
-  const host = process.env.NEXT_PUBLIC_PARTY_HOST
-  if (!host) throw new Error('configuration')
-  const local = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host)
-  return `${local ? 'http' : 'https'}://${host}/parties/room/${code}`
+  // Accepts what PartySocket accepts: a bare host or one with a protocol.
+  const raw = process.env.NEXT_PUBLIC_PARTY_HOST?.trim().replace(/\/+$/, '')
+  if (!raw) throw new Error('configuration')
+  if (/^(https?|wss?):\/\//.test(raw)) return `${raw.replace(/^ws/, 'http')}/parties/room/${code}`
+  const local = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(raw)
+  return `${local ? 'http' : 'https'}://${raw}/parties/room/${code}`
 }
 
 function headers() {

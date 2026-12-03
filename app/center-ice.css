@@ -429,7 +429,11 @@
 
 /* Daily result nameplate: the answer on a light plate, its stat line attached underneath. */
 .sm-nameplate { border-radius: 18px; overflow: hidden; background: var(--color-inverse); color: var(--color-on-inverse); }
-.sm-nameplate .sm-strip { border-radius: 0; color: var(--color-text); }
+.sm-nameplate .sm-strip { border-radius: 0; background: transparent; color: var(--color-on-inverse); border-top: 1px solid rgba(10, 22, 34, 0.12); }
+.sm-nameplate .sm-strip dt { color: var(--color-on-inverse-2); }
+.sm-nameplate .sm-strip .sm-strip__key dt { color: var(--color-on-lamp); }
+.sm-goal-band { position: relative; isolation: isolate; overflow: hidden; border-radius: 18px; background: var(--color-lamp); color: var(--color-on-lamp); }
+.sm-goal-band::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.5), transparent 65%); animation: sm-lamp 900ms ease-out 3 both; }
 
 /* PuckLoader: the puck circles the faceoff ring, quick out of the turn, slower into it. */
 .sm-puck-loader { overflow: visible; }
@@ -470,5 +474,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sm-toggle__knob, .sm-clock__fill, .sm-timerbar > span { transition: none; }
-  .sm-stat--in, .sm-slide-in, .sm-name-in, .sm-dots-wait i, .sm-puck-loader__orbit, .sm-puck-loader__dot, .sm-code span, .sm-open-seat, .sm-stamp, .sm-pop, .sm-post, .sm-round-result--goal::before { animation: none; }
+  .sm-stat--in, .sm-slide-in, .sm-name-in, .sm-dots-wait i, .sm-puck-loader__orbit, .sm-puck-loader__dot, .sm-code span, .sm-open-seat, .sm-stamp, .sm-pop, .sm-post, .sm-round-result--goal::before, .sm-goal-band::before { animation: none; }
 }

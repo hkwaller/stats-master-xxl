@@ -276,18 +276,32 @@ function Done({
     <div className={hero ? 'grid items-start gap-6 md:grid-cols-[1fr_1fr]' : 'flex flex-col gap-4'}>
       {/* One weight per level: a small result chip, the answer as a light nameplate with the
           season's numbers attached, then quieter lines for the guess and the countdown. */}
-      <section className={`sm-round-result flex flex-col gap-3.5 sm-slide-in ${goal ? 'sm-round-result--goal' : ''}`} aria-label="Your result" role="status" style={{ borderRadius: 20 }}>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <span className="sm-stamp">
-            <ResultBadge result={goal ? 'goal' : 'missed'} size="lg" />
-          </span>
-          <span style={{ fontSize: 15, lineHeight: 1.3, color: 'var(--color-text-2)', maxWidth: 220 }}>
-            {goal ? 'Top shelf. Same time tomorrow.' : said ? 'Wide of the net. New skater tomorrow.' : 'Not today. New skater tomorrow.'}
-          </span>
-        </div>
+      <section className="flex flex-col gap-3.5 sm-slide-in" aria-label="Your result" role="status">
+        {goal ? (
+          // GOAL lights the lamp: a full red band that flashes, white tick and word.
+          <div className="sm-goal-band flex items-center gap-3.5" style={{ padding: hero ? '18px 22px' : '14px 18px' }}>
+            <span className="sm-stamp flex shrink-0 items-center justify-center rounded-full" style={{ width: hero ? 64 : 52, height: hero ? 64 : 52, background: 'var(--color-on-lamp)', color: 'var(--color-lamp)' }}>
+              <Check size={hero ? 38 : 30} strokeWidth={3.4} aria-hidden />
+            </span>
+            <span className="flex min-w-0 flex-col gap-0.5">
+              <span className="sm-stamp sm-display" style={{ fontSize: hero ? 72 : 56, lineHeight: 0.85 }}>GOAL</span>
+              <span style={{ fontSize: 15, fontWeight: 600 }}>Top shelf. Same time tomorrow.</span>
+            </span>
+          </div>
+        ) : (
+          // MISSED stays quiet: an outline badge and a plain line, nothing lit.
+          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
+            <span className="sm-post inline-flex">
+              <ResultBadge result="missed" size="lg" />
+            </span>
+            <span style={{ fontSize: 15, lineHeight: 1.3, color: 'var(--color-text-muted)' }}>
+              {said ? 'Wide of the net.' : 'Not today.'} New skater tomorrow.
+            </span>
+          </div>
+        )}
 
         <div className="sm-nameplate">
-          <div className="flex flex-col gap-1" style={{ padding: hero ? '22px 24px 18px' : '16px 18px 14px' }}>
+          <div className="flex flex-col gap-1" style={{ padding: hero ? '22px 24px 16px' : '16px 18px 12px' }}>
             <span className="sm-label" style={{ color: 'var(--color-on-inverse-2)' }}>{goal ? 'You got it' : 'It was'}</span>
             <span className="sm-display sm-name-in" style={{ fontSize: hero ? 64 : 'clamp(34px, 9vw, 44px)', lineHeight: 0.92 }}>
               {question.firstName} {question.lastName}

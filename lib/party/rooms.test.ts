@@ -27,6 +27,12 @@ it('claims a four-letter code with the host as bearer of the secret', async () =
   expect((init.headers as Record<string, string>).Authorization).toBe('Bearer test-secret')
   expect(JSON.parse(String(init.body))).toEqual({ host: guestId })
 })
+it('accepts a party host that already carries its protocol, as production does', async () => {
+  const fetch = worker(201)
+  vi.stubEnv('NEXT_PUBLIC_PARTY_HOST', 'https://stats-master-party.example.workers.dev/')
+  const { code } = await (await create({ guestId })).json()
+  expect(String((fetch.mock.calls[0] as unknown[])[0])).toBe(`https://stats-master-party.example.workers.dev/parties/room/${code}`)
+})
 it('tries a fresh code when one is taken', async () => {
   const fetch = worker(409, 409, 201)
   expect((await create({ guestId })).status).toBe(200)
