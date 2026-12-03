@@ -1,89 +1,78 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { useRouter } from 'next/navigation'
-import { motion } from 'framer-motion'
 import { nanoid } from 'nanoid'
 import { Play } from 'lucide-react'
 import { SignInButton, useAuth, UserButton } from '@clerk/nextjs'
-import { Button, MonoLabel } from '@/components/design-system'
-import { PuckMark } from '@/components/arcade'
-import { Jersey } from '@/components/game/Jersey'
 import { DailyChallenge } from '@/components/game/DailyChallenge'
+import { Wordmark } from '@/components/ice/game'
+import { Jersey } from '@/components/game/Jersey'
+import { PhonePreview, TvPreview } from '@/components/ice/preview'
+import { RinkBackground } from '@/components/ice/RinkBackground'
+import { TodayLabel } from '@/components/ice/solo'
+import { PlayamAppBanner, PlayamAppStrip } from '@/lib/playam-app-promo'
+import { webHostGate, type WebHostGate } from '@/lib/playam-web-gate'
+import {
+  CAREER_SCORE_TIERS,
+  H2H_SCORE_CORRECT,
+  H2H_SCORE_SPEED_MAX,
+  HL_SCORE_CORRECT,
+  HL_SCORE_SPEED_MAX,
+  SCORE_BASE_BY_TIER,
+  SCORE_SPEED_MAX,
+} from '@/types/game'
 
-const INK = 'var(--color-ink)'
-
-const HERO_STATS = [
-  { value: '46,704', label: 'Real seasons' },
-  { value: '7,745', label: 'Skaters' },
-  { value: '2–8', label: 'Players per room' },
-]
-
-const STEPS = [
-  {
-    num: '01',
-    title: 'Open a room',
-    desc: 'Choose Classic, Career, Head-to-Head or Higher / Lower, then adjust the game settings.',
-  },
-  {
-    num: '02',
-    title: 'Put it on the TV',
-    desc: 'Share the board on a big screen. Friends scan the QR code and pick a sweater on their phones.',
-  },
-  {
-    num: '03',
-    title: 'Name the card',
-    desc: 'Identify a skater, follow a career, match a stat line or call higher or lower. Every mode plays differently.',
-  },
-  {
-    num: '04',
-    title: 'Chase the lead',
-    desc: 'Score points, climb the binder and see who stands on top of the podium at the final whistle.',
-  },
-]
-
+// The four modes as a line-up: what you see, what you do, what it pays.
 const MODES = [
   {
-    label: 'Classic',
-    tag: 'Most played',
-    band: 'var(--color-cobalt)',
-    bandText: '#ffffff',
-    desc: 'One season on the back of a card. Choose from four names or type your answer.',
+    name: 'Classic',
+    glyph: 'M6 26h6v12H6zM15 18h6v20h-6zM24 22h6v16h-6zM33 8h6v30h-6z',
+    see: 'One season’s stat line',
+    play: 'Name the player, from four names or typed',
+    pays: `${SCORE_BASE_BY_TIER.easy}–${SCORE_BASE_BY_TIER.expert} + up to ${SCORE_SPEED_MAX} for speed`,
   },
   {
-    label: 'Career',
-    tag: 'Buzz in',
-    band: 'var(--color-tangerine)',
-    bandText: INK,
-    desc: 'Seasons deal out one by one. First to buzz gets the shot - and the penalty box if they miss.',
+    name: 'Career',
+    glyph: 'M6 7h32v5H6zM6 15h32v5H6zM6 23h32v5H6zM6 31h20v5H6z',
+    see: 'A career, one season every three seconds',
+    play: 'Buzz first. A wrong buzz puts you in the box',
+    pays: `${CAREER_SCORE_TIERS.tier1} early, down to ${CAREER_SCORE_TIERS.tier4} late`,
   },
   {
-    label: 'Head-to-Head',
-    tag: 'Two lines',
-    band: 'var(--color-mint)',
-    bandText: INK,
-    desc: 'Two card backs, one name. Which stat line belongs to the skater on the board?',
+    name: 'Head-to-Head',
+    glyph: 'M4 8h15v28H4zM25 8h15v28H25z',
+    see: 'Two stat lines and one name',
+    play: 'Pick the side that belongs to him',
+    pays: `${H2H_SCORE_CORRECT} + up to ${H2H_SCORE_SPEED_MAX} for speed`,
   },
   {
-    label: 'Higher / Lower',
-    tag: 'Fast',
-    band: 'var(--color-lemon)',
-    bandText: INK,
-    desc: 'Did they finish above or below the reference card? Pick a stat and go.',
+    name: 'Higher / Lower',
+    glyph: 'M12 4l10 12H2zM32 40L22 28h20zM4 20h16v4H4zM24 20h16v4H24z',
+    see: 'A season with its number, and one hidden',
+    play: 'Call higher or lower',
+    pays: `${HL_SCORE_CORRECT} + up to ${HL_SCORE_SPEED_MAX} for speed`,
   },
 ]
 
-const HERO_JERSEYS = [
-  { jersey: { pattern: 'hoops', body: '#FF7A1A', trim: '#FFFFFF', number: 9 }, name: 'Mia', tilt: -10, y: 18 },
-  { jersey: { pattern: 'yoke', body: '#2BC48A', trim: '#FFFFFF', number: 19 }, name: 'Jonas', tilt: 4, y: 0 },
-  { jersey: { pattern: 'sleeves', body: '#FFD84D', trim: '#14213D', number: 87 }, name: 'Erik', tilt: 12, y: 22 },
+// Sample sweaters for the hero, not real players.
+const BENCH = [
+  { pattern: 'hoops', body: '#E8333A', trim: '#FFFFFF', number: 9 },
+  { pattern: 'yoke', body: '#2F6FE4', trim: '#F2C14E', number: 19 },
+  { pattern: 'sleeves', body: '#F28C28', trim: '#0A1622', number: 87 },
+  { pattern: 'sash', body: '#FFFFFF', trim: '#0A1622', number: 14 },
+  { pattern: 'chevron', body: '#1E7F6E', trim: '#FFFFFF', number: 31 },
 ] as const
+
+const noSubscribe = () => () => {}
 
 export default function LandingPage() {
   const router = useRouter()
   const [joinCode, setJoinCode] = useState('')
   const [error, setError] = useState('')
   const { isSignedIn, isLoaded } = useAuth()
+  // Playam web gate: on iPhone and iPad, hosting happens in the Playam app.
+  const gate = useSyncExternalStore<WebHostGate>(noSubscribe, webHostGate, () => 'pending')
 
   function handleCreate() {
     const roomId = nanoid(6).toUpperCase()
@@ -99,291 +88,214 @@ export default function LandingPage() {
     router.push(`/${code}/lobby`)
   }
 
+  const joinForm = (id: string) => (
+    <form
+      className="flex items-stretch gap-2"
+      onSubmit={(e) => {
+        e.preventDefault()
+        handleJoin()
+      }}
+    >
+      <label htmlFor={id} className="sr-only">
+        Room code
+      </label>
+      <div className="sm-field" style={{ height: 52, width: 150 }}>
+        <input
+          id={id}
+          value={joinCode}
+          onChange={(e) => {
+            setJoinCode(e.target.value.toUpperCase())
+            setError('')
+          }}
+          placeholder="Room code"
+          maxLength={8}
+          autoComplete="off"
+          autoCapitalize="characters"
+          className="sm-tnum"
+          style={{ fontSize: 17, letterSpacing: '0.08em' }}
+        />
+      </div>
+      <button type="submit" className="sm-btn sm-btn--secondary">
+        Join
+      </button>
+    </form>
+  )
+
   return (
-    <main className="flex min-h-screen flex-col overflow-x-hidden" style={{ background: 'var(--color-ice-1)' }}>
-      {/* ── Nav ── */}
-      <nav className="relative z-20 flex h-[72px] items-center justify-between px-5 md:px-10">
-        <div className="flex items-center gap-2.5">
-          <PuckMark size={30} />
-          <span className="font-display" style={{ fontSize: 28, lineHeight: 1, letterSpacing: '0.02em' }}>
-            STATS MASTER
-          </span>
-        </div>
-
-        <div className="flex items-center gap-4 md:gap-6">
-          <a href="#modes" className="hidden md:inline">
-            <MonoLabel color={INK}>Modes</MonoLabel>
-          </a>
-          <a href="#how" className="hidden md:inline">
-            <MonoLabel color={INK}>How it works</MonoLabel>
-          </a>
-          {isLoaded &&
-            (isSignedIn ? (
-              <UserButton />
-            ) : (
-              <SignInButton mode="modal">
-                <Button variant="ghost" size="sm">
-                  Sign in
-                </Button>
-              </SignInButton>
-            ))}
-        </div>
-      </nav>
-
-      {/* ── Hero ── */}
-      <section className="ice-bg relative px-5 pt-6 pb-16 md:px-10 md:pt-10" style={{ overflow: 'hidden' }}>
-        <div className="relative z-[2] mx-auto grid max-w-[1180px] items-center gap-12 min-[1100px]:grid-cols-[1fr_1fr]">
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
-            className="flex min-w-0 flex-col gap-6"
-          >
-            <div aria-hidden="true" className="flex items-end gap-1 pl-2">
-              {HERO_JERSEYS.map((j) => (
-                <div key={j.name} style={{ transform: `rotate(${j.tilt}deg) translateY(${j.y}px)` }}>
-                  <Jersey jersey={j.jersey} name={j.name} size={96} decorative />
-                </div>
+    <main className="flex min-h-dvh flex-col">
+      <div data-theme="arena" className="sm-has-rink">
+        <nav className="sm-redline flex h-[76px] items-center justify-between gap-4 px-5 md:px-10" aria-label="Main">
+          <Wordmark size={30} />
+          <div className="flex items-center gap-3">
+            <div className="hidden md:block">{joinForm('nav-code')}</div>
+            {isLoaded &&
+              (isSignedIn ? (
+                <UserButton />
+              ) : (
+                <SignInButton mode="modal">
+                  <button type="button" className="sm-btn sm-btn--secondary">
+                    Sign in
+                  </button>
+                </SignInButton>
               ))}
-            </div>
-
-            <h1 className="font-display m-0 text-[clamp(48px,6.6vw,86px)]" style={{ lineHeight: 0.92 }}>
-              KNOW HOCKEY.
-              <br />
-              PICK YOUR SWEATER.
-              <br />
-              <span
-                className="inline-block"
-                style={{
-                  background: 'var(--color-lemon)',
-                  border: `4px solid ${INK}`,
-                  borderRadius: 14,
-                  padding: '0 14px',
-                  marginTop: 8,
-                  transform: 'rotate(-2deg)',
-                }}
-              >
-                NAME THE CARD.
-              </span>
-            </h1>
-
-            <p className="m-0 max-w-[500px]" style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--color-ink-2)' }}>
-              A trivia game played with real NHL stat lines from 1917 to 2025. Put the board on a
-              big screen, everyone plays on their phones in their own sweater, or try the daily
-              challenge solo.
-            </p>
-
-            <div className="hero-actions flex flex-wrap items-stretch gap-3">
-              <Button variant="primary" size="lg" onClick={handleCreate}>
-                <Play size={18} strokeWidth={2.4} />
-                Create a game
-              </Button>
-
-              <div
-                className="flex min-w-0 overflow-hidden"
-                style={{ background: '#fff', border: `3px solid ${INK}`, borderRadius: 999 }}
-              >
-                <input
-                  value={joinCode}
-                  onChange={(e) => {
-                    setJoinCode(e.target.value.toUpperCase())
-                    setError('')
-                  }}
-                  onKeyDown={(e) => e.key === 'Enter' && handleJoin()}
-                  placeholder="ROOM CODE"
-                  maxLength={8}
-                  aria-label="Room code"
-                  className="min-w-0 flex-1 focus:outline-none"
-                  style={{
-                    width: 168,
-                    border: 'none',
-                    background: 'transparent',
-                    padding: '0 20px',
-                    fontFamily: 'var(--font-mono)',
-                    fontWeight: 700,
-                    fontSize: 18,
-                    letterSpacing: '0.12em',
-                    color: INK,
-                  }}
-                />
-                <button
-                  onClick={handleJoin}
-                  className="font-display shrink-0"
-                  style={{
-                    background: INK,
-                    border: 'none',
-                    color: '#fff',
-                    padding: '0 26px',
-                    fontSize: 20,
-                    letterSpacing: '0.03em',
-                    cursor: 'pointer',
-                  }}
-                >
-                  JOIN
-                </button>
-              </div>
-            </div>
-
-            {error && (
-              <p className="m-0" role="alert" style={{ color: 'var(--color-alarm)', fontSize: 14, fontWeight: 600 }}>
-                {error}
-              </p>
-            )}
-
-            <dl className="m-0 grid max-w-[520px] grid-cols-3 gap-3">
-              {HERO_STATS.map((s) => (
-                <div
-                  key={s.label}
-                  className="flex flex-col gap-1 px-3 py-2.5"
-                  style={{ background: '#fff', border: `2.5px solid ${INK}`, borderRadius: 14 }}
-                >
-                  <dd className="font-mono m-0 tabular-nums" style={{ fontSize: 24, fontWeight: 700, lineHeight: 1.1 }}>
-                    {s.value}
-                  </dd>
-                  <dt className="font-mono" style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-ink-2)', textTransform: 'uppercase' }}>
-                    {s.label}
-                  </dt>
-                </div>
-              ))}
-            </dl>
-          </motion.div>
-
-          {/* Right - today's challenge */}
-          <motion.div
-            id="daily-challenge"
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.12, duration: 0.4, ease: 'easeOut' }}
-            className="flex min-w-0 flex-col gap-3.5"
-          >
-            <DailyChallenge />
-            <p className="m-0" style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--color-ink-2)' }}>
-              Same card for everyone. New challenge at midnight UTC. No room needed.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── How a game runs ── */}
-      <section id="how" className="px-5 py-16 md:px-10" style={{ background: '#fff', borderTop: `3px solid ${INK}` }}>
-        <div className="mx-auto flex max-w-[1180px] flex-col gap-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-5">
-            <h2 className="font-display m-0" style={{ fontSize: 'clamp(38px,6vw,56px)', lineHeight: 1 }}>
-              HOW A GAME RUNS
-            </h2>
-            <MonoLabel>Choose your mode, era and pace</MonoLabel>
           </div>
-
-          <ol className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((s, i) => (
-              <li
-                key={s.num}
-                className="flex flex-col gap-3 p-5"
-                style={{
-                  background: 'var(--color-ice-1)',
-                  border: `3px solid ${INK}`,
-                  borderRadius: 16,
-                  boxShadow: `4px 4px 0 ${INK}`,
-                  transform: `rotate(${i % 2 ? 1 : -1}deg)`,
-                }}
-              >
-                <span
-                  className="font-mono self-start"
-                  style={{
-                    background: 'var(--color-lemon)',
-                    border: `2px solid ${INK}`,
-                    borderRadius: 6,
-                    padding: '2px 8px',
-                    fontSize: 14,
-                    fontWeight: 700,
-                  }}
-                >
-                  {s.num}
-                </span>
-                <span className="font-display" style={{ fontSize: 30, lineHeight: 1, textTransform: 'uppercase' }}>
-                  {s.title}
-                </span>
-                <span style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--color-ink-2)' }}>{s.desc}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ── Four ways to play ── */}
-      <section id="modes" className="ice-bg relative px-5 py-16 md:px-10">
-        <div className="relative z-[2] mx-auto flex max-w-[1180px] flex-col gap-8">
-          <h2 className="font-display m-0" style={{ fontSize: 'clamp(38px,6vw,56px)', lineHeight: 1 }}>
-            FOUR WAYS TO PLAY
-          </h2>
-
-          <div className="grid gap-5 md:grid-cols-2">
-            {MODES.map((m) => (
-              <div
-                key={m.label}
-                className="flex flex-col gap-3 p-3"
-                style={{ background: '#fff', border: `3px solid ${INK}`, borderRadius: 18, boxShadow: `6px 6px 0 ${INK}` }}
-              >
-                <div
-                  className="flex flex-wrap items-center justify-between gap-2.5 px-4 py-2.5"
-                  style={{ background: m.band, color: m.bandText, borderRadius: 10 }}
-                >
-                  <span className="font-display" style={{ fontSize: 32, lineHeight: 1, textTransform: 'uppercase' }}>
-                    {m.label}
-                  </span>
-                  <span className="font-mono" style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase' }}>
-                    {m.tag}
-                  </span>
-                </div>
-                <span className="px-2 pb-1" style={{ fontSize: 15, lineHeight: 1.6 }}>
-                  {m.desc}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Deal the first card ── */}
-      <section className="px-5 py-16 md:px-10" style={{ background: '#fff', borderTop: `3px solid ${INK}` }}>
-        <div
-          className="mx-auto flex max-w-[760px] flex-col items-center gap-5 px-6 py-12 text-center"
-          style={{ background: 'var(--color-ice-1)', border: `3px solid ${INK}`, borderRadius: 24, boxShadow: `8px 8px 0 ${INK}` }}
-        >
-          <h2 className="font-display m-0" style={{ fontSize: 'clamp(44px,8vw,76px)', lineHeight: 0.95 }}>
-            DEAL THE FIRST CARD
-          </h2>
-          <p className="m-0 max-w-[460px]" style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--color-ink-2)' }}>
-            No account, no install. Open a room, throw the code on the TV, and let everyone pick a
-            sweater.
-          </p>
-          <Button variant="primary" size="lg" onClick={handleCreate}>
-            Create a game
-          </Button>
-        </div>
-      </section>
-
-      {/* ── Footer ── */}
-      <footer
-        className="flex flex-wrap items-center justify-between gap-5 px-5 py-6 md:px-10"
-        style={{ background: '#fff', borderTop: `3px solid ${INK}` }}
-      >
-        <MonoLabel>Stats Master · Amalies Utviklingsfabrikk</MonoLabel>
-        <MonoLabel>Season data 1917–2025 · Not affiliated with any league</MonoLabel>
-        <nav aria-label="Legal and Playam" style={{ fontSize: 14 }}>
-          <a href="/privacy" style={{ color: INK, textDecoration: 'underline' }}>
-            Privacy
-          </a>{' '}
-          ·{' '}
-          <a href="/terms" style={{ color: INK, textDecoration: 'underline' }}>
-            Terms
-          </a>{' '}
-          ·{' '}
-          <a href="https://playam.app" style={{ color: INK, textDecoration: 'underline' }}>
-            A game from Playam
-          </a>
         </nav>
-      </footer>
+        {error && (
+          <p className="m-0 px-5 pt-3 text-right md:px-10" role="alert" style={{ color: 'var(--color-lamp-text)', fontSize: 15, fontWeight: 600 }}>
+            {error}
+          </p>
+        )}
+
+        <section className="mx-auto grid w-full max-w-[1180px] items-start gap-10 px-5 pt-10 pb-12 md:px-10 md:pt-14 lg:grid-cols-[1fr_480px]" aria-labelledby="game-title">
+          <div className="flex min-w-0 flex-col gap-6">
+            <span className="sm-label" style={{ color: 'var(--color-lamp-text)' }}>
+              NHL trivia for the living room
+            </span>
+            <h1 id="game-title" className="sm-display m-0" style={{ fontSize: 'clamp(44px, 6vw, 76px)', lineHeight: 0.92 }}>
+              Name the player from his numbers
+            </h1>
+            <p className="m-0 max-w-[540px]" style={{ fontSize: 18, lineHeight: 1.5, color: 'var(--color-text-2)' }}>
+              The stat line goes up on the TV, everyone answers on their phone. Real seasons from 1917 to today, four modes, two to eight players. No account
+              needed.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              {gate === 'gated' ? (
+                <PlayamAppStrip className="min-w-0 grow basis-[260px]" />
+              ) : (
+                <button type="button" className="sm-btn sm-btn--primary" onClick={handleCreate} disabled={gate === 'pending'} style={{ padding: '0 28px' }}>
+                  <Play size={22} fill="currentColor" strokeWidth={0} aria-hidden /> Host a game
+                </button>
+              )}
+              {joinForm('room-code')}
+            </div>
+            <ul className="m-0 flex list-none flex-wrap gap-2 p-0" aria-label="Modes">
+              {MODES.map((m) => (
+                <li key={m.name} style={{ padding: '8px 14px', borderRadius: 999, background: 'var(--color-panel)', fontSize: 15, fontWeight: 600 }}>
+                  {m.name}
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap items-end gap-1" aria-hidden="true">
+              {BENCH.map((j) => (
+                <Jersey key={j.number} jersey={j} size={52} decorative />
+              ))}
+              <span className="ml-3 pb-2" style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>
+                Everyone picks a sweater
+              </span>
+            </div>
+          </div>
+
+          <section className="flex min-w-0 flex-col gap-4" aria-labelledby="daily-title" style={{ padding: 22, borderRadius: 'var(--radius-panel)', background: 'var(--color-panel-glass)', border: '1px solid var(--color-line-strong)' }}>
+            <div className="flex flex-col gap-1">
+              <span className="flex items-center gap-2.5">
+                <span className="sm-label" style={{ color: 'var(--color-lamp-text)' }}>
+                  Daily challenge
+                </span>
+                <TodayLabel />
+              </span>
+              <h2 id="daily-title" className="sm-display m-0" style={{ fontSize: 36 }}>
+                Whose season is this?
+              </h2>
+            </div>
+            <DailyChallenge size="card" />
+          </section>
+        </section>
+        <div className="mx-auto w-full max-w-[1180px] px-5 pb-4 md:px-10">
+          <PlayamAppBanner />
+        </div>
+
+        <section className="mx-auto w-full max-w-[1180px] px-5 pt-14 pb-16 md:px-10" aria-labelledby="screens-title">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+            <h2 id="screens-title" className="sm-display m-0" style={{ fontSize: 'clamp(36px, 4.5vw, 52px)' }}>
+              On the TV, on your phone
+            </h2>
+            <p className="m-0 max-w-[460px]" style={{ fontSize: 16, lineHeight: 1.5, color: 'var(--color-text-2)' }}>
+              The shared screen shows the season, the clock and who has locked in. Each phone holds your answers, hints and powerups.
+            </p>
+          </div>
+          <div className="grid items-end gap-6 md:grid-cols-[1fr_230px]">
+            <figure className="m-0 flex flex-col gap-3">
+              <div style={{ padding: 10, borderRadius: 22, background: '#05101a', border: '1px solid var(--color-line-strong)' }}>
+                <TvPreview />
+              </div>
+              <figcaption style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>Classic, round 4 · the Era hint is open, PTS comes last</figcaption>
+            </figure>
+            <figure className="m-0 mx-auto flex w-full max-w-[230px] flex-col gap-3">
+              <div style={{ padding: 8, borderRadius: 36, background: '#05101a', border: '1px solid var(--color-line-strong)' }}>
+                <PhonePreview />
+              </div>
+              <figcaption style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>Jonas has locked in</figcaption>
+            </figure>
+          </div>
+        </section>
+        <RinkBackground orient="h" />
+      </div>
+
+      <div data-theme="ice" className="flex flex-col">
+        <section className="mx-auto w-full max-w-[1180px] px-5 pt-16 pb-20 md:px-10" aria-labelledby="modes-title">
+          <h2 id="modes-title" className="sm-display m-0 mb-6" style={{ fontSize: 'clamp(36px, 4.5vw, 52px)' }}>
+            Four modes
+          </h2>
+          <div role="table" aria-label="Game modes" className="flex flex-col" style={{ borderTop: '2px solid var(--color-text)' }}>
+            <div role="row" className="hidden gap-6 py-3 md:grid md:grid-cols-[280px_1fr_1fr_220px]" style={{ borderBottom: '1px solid var(--color-line-strong)' }}>
+              {['Mode', 'On the screen', 'On your phone', 'Points'].map((h) => (
+                <span key={h} role="columnheader" className="sm-label">
+                  {h}
+                </span>
+              ))}
+            </div>
+            {MODES.map((m) => (
+              <div key={m.name} role="row" className="grid gap-x-6 gap-y-1 py-5 md:grid-cols-[280px_1fr_1fr_220px] md:items-baseline" style={{ borderBottom: '1px solid var(--color-line-strong)' }}>
+                <span role="rowheader" className="sm-display flex items-center gap-3" style={{ fontSize: 32 }}>
+                  <span className="flex size-11 shrink-0 items-center justify-center" style={{ borderRadius: 10, background: 'var(--color-inverse)', color: 'var(--color-on-inverse)' }}>
+                    <svg width="26" height="26" viewBox="0 0 44 44" fill="currentColor" aria-hidden="true">
+                      <path d={m.glyph} />
+                    </svg>
+                  </span>
+                  {m.name}
+                </span>
+                <span role="cell" style={{ fontSize: 16, color: 'var(--color-text)' }}>
+                  {m.see}
+                </span>
+                <span role="cell" style={{ fontSize: 16, color: 'var(--color-text-2)' }}>
+                  {m.play}
+                </span>
+                <span role="cell" className="sm-tnum" style={{ fontSize: 15, fontWeight: 600, color: 'var(--color-text-muted)' }}>
+                  {m.pays}
+                </span>
+              </div>
+            ))}
+          </div>
+          <p className="m-0 mt-6" style={{ fontSize: 15, color: 'var(--color-text-muted)' }}>
+            Pick the decades and difficulty when you set up the room.
+          </p>
+        </section>
+
+        <section aria-label="The data" style={{ background: 'var(--color-lamp)', color: 'var(--color-on-lamp)' }}>
+          <dl className="mx-auto m-0 grid w-full max-w-[1180px] grid-cols-2 gap-6 px-5 py-12 md:grid-cols-4 md:px-10">
+            {[
+              ['46,704', 'player seasons'],
+              ['7,745', 'skaters'],
+              ['1917–18', 'first season'],
+              ['2024–25', 'latest season'],
+            ].map(([v, l]) => (
+              <div key={l} className="flex flex-col-reverse gap-1">
+                <dt style={{ fontSize: 16, fontWeight: 600 }}>{l}</dt>
+                <dd className="sm-display sm-tnum m-0" style={{ fontSize: 'clamp(44px, 5vw, 64px)', lineHeight: 0.95 }}>
+                  {v}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <footer className="flex flex-wrap items-center justify-between gap-4 px-5 py-6 md:px-10" style={{ borderTop: '1px solid var(--color-line)', fontSize: 14, color: 'var(--color-text-muted)' }}>
+          <span>Stats Master · Amalies Utviklingsfabrikk · not affiliated with any league</span>
+          <nav aria-label="Legal and Playam">
+            <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://playam.app">A game from Playam</a>
+          </nav>
+        </footer>
+      </div>
     </main>
   )
 }

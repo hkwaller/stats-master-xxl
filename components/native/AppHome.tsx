@@ -6,7 +6,8 @@ import { useRouter } from 'next/navigation'
 import { nanoid } from 'nanoid'
 import { ArrowRight, ChevronRight, Info, Plus, Trophy, Users, WifiOff } from 'lucide-react'
 import { SignInButton, UserButton, useAuth } from '@clerk/nextjs'
-import { PuckMark } from '@/components/arcade/Brand'
+import { Wordmark } from '@/components/ice/game'
+import { RinkBackground } from '@/components/ice/RinkBackground'
 import { AdPrivacyChoices } from './AdPrivacyChoices'
 import { nativeFeedback } from '@/lib/native'
 
@@ -53,10 +54,10 @@ export function AppHome() {
   }
 
   return (
-    <main className="app-home ice-bg relative isolate overflow-x-hidden">
+    <main data-theme="ice" className="app-home sm-has-rink overflow-x-hidden">
       <header className="app-play-header relative z-[2]">
         <Link href="/app" className="app-play-brand" aria-label="Stats Master home">
-          <PuckMark size={25} /><span>STATS MASTER</span>
+          <Wordmark size={28} />
         </Link>
         <div className="app-account">
           {!isLoaded ? <span className="app-account-placeholder" aria-label="Loading account" /> : isSignedIn ? <UserButton appearance={{ elements: { userButtonTrigger: { minWidth: 44, minHeight: 44, justifyContent: 'center' } } }} /> : (
@@ -123,6 +124,7 @@ export function AppHome() {
           </form>
         </div>
       </dialog>
+      <RinkBackground fixed orient="v" />
     </main>
   )
 }

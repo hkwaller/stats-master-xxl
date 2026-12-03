@@ -2,21 +2,20 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { AnimatePresence } from 'framer-motion'
 import { nanoid } from 'nanoid'
 import { QRCodeSVG } from 'qrcode.react'
 import { useStorage } from '@/lib/party/client'
 import { useAssignBoss, useJoinGame, useStartGame } from '@/lib/party/mutations'
 import { getOrCreateGuest } from '@/lib/guest'
-import { Check, Copy, Settings } from 'lucide-react'
-import { Button, Modal, MonoLabel } from '@/components/design-system'
+import { Check, Copy, Play, Settings } from 'lucide-react'
 import { Jersey } from '@/components/game/Jersey'
 import { jerseyFor } from '@/lib/jersey'
-import { PuckMark } from '@/components/arcade'
+import { CaptainBadge, PlayerChip, RoomCode, TvStage, Wordmark } from '@/components/ice/game'
+import { IceModal } from '@/components/ice/Modal'
+import { RinkBackground } from '@/components/ice/RinkBackground'
+import { captainOf, settingsChips } from '@/lib/room-view'
+import { useMediaQuery } from '@/hooks/useMediaQuery'
 import type { CareerQuestion, H2HPair, HLPair, Player, Question } from '@/types/game'
-
-const INK = '#14213d'
-const DEAD = '#8ea3c2'
 
 interface LobbyPageProps {
   params: Promise<{ roomId: string }>
@@ -29,7 +28,7 @@ export default function LobbyPage({ params }: LobbyPageProps) {
   const [connectUrl, setConnectUrl] = useState('')
   const [copied, setCopied] = useState(false)
   const [starting, setStarting] = useState(false)
-  const [showBossModal, setShowBossModal] = useState(false)
+  const [bossModal, setBossModal] = useState<null | 'change' | 'start'>(null)
   const [pendingBossId, setPendingBossId] = useState('')
 
   const game = useStorage((root) => root.game)
@@ -91,7 +90,7 @@ export default function LobbyPage({ params }: LobbyPageProps) {
     const playerList = (game?.players ?? []) as { id: string; name: string }[]
     if (!hostPlays && !hasBoss) {
       setPendingBossId(playerList[0]?.id ?? '')
-      setShowBossModal(true)
+      setBossModal('start')
       return
     }
     return doStartGame()
@@ -191,340 +190,259 @@ export default function LobbyPage({ params }: LobbyPageProps) {
   const players = (game?.players ?? []) as Player[]
   const isHost = game?.hostId === myId
   const canStart = players.length >= 1
-  const maxPlayers = 8
-  const modeName =
-    {
-      classic: 'Classic',
-      career: 'Career',
-      h2h: 'Head-to-Head',
-      'higher-lower': 'Higher or Lower',
-    }[game?.gameMode ?? 'classic'] ?? 'Classic'
-  const configTiers = (game?.difficultyTiers as string[] | undefined) ?? []
-  const configSummary = [
-    modeName.toUpperCase(),
-    `${game?.questionCount ?? 10} ${game?.gameMode === 'classic' || !game?.gameMode ? 'CARDS' : 'ROUNDS'}`,
-    configTiers.length ? configTiers.map((t) => t.toUpperCase()).join(' + ') : null,
-  ]
-    .filter(Boolean)
-    .join(' · ')
+  const captain = captainOf(game)
+  const chips = settingsChips(game)
+  const wide = useMediaQuery('(min-width: 1024px) and (min-height: 560px)')
+  const joinHost = connectUrl.replace(/^https?:\/\//, '').replace(/\/[^/]+\/connect$/, '')
+  const spectating = game?.hostPlays === false
 
-  const openSeats = Math.max(0, maxPlayers - players.length)
+  function openChange() {
+    setPendingBossId(game?.bossId || players[0]?.id || '')
+    setBossModal('change')
+  }
 
-  const hooks = Array.from({ length: maxPlayers }, (_, i) => players[i] ?? null)
+  const startButton = isHost && (
+    <button type="button" className={`sm-btn sm-btn--primary ${wide ? 'sm-btn--lg' : 'sm-btn--block'}`} disabled={!canStart || starting} onClick={handleStartGame}>
+      {starting ? 'Dropping' : 'Drop the puck'}
+      <Play size={wide ? 26 : 22} fill="currentColor" strokeWidth={0} aria-hidden />
+    </button>
+  )
 
-  return (
-    <main className="ice-bg relative flex min-h-screen flex-col overflow-x-hidden">
-      {/* ── Header ── */}
-      <header className="relative z-20 flex flex-wrap items-center gap-2.5 px-5 pt-5 md:px-10">
-        <div className="mr-auto flex items-center gap-2.5">
-          <PuckMark size={30} />
-          <span className="font-display" style={{ fontSize: 28, lineHeight: 1, letterSpacing: '0.02em' }}>
-            STATS MASTER
-          </span>
-        </div>
-        <span
-          className="font-mono"
-          style={{
-            background: '#fff',
-            border: `2px solid ${INK}`,
-            borderRadius: 999,
-            padding: '6px 14px',
-            fontSize: 13,
-            fontWeight: 700,
+  const copyButton = (
+    <button type="button" className="sm-btn sm-btn--secondary" onClick={handleCopy} style={{ alignSelf: 'flex-start' }}>
+      {copied ? <Check size={20} strokeWidth={2.6} aria-hidden /> : <Copy size={20} strokeWidth={2} aria-hidden />}
+      {copied ? 'Copied' : 'Copy join link'}
+    </button>
+  )
+
+  const captainPatch = (
+    <div className="flex items-center gap-3.5" style={{ padding: '10px 12px 10px 10px', borderRadius: 14, background: 'var(--color-panel)' }}>
+      {captain ? <CaptainBadge size="lg" /> : <span className="sm-captain sm-captain--lg" aria-hidden="true" style={{ background: 'transparent', border: '2px dashed var(--color-line-strong)', color: 'var(--color-text-faint)' }}>C</span>}
+      <div style={{ fontSize: wide ? 20 : 16 }}>
+        <span style={{ color: 'var(--color-text-muted)' }}>Captain</span>{' '}
+        <span style={{ fontWeight: 700 }}>
+          {captain ? `${captain.name} #${jerseyFor(captain).number}` : spectating ? 'not picked' : 'this screen'}
+        </span>
+      </div>
+      {isHost && players.length > 0 && (
+        <button type="button" className="sm-btn sm-btn--secondary" style={{ height: 44, fontSize: 16 }} onClick={openChange}>
+          Change
+        </button>
+      )}
+    </div>
+  )
+
+  const settingsRow = (
+    <ul className="m-0 flex flex-1 list-none flex-wrap gap-2.5 p-0" aria-label="Settings">
+      {chips.map((c, i) => (
+        <li key={c} style={{ padding: '10px 16px', borderRadius: 999, background: 'var(--color-panel)', fontSize: wide ? 19 : 14, fontWeight: 600, color: i === 0 ? 'var(--color-text)' : 'var(--color-text-2)' }}>
+          {c}
+        </li>
+      ))}
+    </ul>
+  )
+
+  const modal = (
+    <IceModal open={bossModal !== null} onClose={() => setBossModal(null)} label="Pick a captain">
+      <div className="flex flex-col gap-2">
+        <span className="sm-label">{bossModal === 'start' ? 'This screen only shows the game' : 'Who runs the game'}</span>
+        <h2 className="sm-display m-0" style={{ fontSize: 40 }}>
+          Pick a captain
+        </h2>
+        <p className="m-0" style={{ fontSize: 15, lineHeight: 1.5, color: 'var(--color-text-2)' }}>
+          The captain wears the C and can pause, skip, reveal and move the game on from their phone.
+        </p>
+      </div>
+      <div role="radiogroup" aria-label="Captain" className="flex flex-col gap-2">
+        {players.map((player) => {
+          const picked = pendingBossId === player.id
+          return (
+            <button
+              key={player.id}
+              type="button"
+              role="radio"
+              aria-checked={picked}
+              onClick={() => setPendingBossId(player.id)}
+              className="flex items-center gap-3 text-left"
+              style={{
+                minHeight: 60,
+                padding: '6px 14px 6px 8px',
+                borderRadius: 14,
+                border: `2px solid ${picked ? 'var(--color-text)' : 'var(--color-line)'}`,
+                background: 'transparent',
+                color: 'var(--color-text)',
+                cursor: 'pointer',
+              }}
+            >
+              <Jersey jersey={jerseyFor(player)} size={44} decorative />
+              <span className="flex-1 truncate" style={{ fontSize: 18, fontWeight: 700 }}>
+                {player.name}
+              </span>
+              {picked && <CaptainBadge size="sm" />}
+            </button>
+          )
+        })}
+      </div>
+      <div className="flex flex-wrap gap-2.5">
+        {bossModal === 'change' && game?.bossId && (
+          <button
+            type="button"
+            className="sm-btn sm-btn--secondary"
+            onClick={() => {
+              handleAssignBoss(null)
+              setBossModal(null)
+            }}
+          >
+            {spectating ? 'Clear captain' : 'Give it back to me'}
+          </button>
+        )}
+        <span className="flex-1" />
+        <button type="button" className="sm-btn sm-btn--secondary" onClick={() => setBossModal(null)}>
+          Cancel
+        </button>
+        <button
+          type="button"
+          className="sm-btn sm-btn--primary"
+          disabled={!pendingBossId || starting}
+          onClick={() => {
+            if (!pendingBossId) return
+            handleAssignBoss(pendingBossId)
+            const start = bossModal === 'start'
+            setBossModal(null)
+            if (start) doStartGame()
           }}
         >
-          {configSummary}
-        </span>
+          {bossModal === 'start' ? 'Drop the puck' : 'Make captain'}
+        </button>
+      </div>
+    </IceModal>
+  )
+
+  if (wide === null) return <main data-theme="arena" className="min-h-dvh" />
+
+  if (!wide) {
+    return (
+      <main data-theme="ice" className="sm-has-rink min-h-dvh">
+        <div className="sm-phone">
+          <header className="flex items-center justify-between">
+            <Wordmark size={26} />
+            <span className="sm-label" style={{ letterSpacing: 1 }}>
+              Lobby
+            </span>
+          </header>
+          <section className="flex flex-col items-start gap-3" aria-label="Join">
+            <span style={{ fontSize: 16, fontWeight: 600, color: 'var(--color-text-2)' }}>Room code</span>
+            {roomId && <RoomCode code={roomId} size="sm" />}
+            <span style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>
+              Open {joinHost || 'the join page'} and type the six letters.
+            </span>
+            {copyButton}
+          </section>
+          {captainPatch}
+          <section className="flex flex-col gap-2.5" aria-label="On the bench">
+            <div className="flex items-baseline justify-between">
+              <h1 className="phone-title m-0 uppercase">On the bench</h1>
+              <span style={{ fontSize: 15, color: 'var(--color-text-muted)' }}>
+                <b style={{ color: 'var(--color-text)' }}>{players.length}</b> {players.length === 1 ? 'player' : 'players'}
+              </span>
+            </div>
+            {players.map((p) => (
+              <PlayerChip key={p.id} name={p.id === myId ? `${p.name} · you` : p.name} jersey={jerseyFor(p)} online={p.isConnected !== false} captain={captain?.id === p.id} compact />
+            ))}
+          </section>
+          <section className="flex flex-col gap-2" aria-label="Settings">
+            <span className="sm-label">The game</span>
+            {settingsRow}
+          </section>
+          <div className="mt-auto flex flex-col gap-2.5">
+            {isHost ? (
+              <>
+                <button type="button" className="sm-btn sm-btn--secondary sm-btn--block" onClick={() => router.push(`/${roomId}/setup`)}>
+                  <Settings size={18} strokeWidth={2} aria-hidden /> Edit settings
+                </button>
+                {startButton}
+              </>
+            ) : (
+              <p className="m-0 flex items-center justify-center gap-3" role="status" style={{ minHeight: 60, fontSize: 16, color: 'var(--color-text-2)' }}>
+                <span className="sm-dots-wait" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                Waiting for the captain to drop the puck
+              </p>
+            )}
+          </div>
+        </div>
+        <RinkBackground fixed orient="v" />
+        {modal}
+      </main>
+    )
+  }
+
+  const many = players.length > 12
+
+  return (
+    <TvStage>
+      <header className="flex h-[104px] shrink-0 items-center justify-between px-16">
+        <Wordmark size={44} />
+        {captainPatch}
       </header>
 
-      <div className="relative z-[2] mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-5 pt-6 pb-[132px] md:px-10">
-        {/* ── Title ── */}
-        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-          <h1 className="font-display m-0" style={{ fontSize: 'clamp(40px,7vw,64px)', lineHeight: 1, textTransform: 'uppercase' }}>
-            The locker room
-          </h1>
-          <span style={{ fontSize: 18, fontWeight: 500, color: 'var(--color-ink-2)' }}>
-            {players.length} of {maxPlayers} hooks taken. Pick a sweater on your phone to join.
-          </span>
-        </div>
-
-        {/* ── The hooks ── */}
-        <section aria-label="Players" className="relative pt-[18px]">
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 top-2.5"
-            style={{ height: 10, borderRadius: 5, background: INK }}
-          />
-          <ol className="m-0 grid list-none grid-cols-4 gap-x-4 gap-y-6 p-0 lg:grid-cols-8">
-            {hooks.map((player, i) => (
-              <li key={player?.id ?? `open-${i}`} className="relative flex flex-col items-center">
-                <svg aria-hidden="true" width="20" height="22" viewBox="0 0 20 22">
-                  <path
-                    d="M10 0 V12 Q10 19 4 17"
-                    fill="none"
-                    stroke={player ? INK : DEAD}
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                {player ? (
-                  <>
-                    <Jersey
-                      jersey={jerseyFor(player)}
-                      name={player.name}
-                      size={130}
-                      className="h-auto w-full max-w-[130px]"
-                    />
-                    {player.isHost && (
-                      <span
-                        className="captain-patch absolute"
-                        title="Host · Captain"
-                        aria-label="Host"
-                        style={{ top: 30, right: 0 }}
-                      >
-                        C
-                      </span>
-                    )}
-                    <span className="font-display mt-1.5 max-w-full truncate" style={{ fontSize: 20, textTransform: 'uppercase' }}>
-                      {player.name}
-                    </span>
-                    <div className="flex flex-wrap items-center justify-center gap-1.5">
-                      {player.isBoss && (
-                        <span
-                          className="font-mono"
-                          style={{
-                            fontSize: 11,
-                            fontWeight: 700,
-                            color: '#fff',
-                            background: 'var(--color-cobalt)',
-                            borderRadius: 999,
-                            padding: '2px 8px',
-                          }}
-                        >
-                          BOSS
-                        </span>
-                      )}
-                      {player.id === myId && <MonoLabel size={11}>You</MonoLabel>}
-                    </div>
-                    {isHost && (
-                      <button
-                        type="button"
-                        onClick={() => handleAssignBoss(player.isBoss ? null : player.id)}
-                        className="font-mono mt-0.5 min-h-[36px]"
-                        style={{
-                          border: 'none',
-                          background: 'transparent',
-                          fontSize: 11,
-                          fontWeight: 700,
-                          textTransform: 'uppercase',
-                          color: 'var(--color-ink-2)',
-                          textDecoration: 'underline',
-                          textUnderlineOffset: 3,
-                          cursor: 'pointer',
-                        }}
-                      >
-                        {player.isBoss ? 'Clear boss' : 'Make boss'}
-                      </button>
-                    )}
-                  </>
-                ) : (
-                  <>
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 120 128"
-                      className="h-auto w-full max-w-[130px]"
-                    >
-                      <path
-                        d="M44 6 L12 16 L1 88 L21 93 L31 48 L31 123 L89 123 L89 48 L99 93 L119 88 L108 16 L76 6 Q60 13 44 6 Z"
-                        fill="none"
-                        stroke={DEAD}
-                        strokeWidth="2.5"
-                        strokeDasharray="6 5"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    <MonoLabel size={12}>Open hook</MonoLabel>
-                  </>
-                )}
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <div className="grid items-stretch gap-5 lg:grid-cols-[1.4fr_1fr]">
-          {/* ── Join ── */}
-          <div className="on-ice flex flex-wrap items-center gap-5 p-5">
+      <div className="flex min-h-0 flex-1 px-16 pt-6">
+        <div className="flex w-[1000px] shrink-0 flex-col gap-10 pt-6">
+          <div style={{ fontSize: 30, fontWeight: 600, color: 'var(--color-text-2)' }}>Grab your phone and join</div>
+          {roomId && <RoomCode code={roomId} />}
+          <div className="flex items-center gap-10">
             {connectUrl && (
-              <div className="shrink-0 rounded-[10px] bg-white p-2" style={{ border: '2px solid var(--color-ice-2)' }}>
-                <QRCodeSVG value={connectUrl} size={116} bgColor="#ffffff" fgColor="#14213d" level="M" />
+              <div className="shrink-0" style={{ width: 264, height: 264, padding: 16, boxSizing: 'border-box', background: '#ffffff', borderRadius: 16 }} role="img" aria-label="QR code that opens the join page">
+                <QRCodeSVG value={connectUrl} size={232} bgColor="#ffffff" fgColor="#0a1622" level="M" />
               </div>
             )}
-            <div className="flex min-w-0 flex-1 flex-col gap-2">
-              <MonoLabel size={12}>Scan or go to {connectUrl.replace(/^https?:\/\//, '').replace(/\/[^/]+\/connect$/, '')}</MonoLabel>
-              <span
-                className="font-display tabular-nums"
-                style={{ fontSize: 'clamp(52px,8vw,78px)', lineHeight: 0.95, letterSpacing: '0.06em' }}
-              >
-                {roomId || '-'}
-              </span>
-              <div>
-                <Button variant="ghost" size="sm" onClick={handleCopy}>
-                  {copied ? <Check size={15} strokeWidth={2.6} /> : <Copy size={15} strokeWidth={2.4} />}
-                  {copied ? 'Copied' : 'Copy link'}
-                </Button>
-              </div>
+            <div className="flex flex-col gap-5">
+              <p className="m-0" style={{ fontSize: 26, lineHeight: 1.45, color: 'var(--color-text-2)', maxWidth: 560 }}>
+                Scan the code, or open <span style={{ color: 'var(--color-text)', fontWeight: 700 }}>{joinHost}</span> and type the six letters.
+              </p>
+              {copyButton}
             </div>
-          </div>
-
-          {/* ── Settings ── */}
-          <div className="on-ice flex flex-col gap-2.5 p-5">
-            <MonoLabel size={12}>The game</MonoLabel>
-            {[
-              { key: 'Mode', value: modeName },
-              { key: game?.gameMode === 'classic' ? 'Cards' : 'Rounds', value: String(game?.questionCount ?? 10) },
-              {
-                key: 'Difficulty',
-                value: configTiers.length
-                  ? configTiers.map((t) => t[0].toUpperCase() + t.slice(1)).join(' + ')
-                  : '-',
-              },
-              {
-                key: 'Answers',
-                value: game?.gameMode === 'career' ? 'Buzz in and type' : game?.answerMode === 'freetext' ? 'Type it' : 'Multiple choice',
-              },
-              {
-                key: 'Reveal',
-                value: game?.gameMode === 'career' ? 'First season first · Every 3 seconds' : game?.revealMode === 'timed' ? 'Stat by stat' : 'All at once',
-              },
-              ...(game?.gameMode === 'career' ? [{
-                key: 'Season years',
-                value: game.careerShowYears === false ? 'Hidden' : 'Shown',
-              }] : []),
-            ].map((row) => (
-              <div
-                key={row.key}
-                className="flex items-baseline justify-between gap-3 pb-2"
-                style={{ borderBottom: '2px solid var(--color-ice-2)' }}
-              >
-                <MonoLabel size={11}>{row.key}</MonoLabel>
-                <span className="font-display" style={{ fontSize: 20, textTransform: 'uppercase' }}>
-                  {row.value}
-                </span>
-              </div>
-            ))}
           </div>
         </div>
-      </div>
 
-      {/* ── Deal bar ── */}
-      <div
-        className="fixed inset-x-0 bottom-0 z-40 flex flex-wrap items-center gap-4 px-5 py-4 md:px-10"
-        style={{ background: '#fff', borderTop: `3px solid ${INK}` }}
-      >
-        <span style={{ fontSize: 15, fontWeight: 500, color: 'var(--color-ink-2)' }}>
-          {isHost ? 'Everyone dressed? Phones are the sticks.' : 'Waiting for the host to deal'}
-        </span>
-
-        {isHost && (
-          <div className="flex w-full items-center gap-2.5 sm:ml-auto sm:w-auto">
-            <Button variant="ghost" size="sm" onClick={() => router.push(`/${roomId}/setup`)}>
-              <Settings size={15} strokeWidth={2.4} />
-              Setup
-            </Button>
-            <Button
-              variant="primary"
-              size="lg"
-              disabled={!canStart || starting}
-              onClick={handleStartGame}
-              className="flex-1 sm:flex-none"
-            >
-              {starting ? 'Dealing…' : 'Deal cards'}
-            </Button>
+        <section className="flex min-w-0 flex-1 flex-col gap-5 pt-6 pl-20" aria-label="On the bench">
+          <div className="flex items-baseline justify-between">
+            <h1 className="tv-heading m-0 uppercase">On the bench</h1>
+            <span style={{ fontSize: 22, color: 'var(--color-text-muted)' }}>
+              <b style={{ color: 'var(--color-text)' }}>{players.length}</b> {players.length === 1 ? 'player' : 'players'}
+            </span>
           </div>
-        )}
+          {players.length === 0 ? (
+            <p className="m-0" style={{ padding: 24, borderRadius: 14, border: '2px dashed var(--color-line-strong)', fontSize: 22, color: 'var(--color-text-muted)' }}>
+              Nobody on the bench yet.
+            </p>
+          ) : (
+            <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${many ? 3 : 2}, minmax(0, 1fr))` }}>
+              {players.map((p) => (
+                <PlayerChip key={p.id} name={p.name} jersey={jerseyFor(p)} online={p.isConnected !== false} captain={captain?.id === p.id} compact={many} />
+              ))}
+            </div>
+          )}
+        </section>
       </div>
 
-      {/* ── Boss selection ── */}
-      <AnimatePresence>
-        {showBossModal && (
-          <Modal open onClose={() => setShowBossModal(false)}>
-            <div className="flex flex-col gap-5">
-              <div className="flex flex-col gap-2">
-                <MonoLabel size={9}>Spectator mode</MonoLabel>
-                <h2
-                  className="font-display m-0"
-                  style={{
-                    fontWeight: 800,
-                    fontSize: 38,
-                    lineHeight: 1,
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  Assign a boss
-                </h2>
-                <p className="m-0" style={{ fontSize: 13.5, lineHeight: 1.6, color: '#4a5a78' }}>
-                  This screen is only showing the board, so someone on a phone has to reveal answers
-                  and advance rounds.
-                </p>
-              </div>
-
-              <div className="flex flex-col">
-                {players.map((player) => {
-                  const picked = pendingBossId === player.id
-                  return (
-                    <button
-                      key={player.id}
-                      type="button"
-                      onClick={() => setPendingBossId(player.id)}
-                      aria-pressed={picked}
-                      className="flex items-center gap-3 px-3 py-2 text-left"
-                      style={{
-                        border: picked ? `3px solid ${INK}` : '2px solid var(--color-ice-2)',
-                        borderRadius: 14,
-                        marginBottom: 6,
-                        background: picked ? 'var(--color-ice-1)' : '#fff',
-                        cursor: 'pointer',
-                      }}
-                    >
-                      <Jersey jersey={jerseyFor(player)} size={36} decorative />
-                      <span
-                        className="font-display flex-1 truncate"
-                        style={{
-                          fontWeight: 700,
-                          fontSize: 20,
-                          textTransform: 'uppercase',
-                          color: INK,
-                        }}
-                      >
-                        {player.name}
-                      </span>
-                      {picked && <Check size={18} strokeWidth={3} color="var(--color-cobalt)" />}
-                    </button>
-                  )
-                })}
-              </div>
-
-              <div className="grid grid-cols-2 gap-2.5">
-                <Button variant="ghost" onClick={() => setShowBossModal(false)}>
-                  Cancel
-                </Button>
-                <Button
-                  variant="primary"
-                  disabled={!pendingBossId || starting}
-                  onClick={() => {
-                    if (!pendingBossId) return
-                    handleAssignBoss(pendingBossId)
-                    setShowBossModal(false)
-                    doStartGame()
-                  }}
-                >
-                  {starting ? 'Starting…' : 'Assign & start'}
-                </Button>
-              </div>
-            </div>
-          </Modal>
+      <footer className="mt-8 flex h-32 shrink-0 items-center gap-6 px-16" style={{ background: 'var(--color-sunk)', borderTop: 'var(--border-redline) solid var(--color-rink-red-strong)' }}>
+        {settingsRow}
+        {isHost ? (
+          <>
+            <button type="button" className="sm-btn sm-btn--secondary" style={{ height: 64, fontSize: 20, padding: '0 24px' }} onClick={() => router.push(`/${roomId}/setup`)}>
+              Edit settings
+            </button>
+            {startButton}
+          </>
+        ) : (
+          <span style={{ fontSize: 20, color: 'var(--color-text-muted)' }}>Waiting for the captain</span>
         )}
-      </AnimatePresence>
-    </main>
+      </footer>
+      {modal}
+    </TvStage>
   )
 }

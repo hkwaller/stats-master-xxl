@@ -1,8 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 const ClassicPractice = lazy(() => import('../../components/native/ClassicPractice').then(module => ({ default: module.ClassicPractice })))
-import { Button } from '../../components/design-system'
-import { PuckMark } from '../../components/arcade/Brand'
+import { Wordmark } from '../../components/ice/game'
 import { hasNativePlugin } from '../../lib/native'
 import identity from '../../native.config.json'
 import './fonts/fonts.css'
@@ -49,14 +48,14 @@ function OfflineApp() {
     return () => { active = false; cleanup?.(); window.removeEventListener('online', online); document.removeEventListener('visibilitychange', visible) }
   }, [])
 
-  return <main className="min-h-dvh">
-    <header className="app-home-header"><span className="flex items-center gap-3"><PuckMark /><span className="font-display text-2xl">STATS MASTER</span></span></header>
+  return <main data-theme="ice" className="min-h-dvh">
+    <header className="app-home-header"><Wordmark size={28} /></header>
     <div className="app-home-content mx-auto max-w-xl">{playing ? <Suspense fallback={<p role="status">Getting the ice ready…</p>}><ClassicPractice onExit={() => { playingRef.current = false; setPlaying(false) }} /></Suspense> : <>
-      <h1 className="font-display text-6xl leading-none font-extrabold uppercase">Off the grid.<br />Still on the ice.</h1>
-      <p className="mt-5 mb-7 text-ink-2" role="status">{status}</p>
-      <Button className="w-full" onClick={() => { playingRef.current = true; setPlaying(true) }}>Play Classic practice</Button>
-      <Button className="mt-4 w-full" variant="secondary" disabled={busy} onClick={() => { void retry() }}>{busy ? 'Checking…' : 'Retry online game'}</Button>
-      <p className="mt-8 text-sm text-ink-2">Practice runs entirely on this device. It does not submit daily scores or connect to multiplayer rooms.</p>
+      <h1 className="sm-display m-0" style={{ fontSize: 60, lineHeight: 0.9 }}>Off the grid.<br />Still on the ice.</h1>
+      <p className="mt-5 mb-7" style={{ color: 'var(--color-text-2)' }} role="status">{status}</p>
+      <button type="button" className="sm-btn sm-btn--primary sm-btn--block" onClick={() => { playingRef.current = true; setPlaying(true) }}>Play Classic practice</button>
+      <button type="button" className="sm-btn sm-btn--secondary sm-btn--block mt-4" disabled={busy} onClick={() => { void retry() }}>{busy ? 'Checking' : 'Try the online game again'}</button>
+      <p className="mt-8 text-sm" style={{ color: 'var(--color-text-muted)' }}>Practice runs entirely on this device. It does not submit daily scores or connect to multiplayer rooms.</p>
     </>}</div>
   </main>
 }

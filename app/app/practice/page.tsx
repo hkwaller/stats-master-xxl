@@ -1,7 +1,12 @@
 'use client'
 import { useRouter } from 'next/navigation'
 import { ClassicPractice } from '@/components/native/ClassicPractice'
+import { SoloShell } from '@/components/ice/solo'
 export default function PracticePage() {
   const router = useRouter()
-  return <main className="app-practice-page min-h-dvh"><ClassicPractice onExit={() => router.push('/app')} /></main>
+  return (
+    <SoloShell>
+      <ClassicPractice onExit={() => router.push('/app')} />
+    </SoloShell>
+  )
 }

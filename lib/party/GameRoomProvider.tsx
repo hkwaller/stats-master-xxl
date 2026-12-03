@@ -124,18 +124,35 @@ export function GameRoomProvider({
       {room.game ? (
         <>
           {status !== 'connected' && (
-            <div role="status" className="fixed top-0 z-50 w-full bg-white p-2 text-center text-sm">
-              Reconnecting to the room…
+            <div
+              role="status"
+              className="fixed inset-x-0 top-0 z-50 flex items-center justify-center gap-3 p-2.5 text-center"
+              style={{ background: 'var(--color-blue-tint)', color: 'var(--color-on-tint)', fontFamily: 'var(--font-body)', fontSize: 14, fontWeight: 600 }}
+            >
+              <span className="sm-dots-wait" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+              Back on the ice · your seat is kept
             </div>
           )}
           {children}
         </>
       ) : (
-        <div className="ice-bg flex min-h-screen items-center justify-center">
-          <p role="status" className="relative z-[2] font-mono text-sm">
-            {status === 'disconnected'
-              ? 'Room service unavailable. Please try again.'
-              : 'Taking the ice…'}
+        <div data-theme="ice" className="flex min-h-dvh flex-col items-center justify-center gap-4 px-8 text-center">
+          {status !== 'disconnected' && (
+            <span className="sm-dots-wait" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+          )}
+          <p role="status" className="sm-display m-0" style={{ fontSize: 40 }}>
+            {status === 'disconnected' ? 'Room unavailable' : 'Back on the ice'}
+          </p>
+          <p className="m-0" style={{ fontSize: 16, lineHeight: 1.5, color: 'var(--color-text-muted)', maxWidth: 300 }}>
+            {status === 'disconnected' ? 'The room service is not answering. Try again in a moment.' : 'Finding the room. Your seat is kept.'}
           </p>
         </div>
       )}

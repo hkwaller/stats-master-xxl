@@ -23,51 +23,49 @@ function load(file, mocks = {}) {
   return module.exports
 }
 
-const designSystem = { MonoLabel: ({ children }) => React.createElement('span', null, children) }
 const seasons = [
-  { playerId: 1, seasonId: 20052006, season: '2005-06', gamesPlayed: 81, goals: 39, assists: 63, points: 102, penaltyMinutes: 110 },
-  { playerId: 1, seasonId: 20062007, season: '2006-07', gamesPlayed: 79, goals: 36, assists: 84, points: 120, penaltyMinutes: 60 },
-  { playerId: 1, seasonId: 20072008, season: '2007-08', gamesPlayed: 53, goals: 24, assists: 48, points: 72, penaltyMinutes: 39 },
+  { playerId: 1, seasonId: 20052006, season: '2005-06', era: '2000s', teamAbbrevs: 'PIT', gamesPlayed: 81, goals: 39, assists: 63, points: 102, penaltyMinutes: 110 },
+  { playerId: 1, seasonId: 20062007, season: '2006-07', era: '2000s', teamAbbrevs: 'PIT', gamesPlayed: 79, goals: 36, assists: 84, points: 120, penaltyMinutes: 60 },
+  { playerId: 1, seasonId: 20072008, season: '2007-08', era: '2000s', teamAbbrevs: 'PIT', gamesPlayed: 53, goals: 24, assists: 48, points: 72, penaltyMinutes: 39 },
 ]
 
-test('hidden years render chronological season numbers on compact and TV views; default/reveal shows dates', () => {
-  const { CareerRevealCard } = load('components/game/CareerRevealCard.tsx', {
-    react: { ...React, useLayoutEffect: () => {}, useRef: () => ({ current: null }) },
-    '@/components/design-system': designSystem,
-  })
-  for (const size of ['compact', 'tv']) {
-    const hidden = renderToStaticMarkup(React.createElement(CareerRevealCard, { size, seasons, revealedCount: 2, showYears: false }))
+test('hidden years render chronological season numbers on phone and TV tables; default/reveal shows dates', () => {
+  const { CareerTable } = load('components/ice/career.tsx')
+  for (const size of ['phone', 'tv']) {
+    const hidden = renderToStaticMarkup(React.createElement(CareerTable, { size, seasons, shown: 2, showYears: false, showTeam: false }))
     assert.match(hidden, /Season 1/)
     assert.match(hidden, /Season 2/)
     assert.ok(!hidden.includes('Season 3'))
     assert.ok(!/2005|2006|2007|2008/.test(hidden), 'hidden years must not leak into visible or accessible markup')
     assert.ok(hidden.indexOf('102') < hidden.indexOf('120'), 'stats remain chronological')
-    for (const showYears of [undefined, true]) {
-      const visible = renderToStaticMarkup(React.createElement(CareerRevealCard, { size, seasons, revealedCount: 3, showYears }))
-      for (const season of seasons) assert.ok(visible.includes(season.season))
-      assert.ok(!visible.includes('Season 1'))
-    }
+    const visible = renderToStaticMarkup(React.createElement(CareerTable, { size, seasons, shown: 3, showYears: true, showTeam: false }))
+    for (const season of seasons) assert.ok(visible.includes(season.season.replace('-', '–')))
+    assert.ok(!visible.includes('Season 1'))
   }
 })
 
-test('Era visibility, available hint counts and revealed values stay consistent', () => {
-  const { HintPanel } = load('components/game/HintPanel.tsx', { '@/components/design-system': designSystem })
-  const { SideRail } = load('components/game/SideRail.tsx', { '@/components/design-system': designSystem })
-  const props = { question: { era: '2000s', teamNames: 'Pittsburgh Penguins', positionCode: 'C' }, usedHints: ['era', 'team'], hintsEnabled: true, onRequestHint: () => {} }
-  const hidden = renderToStaticMarkup(React.createElement(HintPanel, { ...props, showEraHint: false }))
-  assert.ok(!hidden.includes('Era') && !hidden.includes('2000s'))
-  assert.match(hidden, /1 of 2 revealed/)
-  assert.match(hidden, /Pittsburgh Penguins/)
-  assert.match(hidden, /Position/)
-  const shared = renderToStaticMarkup(React.createElement(SideRail, { ...props, showEraHint: false, answeredCount: 0, totalPlayers: 2 }))
-  assert.ok(!shared.includes('Era') && !shared.includes('2000s'))
-  assert.match(shared, /Pittsburgh Penguins/)
-  for (const showEraHint of [undefined, true]) {
-    const available = renderToStaticMarkup(React.createElement(HintPanel, { ...props, showEraHint }))
-    assert.match(available, /2000s/)
-    assert.match(available, /2 of 3 revealed/)
-  }
-  assert.equal(renderToStaticMarkup(React.createElement(HintPanel, { ...props, hintsEnabled: false })), '')
+test('Era visibility, hint buttons and revealed values stay consistent on the phone and the shared screen', () => {
+  const { PhoneHints } = load('components/ice/phone.tsx')
+  const { TvCareer } = load('components/ice/tv-modes.tsx')
+  const all = [
+    { type: 'team', label: 'Team', value: 'In the table' },
+    { type: 'position', label: 'Position', value: 'Centre' },
+    { type: 'era', label: 'Era', value: '2000s' },
+  ]
+  const phone = renderToStaticMarkup(React.createElement(PhoneHints, { hints: all, used: ['era', 'team'], onUse: () => {} }))
+  assert.match(phone, /In the table/)
+  assert.match(phone, /2000s/)
+  assert.match(phone, /Position hint/, 'unused hints stay as buttons')
+  const question = { playerId: 1, firstName: 'Sidney', lastName: 'Crosby', positionCode: 'C', season: '2005-06' }
+  const tv = (careerShowYears, hintsEnabled = true) => renderToStaticMarkup(React.createElement(TvCareer, {
+    game: { revealedSeasonCount: 2, hintsUsed: ['era', 'team'], careerShowYears, hintsEnabled, answeredAt: {} },
+    players: [], seasons, question, revealing: false, penalties: {}, history: [], nextButton: null,
+  }))
+  const shown = tv(true)
+  assert.ok(!shown.includes('2000s') && !/>Era</.test(shown), 'Era hint is omitted while years are shown')
+  assert.match(shown, /In the table/)
+  assert.match(tv(false), /2000s/)
+  assert.ok(!/In the table/.test(tv(true, false)), 'no hint slots with hints off')
 })
 
 function room(overrides = {}) {

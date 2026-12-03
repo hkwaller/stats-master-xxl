@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Check, ChevronLeft, X } from 'lucide-react'
+import { ChevronLeft } from 'lucide-react'
 import type { HintType, Question } from '@/types/game'
 import { SCORE_SPEED_MAX, SCORE_SPEED_WINDOW_MS } from '@/types/game'
 import poolData from '@/native/offline/questions.json'
@@ -9,9 +9,10 @@ import { generateChoices } from '@/lib/data/choices'
 import { calcScore, isCorrectAnswer } from '@/lib/game/classic'
 import { useGameCompletion } from '@/hooks/useGameCompletion'
 import { nativeFeedback } from '@/lib/native'
-import { Button, MonoLabel, ProgressTrack, TierBadge } from '@/components/design-system'
-import { CardBack } from '@/components/cards/CardBack'
-import { AnswerRow, type AnswerState } from '@/components/game/AnswerRow'
+import { StatStrip } from '@/components/ice/game'
+import { ChoiceList, PhoneHints } from '@/components/ice/phone'
+import { TIER_INFO } from '@/components/ice/controls'
+import { ShotTracker, SpeedBar, StreakPill, type ShotState } from '@/components/ice/solo'
 
 const pool = poolData as Question[]
 const ROUND_COUNT = 10
@@ -68,54 +69,8 @@ function goalCall(streak: number) {
   return 'Goal'
 }
 
-/** Ten slots, one per shot. Result is carried by icon and label, never colour alone. */
-function ShotChart({ shots, current }: { shots: Shot[]; current?: number }) {
-  return (
-    <ol className="practice-shots" aria-label="Shot chart">
-      {Array.from({ length: ROUND_COUNT }, (_, i) => {
-        const shot = shots[i]
-        const state = shot ? (shot.goal ? 'goal' : 'miss') : i === current ? 'current' : 'open'
-        const label = shot ? `Shot ${i + 1}: ${shot.goal ? `goal, ${shot.points} points` : 'saved'}` : `Shot ${i + 1}: ${i === current ? 'on now' : 'to come'}`
-        return (
-          <li key={i} data-state={state} aria-label={label} className={state === 'miss' ? 'penalty-hatch' : undefined}>
-            {state === 'goal' && <Check size={14} strokeWidth={2.4} aria-hidden="true" />}
-            {state === 'miss' && <X size={14} strokeWidth={2.4} aria-hidden="true" />}
-          </li>
-        )
-      })}
-    </ol>
-  )
-}
-
-/** Three plates under the board. Each closed plate prints what revealing it costs right now. */
-function Hints({ question, used, counts, locked, onReveal }: { question: Question; used: HintUse[]; counts: HintCounts; locked: boolean; onReveal: (type: HintType) => void }) {
-  const total = hintTotal(used)
-  const freeLeft = HINTS.filter(hint => counts[hint.type] === 0).length
-  return (
-    <div className="practice-hints">
-      <div className="flex items-baseline justify-between">
-        <MonoLabel size={9}>Hints</MonoLabel>
-        <MonoLabel size={9} tracking="0.14em">{total ? `−${total} this shot` : freeLeft ? `${freeLeft} free left this game` : 'Reuse costs more'}</MonoLabel>
-      </div>
-      <div className="practice-hint-grid">
-        {HINTS.map(hint => {
-          const open = used.some(use => use.type === hint.type) || locked
-          const cost = counts[hint.type] * HINT_STEP
-          return open ? (
-            <div key={hint.type} className="practice-hint" data-open="true">
-              <MonoLabel size={9} tracking="0.2em">{hint.label}</MonoLabel>
-              <strong className="reveal-name">{hint.value(question)}</strong>
-            </div>
-          ) : (
-            <button key={hint.type} type="button" className="practice-hint" onClick={() => onReveal(hint.type)} aria-label={`Reveal ${hint.label.toLowerCase()}, ${cost ? `costs ${cost} points` : 'free'}`}>
-              <MonoLabel size={9} tracking="0.2em">{hint.label}</MonoLabel>
-              <span>{cost ? `−${cost}` : 'Free'}</span>
-            </button>
-          )
-        })}
-      </div>
-    </div>
-  )
+function shotStates(shots: Shot[], current?: number): ShotState[] {
+  return Array.from({ length: ROUND_COUNT }, (_, i) => (shots[i] ? (shots[i].goal ? 'goal' : 'miss') : i === current ? 'current' : 'open'))
 }
 
 /** The speed bonus drains in real time, so the clock is the thing you are playing against. */
@@ -128,16 +83,15 @@ function SpeedBonus({ started, stopped }: { started: number; stopped: number | n
   }, [stopped])
   const elapsed = (stopped ?? now) - started
   const fraction = Math.max(0, 1 - elapsed / SCORE_SPEED_WINDOW_MS)
-  const bonus = Math.round(SCORE_SPEED_MAX * fraction)
-  return (
-    <div className="practice-bonus">
-      <div className="flex items-baseline justify-between">
-        <MonoLabel size={9}>Speed bonus</MonoLabel>
-        <span className="font-mono text-xl font-bold tabular-nums" style={{ color: bonus <= 6 ? 'var(--color-alarm)' : undefined }}>+{bonus}</span>
-      </div>
-      <ProgressTrack fraction={fraction} urgent={stopped === null && bonus > 0 && bonus <= 6} height={4} className="mt-2" />
-    </div>
-  )
+  return <SpeedBar bonus={Math.round(SCORE_SPEED_MAX * fraction)} fraction={fraction} />
+}
+
+/** "2 in a row · one more for a hat trick". */
+function streakCall(streak: number) {
+  if (streak === 2) return '2 in a row · one more for a hat trick'
+  if (streak === 3) return 'Hat trick · 3 in a row'
+  if (streak > 3) return `${streak} in a row`
+  return null
 }
 
 /** LED digits roll up to the final score once. Reduced motion lands on the number. */
@@ -238,102 +192,171 @@ export function ClassicPractice({ onExit }: { onExit: () => void }) {
   const streak = streakOf(shots)
   const goals = shots.filter(shot => shot.goal).length
 
+  const label = { fontSize: 14, color: 'var(--color-text-muted)' } as const
+  const pts = (n: number) => (
+    <span className="phone-score sm-tnum" aria-label={`${n} points`}>
+      {n}
+    </span>
+  )
+
   return (
-    <section className="mx-auto w-full max-w-xl">
-      {(!round || finished) && <button className="app-text-action mb-6" onClick={onExit}>Back to home</button>}
+    <section data-theme="ice" className="flex w-full flex-col gap-[18px]" style={{ background: 'transparent' }}>
       {!round ? (
         <>
-          <h1 className="font-display text-5xl leading-none uppercase">Classic practice</h1>
-          <p className="mt-3 mb-7 text-sm text-ink-2">Offline · 10 shots · Local scores only</p>
-          <div className="on-ice practice-intro">
-            <p>Each card is a real NHL season. Four names, one skater. Every correct pick is a goal, and the speed bonus drains while you think. Stuck? Era, team and position hints are free once each per game. After that, every reuse costs 10 more than the last.</p>
-            <ShotChart shots={[]} />
-            {best > 0 && <p className="practice-best-line"><MonoLabel size={9}>Personal best</MonoLabel><span className="font-mono text-2xl font-bold tabular-nums">{best}</span></p>}
-            <Button onClick={start} className="w-full">Drop the puck</Button>
+          <button type="button" className="sm-textbtn self-start" style={{ minHeight: 44, padding: 0, fontSize: 15 }} onClick={onExit}>
+            Back to home
+          </button>
+          <div className="flex flex-col gap-1.5">
+            <h1 className="phone-title m-0 uppercase">Practice</h1>
+            <p className="m-0" style={label}>Offline · 10 shots · Scores stay on this phone</p>
+          </div>
+          <div className="flex flex-col gap-4" style={{ padding: 18, borderRadius: 18, background: 'var(--color-panel)' }}>
+            <p className="m-0" style={{ fontSize: 16, lineHeight: 1.5, color: 'var(--color-text-2)' }}>
+              Each card is a real NHL season. Four names, one skater. A right pick is a goal, and the speed bonus drains while you think. Era, team and position hints are free once each per game. After that, every reuse costs 10 more than the last.
+            </p>
+            <ShotTracker shots={shotStates([])} />
+            {best > 0 && (
+              <p className="m-0 flex items-baseline justify-between" style={label}>
+                Personal best {pts(best)}
+              </p>
+            )}
+            <button type="button" className="sm-btn sm-btn--primary sm-btn--block" onClick={start}>
+              Drop the puck
+            </button>
           </div>
         </>
       ) : finished ? (
-        <div className="practice-final" aria-live="polite">
-          <h1 className="font-display text-5xl leading-none uppercase">Final horn</h1>
-          <div className="practice-final-card mt-6">
-            <div className="flex items-center justify-between">
-              <span className="practice-led-label">Practice · Final</span>
-              <span className="practice-led-label">{goals} / {ROUND_COUNT} goals</span>
-            </div>
-            <p className="practice-final-score tabular-nums"><CountUp value={score} /><span>PTS</span></p>
-            {score > previousBest && previousBest > 0 && <p className="practice-led-call reveal-name">New personal best</p>}
-            {previousBest === 0 && score > 0 && <p className="practice-led-call reveal-name">First mark on the board</p>}
-          </div>
-          <div className="on-ice practice-final-sheet">
-            <ShotChart shots={shots} />
-            <dl className="practice-final-stats">
-              <div><dt>Goals</dt><dd>{goals}</dd></div>
-              <div><dt>Best streak</dt><dd>{bestStreak(shots)}</dd></div>
-              <div><dt>Personal best</dt><dd>{best}</dd></div>
-            </dl>
-            <p className="text-sm text-ink-2">Practice scores stay on this device and out of room and daily leaderboards.</p>
-            <Button onClick={start} className="w-full" autoFocus>Play again</Button>
-          </div>
-        </div>
-      ) : q && <>
-        <div className="practice-bug">
-          <button type="button" className="practice-bug-exit" onClick={onExit} aria-label="Leave practice"><ChevronLeft size={22} strokeWidth={2.4} aria-hidden="true" /></button>
-          <span><MonoLabel size={9} color="rgba(255,255,255,.72)">Shot</MonoLabel><b className="tabular-nums">{index + 1}<small>/{ROUND_COUNT}</small></b></span>
-          <span aria-label={`Streak ${streak}`}><MonoLabel size={9} color="rgba(255,255,255,.72)">Streak</MonoLabel><b className="tabular-nums">{streak}</b></span>
-          <span className="practice-bug-score">
-            <MonoLabel size={9} color="rgba(255,255,255,.72)">Pts</MonoLabel>
-            <b key={score} className="tabular-nums score-change">{score}</b>
-            {answer !== null && last?.goal && <span key={`delta-${index}`} className="score-delta practice-delta" aria-hidden="true">+{last.points}</span>}
-          </span>
-        </div>
-        <ShotChart shots={shots} current={index} />
-
-        <div className="practice-stage" key={`stage-${q.id}`}>
-          <div className="practice-lamp" data-lit={answer !== null && last?.goal} aria-hidden="true" />
-          <CardBack
-            question={q}
-            size="phone"
-            title={answer !== null ? `${q.season.replace('-', '–')} · ${q.teamAbbrevs} · ${q.positionCode}` : 'Season hidden'}
-          />
-        </div>
-
-        <div className="practice-prompt">
-          <h2 className="font-display text-3xl uppercase sm:text-4xl">Name the player</h2>
-          <TierBadge tier={q.difficulty} />
-        </div>
-        <SpeedBonus key={`bonus-${q.id}`} started={round.started} stopped={answeredAt} />
-        <Hints question={q} used={hints} counts={hintCounts} locked={answer !== null} onReveal={reveal} />
-
-        <div className="practice-choices" key={`choices-${q.id}`}>
-          {round.choices.map((choice, i) => {
-            const correct = isCorrectAnswer(choice, q)
-            const state: AnswerState = answer === null ? 'default' : correct ? 'correct' : answer === choice ? 'eliminated' : 'faded'
-            const meta = answer === null ? undefined : correct ? (answer === choice ? 'Your pick · Goal' : 'The skater') : answer === choice ? 'Your pick · Saved' : undefined
-            return (
-              <div key={choice} style={{ animationDelay: `${i * 45}ms` }}>
-                <AnswerRow letter={LETTERS[i]} name={choice} meta={meta} state={state} variant="compact" colorByLetter disabled={answer !== null} onClick={() => guess(choice)} />
+        <div className="flex flex-col gap-4" aria-live="polite">
+          <section className="flex flex-col gap-2 sm-slide-in" style={{ padding: 22, borderRadius: 20, background: 'var(--color-lamp)', color: 'var(--color-on-lamp)' }} aria-label="Final score">
+            <span style={{ fontSize: 14, fontWeight: 800, letterSpacing: 3, textTransform: 'uppercase' }}>Full time · Practice</span>
+            <span className="phone-hero sm-tnum">
+              <CountUp value={score} />
+            </span>
+            <span style={{ fontSize: 17, fontWeight: 700 }}>
+              {goals} of {ROUND_COUNT} goals
+            </span>
+            {score > previousBest && previousBest > 0 && (
+              <span className="self-start sm-name-in" style={{ padding: '6px 12px', borderRadius: 999, background: 'var(--color-on-lamp)', color: 'var(--color-lamp)', fontSize: 15, fontWeight: 800 }}>
+                New personal best
+              </span>
+            )}
+            {previousBest === 0 && score > 0 && (
+              <span className="self-start sm-name-in" style={{ padding: '6px 12px', borderRadius: 999, background: 'var(--color-on-lamp)', color: 'var(--color-lamp)', fontSize: 15, fontWeight: 800 }}>
+                First mark on the board
+              </span>
+            )}
+          </section>
+          <ShotTracker shots={shotStates(shots)} />
+          <dl className="m-0 grid grid-cols-3 gap-2">
+            {[
+              ['Goals', goals],
+              ['Best streak', bestStreak(shots)],
+              ['Personal best', best],
+            ].map(([k, v]) => (
+              <div key={k} className="flex flex-col" style={{ padding: '10px 8px', borderRadius: 14, background: 'var(--color-panel)' }}>
+                <dd className="phone-score sm-tnum m-0">{v}</dd>
+                <dt style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>{k}</dt>
               </div>
-            )
-          })}
+            ))}
+          </dl>
+          <p className="m-0" style={label}>Practice scores stay on this device and out of room and daily leaderboards.</p>
+          <button type="button" className="sm-btn sm-btn--primary sm-btn--block" onClick={start} autoFocus>
+            Play again
+          </button>
+          <button type="button" className="sm-btn sm-btn--secondary sm-btn--block" onClick={onExit}>
+            Back to home
+          </button>
         </div>
+      ) : (
+        q && (
+          <>
+            <header className="flex items-center gap-2">
+              <button type="button" onClick={onExit} aria-label="Leave practice" className="flex size-11 items-center justify-center" style={{ marginLeft: -10, border: 0, background: 'transparent', color: 'var(--color-text)', cursor: 'pointer' }}>
+                <ChevronLeft size={24} strokeWidth={2.4} aria-hidden="true" />
+              </button>
+              <span className="phone-score uppercase">
+                Practice · {index + 1} / {ROUND_COUNT}
+              </span>
+              <span className="ml-auto flex items-baseline gap-2">
+                {answer !== null && last?.goal && (
+                  <span key={`delta-${index}`} className="sm-tnum sm-slide-in" style={{ fontSize: 15, fontWeight: 700, color: 'var(--color-lamp-text)' }} aria-hidden="true">
+                    +{last.points}
+                  </span>
+                )}
+                <span key={score} className="sm-slide-in">{pts(score)}</span>
+              </span>
+            </header>
+            <ShotTracker shots={shotStates(shots, index)} />
+            {streakCall(streak) && <StreakPill>{streakCall(streak)}</StreakPill>}
 
-        <div className="practice-dock" data-answered={answer !== null}>
-        <div className="practice-call" role="status">
-          {answer === null ? <p className="text-sm text-ink-2">Pick a name. Keys 1–4 work too.</p> : last?.goal ? (
-            <div className="reveal-name" key={`call-${index}`}>
-              <strong>{goalCall(streak)}</strong>
-              <span>+{last.points} for {q.firstName} {q.lastName}{last.hintCost ? ` · hints −${last.hintCost}` : ''}</span>
+            <div key={`stage-${q.id}`} className="flex flex-col gap-2">
+              <div className="flex items-center justify-between" style={label}>
+                <span>{answer !== null ? `${q.season.replace('-', '–')} · ${q.teamAbbrevs} · ${q.positionCode}` : 'Season hidden'}</span>
+                <span style={{ padding: '4px 10px', borderRadius: 999, background: 'var(--color-panel)', fontSize: 13, fontWeight: 700, color: 'var(--color-text)' }}>
+                  {TIER_INFO[q.difficulty]?.name ?? q.difficulty}
+                </span>
+              </div>
+              <StatStrip stats={q} />
             </div>
-          ) : (
-            <div className="reveal-name practice-call-miss" key={`call-${index}`}>
-              <strong>Saved</strong>
-              <span>It was {q.firstName} {q.lastName}{streakOf(shots.slice(0, -1)) >= 3 ? '. Streak over.' : '.'}</span>
+
+            <SpeedBonus key={`bonus-${q.id}`} started={round.started} stopped={answeredAt} />
+
+            <PhoneHints
+              hints={HINTS.map((h) => ({
+                type: h.type,
+                label: h.label,
+                value: h.value(q),
+                cost: hintCounts[h.type] ? `−${hintCounts[h.type] * HINT_STEP}` : 'Free',
+              }))}
+              used={answer !== null ? HINTS.map((h) => h.type) : hints.map((h) => h.type)}
+              onUse={reveal}
+            />
+            {hintTotal(hints) > 0 && answer === null && (
+              <p className="m-0 -mt-2" style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>
+                Hints −{hintTotal(hints)} this shot
+              </p>
+            )}
+
+            <div key={`choices-${q.id}`}>
+              <ChoiceList
+                choices={round.choices}
+                selected={answer ?? undefined}
+                correct={answer !== null ? `${q.firstName} ${q.lastName}` : undefined}
+                onPick={guess}
+              />
             </div>
-          )}
-        </div>
-        {answer !== null && <Button onClick={next} className="w-full" autoFocus>{index + 1 === ROUND_COUNT ? 'Final horn' : 'Next shot'}</Button>}
-        </div>
-      </>}
+
+            <div className="flex flex-col gap-3" role="status">
+              {answer === null ? (
+                <p className="m-0 text-center" style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>
+                  Pick a name. Keys 1–4 work too.
+                </p>
+              ) : last?.goal ? (
+                <p className="m-0 sm-name-in" key={`call-${index}`} style={{ fontSize: 17 }}>
+                  <b className="sm-display" style={{ fontSize: 30, marginRight: 8 }}>
+                    {goalCall(streak) === 'Goal' ? 'GOAL' : goalCall(streak)}
+                  </b>
+                  +{last.points} for {q.firstName} {q.lastName}
+                  {last.hintCost ? ` · hints −${last.hintCost}` : ''}
+                </p>
+              ) : (
+                <p className="m-0 sm-name-in" key={`call-${index}`} style={{ fontSize: 17 }}>
+                  <b className="sm-display" style={{ fontSize: 30, marginRight: 8 }}>
+                    SAVED
+                  </b>
+                  It was {q.firstName} {q.lastName}
+                  {streakOf(shots.slice(0, -1)) >= 3 ? '. Streak over.' : '.'}
+                </p>
+              )}
+              {answer !== null && (
+                <button type="button" className="sm-btn sm-btn--primary sm-btn--block" onClick={next} autoFocus>
+                  {index + 1 === ROUND_COUNT ? 'Full time' : 'Next shot'}
+                </button>
+              )}
+            </div>
+          </>
+        )
+      )}
     </section>
   )
 }

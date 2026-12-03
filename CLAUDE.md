@@ -4,7 +4,7 @@ Multiplayer trivia game where players guess NHL players from revealed statistics
 
 ## Data Source
 
-Player-season data lives in the **Supabase `nhl_player_seasons` table** - 46,704 records covering the complete NHL history (1917-18 → 2024-25, all scoring levels).
+Player-season data lives in the **Supabase `nhl_player_seasons` table** - 47,644 records covering the complete NHL history (1917-18 → 2025-26, all scoring levels).
 
 - All data access goes through `lib/data/database.ts` (server-only, async functions)
 - Classic mode queries rows with `points >= 70` (2,182 records)
@@ -49,23 +49,20 @@ and selectors in `client.tsx`. See `party/README.md` for local setup and deploym
 
 Normalize: lowercase + trim + collapse spaces. Accept full name OR last name only.
 
-## Design System - "Cards on Ice"
+## Design System - "Center Ice"
 
-A trading-card game played on the pond. Tokens live in the `@theme` block in `app/globals.css`; never hardcode a colour that has a token. `DESIGN.md` has the full rules.
+The shared screen is the dark arena, the phone is bright ice, and a faint rink sits under every page. Source of truth: the **Stats Master** design system artifact (README + component guidelines) and the **Stats Master redesign** canvas. `DESIGN.md` is the short version for the code.
 
-- **The pond is the page.** `.ice-bg` paints pale ice (`--color-ice-1`) with two long white skate trails and a faint faceoff circle via `::before` (z-index 0), so page content needs `relative z-[2]`.
-- **Cards, not planes.** UI sits on the ice as white cards in a 3px ink frame with a rounded corner and a hard offset shadow: `.on-ice` (`--radius-card` 16px, `--shadow-card` 4px 4px). Buttons and tags are pills. No blur shadows, no left-edge accent bars.
-- **Ink and a small box of colours.** Navy `--color-ink` (#14213d) is text and every frame; `--color-ink-2` the lightest secondary on white. `--color-cobalt` is action, your pick and the leader (white text). `--color-lemon` marks the key stat (PTS), stamps and power plays; `--color-tangerine` the mystery nameplate; `--color-mint` a goal; `--color-pink` the penalty box. All four carry ink text. `--color-alarm` is only for the last 5 seconds and errors.
-- **Cards carry the game.** `MysteryCard` (tilted card, photo slot, hint chips, nameplate, GOAL!/SAVED stamp), `CardBack` (season line in Space Mono, PTS on lemon, stats light up left to right), `Binder` (standings as player cards), `TvHeader`, `ClockStamp` - all in `components/cards/`.
-- **Jerseys identify players.** Every `Player` has a `jersey` (pattern, body, trim, number 1-99, unique per room) validated by the room server; `components/game/Jersey.tsx` draws the back of a hockey sweater (name drops below 72px), `SweaterPicker` lets players choose one. Helpers in `lib/jersey.ts` (DOM-free, shared with the party server) and `lib/jersey-storage.ts` (browser). Show a player by their jersey, never a generic avatar.
-- **Type.** `font-display` (Anton, one weight, uppercase) for headings, names and big numbers; `font-body` (DM Sans) for prose; `font-mono` (Space Mono, bold) for labels, stat lines and room codes - use `MonoLabel`, never below 10px. Font synthesis is off, so don't ask Anton for bold.
-- **Icons** are Lucide at 2.4-3 stroke width. No emoji.
-- **Never encode state in colour alone.** Your pick carries a check and a LOCKED IN stamp; an eliminated answer is struck through with a PENALTY BOX stamp in a dashed frame; results read GOAL / WIDE / NO SHOT; the leader keeps rank 1.
-- **Motion.** Presses sink 2px into the offset. Stamps slap in, names wipe in, stats light up 60ms apart. Under 5s the clock goes alarm red and its ring pulses - no shake. Respect `prefers-reduced-motion`.
+- **Two themes, one set of tokens.** `data-theme="arena"` on the shared screen, host setup and the landing hero; `data-theme="ice"` on phones, join, solo and legal pages. Tokens (`--color-ground`, `--color-panel`, `--color-text`, `--color-lamp`, `--color-blue`, …) and all `sm-*` component classes live in `app/center-ice.css`. Never hardcode a colour that has a token.
+- **The rink.** `RinkBackground` (`components/ice/RinkBackground.tsx`) behind every page: root `sm-has-rink`, rink at `z-index: -1`, `fixed` on scrolling pages. Texture only; off the full-lamp GOAL screen.
+- **The TV is a stage.** `TvStage` renders a 1920 × 1080 board scaled to the window. Top bars end on the red line.
+- **Colour means something.** `color-lamp`: GOAL, PTS, the clock, the primary button, the leader. `color-blue`: on, picked, armed, locked in. Never colour alone: GOAL has a tick and the word, SAVED an outline, a cross and the word; Cut is struck through; rank changes use a triangle and a number.
+- **Type.** Barlow Condensed 800 (`font-display` / `.sm-display`, uppercase) for names, numbers, codes, results and buttons; Inter for everything else, `sm-tnum` on changing numbers. No emoji; Lucide icons at 2–2.6 stroke.
+- **Sweaters identify players.** Every `Player` has a `jersey`, validated by the room server; `components/game/Jersey.tsx` draws the long-sleeved sweater, `SweaterPicker` builds it, nine colours in `lib/jersey.ts`. The captain's C (`CaptainBadge`) sits beside the name, never on the sweater.
+- **Words.** GOAL / SAVED, Locked in, Drop the puck, Take the ice, On the bench, Captain, Timeout, In the box, Back on the ice, Full time. Middle dots, no em dashes, no exclamation marks.
+- **Motion.** Clock ring empties, stats come in left to right, rows slide in under 300ms. Respect `prefers-reduced-motion`.
 
-Shared building blocks: `components/design-system.tsx` (Button, MonoLabel, TierBadge, ProgressTrack, Clock, Modal, GameHeading), `components/cards/*`, `components/arcade/Brand.tsx` (PuckMark, CBrand), `components/game/*` (Jersey, SweaterPicker, AnswerRow, Scoreboard/FinalBoard, PlayerScorebug, SideRail, PowerupBar, HintPanel, PlayerNameInput).
-
-The approved direction is "Cards on Ice" on the Stats Master Redesign canvas (rows 4-6).
+Building blocks: `components/ice/` (`controls.tsx`, `game.tsx`, `tv.tsx`, `tv-modes.tsx`, `phone.tsx`, `career.tsx`, `solo.tsx`, `Modal.tsx`, `RinkBackground.tsx`), `components/game/` (Jersey, SweaterPicker, PlayerNameInput, DailyChallenge), and pure view helpers in `lib/room-view.ts` (captain, mode names, settings chips, ranking, round results).
 
 ## Route Structure
 

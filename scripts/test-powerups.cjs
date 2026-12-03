@@ -14,9 +14,9 @@ function load(file, mocks = {}) {
   const module = { exports: {} }
   new Function('require', 'module', 'exports', source)(id => {
     if (id in mocks) return mocks[id]
-    if (id.startsWith('@/')) {
-      const file = id.slice(2)
-      return load(`${file}${fs.existsSync(path.join(__dirname, '..', `${file}.ts`)) ? '.ts' : '.tsx'}`, mocks)
+    if (id.startsWith('@/') || id.startsWith('.')) {
+      const base = id.startsWith('@/') ? id.slice(2) : path.join(path.dirname(file), id)
+      return load(`${base}${fs.existsSync(path.join(__dirname, '..', `${base}.ts`)) ? '.ts' : '.tsx'}`, mocks)
     }
     return require(id)
   }, module, module.exports)
@@ -38,66 +38,47 @@ test('Power Plays are disabled in saved settings outside Classic', () => {
   assert.equal(game.get('powerupsEnabled'), false)
 })
 
-test('help opens by hover, focus and tap, describes every action and dismisses on Escape/outside tap/blur', () => {
-  let open = false
-  let effect
-  const listeners = new Map()
-  const originalDocument = global.document
-  global.document = { addEventListener: (type, handler) => listeners.set(type, handler), removeEventListener: type => listeners.delete(type) }
-  const triggerTarget = {}
-  const container = { contains: target => target === triggerTarget }
-  const pinned = { current: false }
-  const { PowerPlayHelp } = load('components/game/PowerPlayHelp.tsx', {
-    react: { ...React, useState: () => [open, value => { open = typeof value === 'function' ? value(open) : value }], useId: () => 'power-help', useRef: initial => initial === false ? pinned : ({ current: container }), useEffect: callback => { effect = callback } },
+// The old hover help (PowerPlayHelp) is gone: each powerup now explains itself in a
+// confirm sheet before it is used, and the tile says why it is unavailable.
+function tray(props, confirming = null) {
+  const { PowerupTray } = load('components/ice/phone.tsx', {
+    react: { ...React, useEffect: () => {}, useState: () => [confirming, () => {}] },
   })
-  const render = () => {
-    const tree = PowerPlayHelp()
-    return { tree, button: tree.props.children[0], panel: tree.props.children[1] }
+  return renderToStaticMarkup(React.createElement(PowerupTray, {
+    charges: { eliminate: 1, doubledown: 1, freeze: 1, extrahint: 1 },
+    answerMode: 'multiplechoice', revealMode: 'timed', frozen: false, activeType: null, answered: false,
+    onActivate: () => {}, ...props,
+  }))
+}
+
+test('using a powerup first explains what it does, in a confirm sheet', () => {
+  const closed = tray({})
+  assert.doesNotMatch(closed, /role="dialog"/)
+  const { POWERUP_DETAILS } = load('lib/game/powerups.ts')
+  for (const [kind, name] of [['eliminate', 'Cut'], ['doubledown', 'Double down'], ['freeze', 'Freeze'], ['extrahint', 'Rush']]) {
+    const markup = tray({}, kind)
+    assert.match(markup, /role="dialog"/)
+    assert.ok(markup.includes(`aria-label="Use ${name}"`), name)
+    assert.ok(markup.includes(POWERUP_DETAILS[kind].description.replace(/'/g, '&#x27;')), `${name} description`)
+    assert.match(markup, /One per game/)
+    assert.match(markup, />Use it</)
+    assert.match(markup, />Cancel</)
   }
-  try {
-    let view = render()
-    assert.equal(view.button.props['aria-expanded'], false)
-    view.tree.props.onMouseEnter()
-    view = render()
-    assert.equal(view.button.props['aria-expanded'], true)
-    view.button.props.onClick()
-    assert.ok(render().panel, 'click after hover must keep the help open')
-    assert.equal(view.button.props['aria-describedby'], view.panel.props.id)
-    const markup = renderToStaticMarkup(view.panel)
-    for (const text of ['Cut', 'Double Down', 'Freeze', 'Rush', 'Multiple choice only', 'Column-by-column reveals only', 'One use of each per player, per game', 'answer timer keeps running']) assert.ok(markup.includes(text), text)
-    const cleanup = effect()
-    listeners.get('keydown')({ key: 'Escape' })
-    assert.equal(render().panel, false)
-    view = render()
-    view.button.props.onClick()
-    assert.ok(render().panel, 'tap opens the help')
-    listeners.get('pointerdown')({ target: triggerTarget })
-    assert.ok(render().panel, 'interacting inside keeps help open')
-    listeners.get('pointerdown')({ target: {} })
-    assert.equal(render().panel, false)
-    render().button.props.onFocus({ currentTarget: { matches: () => true } })
-    assert.ok(render().panel, 'keyboard focus opens the help')
-    render().tree.props.onBlur({ currentTarget: container, relatedTarget: null })
-    assert.equal(render().panel, false)
-    render().tree.props.onMouseEnter()
-    render().tree.props.onMouseLeave()
-    assert.equal(render().panel, false)
-    cleanup()
-    assert.equal(listeners.size, 0)
-  } finally { global.document = originalDocument }
+  assert.ok(tray({}, 'freeze').includes('answer timer keeps running'))
 })
 
-test('in-game actions have descriptive names, remaining uses and format requirements', () => {
-  const Div = props => React.createElement('div', null, props.children)
-  const { PowerupBar } = load('components/game/PowerupBar.tsx', {
-    '@/components/design-system': { Button: Div, Modal: Div, MonoLabel: Div },
-  })
-  const markup = renderToStaticMarkup(React.createElement(PowerupBar, {
-    charges: { eliminate: 1, doubledown: 1, freeze: 1, extrahint: 0 },
-    answerMode: 'freetext', revealMode: 'instant', command: 'answering', onActivate: () => {},
-  }))
-  assert.match(markup, /aria-label="About Power Plays"/)
-  assert.match(markup, /aria-label="Cut: Remove two wrong answers for you\. 1 use remaining\. Multiple choice only\./)
-  assert.match(markup, /title="Freeze: Stop further stat columns revealing for everyone\. The answer timer keeps running\./)
-  assert.match(markup, /0 uses remaining\. Column-by-column reveals only\./)
+test('in-game powerups have names, remaining uses and the reason they are unavailable', () => {
+  const ready = tray({})
+  for (const name of ['Cut', 'Double down', 'Freeze', 'Rush']) assert.ok(ready.includes(`aria-label="${name}: 1 left"`), name)
+  const formats = tray({ answerMode: 'freetext', revealMode: 'instant', charges: { eliminate: 1, doubledown: 0, freeze: 1, extrahint: 1 } })
+  assert.match(formats, /aria-label="Cut: Multiple choice only"/)
+  assert.match(formats, /aria-label="Double down: Used"/)
+  assert.match(formats, /aria-label="Freeze: Column reveal only"/)
+  assert.match(formats, /aria-label="Rush: Column reveal only"/)
+  const frozen = tray({ frozen: true })
+  assert.match(frozen, /aria-label="Freeze: Already frozen"/)
+  assert.match(frozen, /aria-label="Rush: Not while frozen"/)
+  assert.match(tray({ activeType: 'doubledown', charges: { eliminate: 1, doubledown: 0, freeze: 1, extrahint: 1 } }), /aria-label="Double down: On: ×2 or −50"/)
+  // Unavailable tiles never fire, and say so to assistive tech.
+  assert.match(formats, /aria-disabled="true"[^>]*aria-label="Cut: Multiple choice only"/)
 })

@@ -1,269 +1,107 @@
 'use client'
 
-
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ArrowLeft, ArrowRight, BellRing, Check, ChevronDown, Eye, UserRoundCheck } from 'lucide-react'
+import { ArrowRight, ChevronLeft, Eye, EyeOff, Grid2x2, Keyboard, Star } from 'lucide-react'
 import { useStorage } from '@/lib/party/client'
 import { useSaveSettings } from '@/lib/party/mutations'
 import { AnimatedPoolCount } from '@/components/game/AnimatedPoolCount'
-import { PowerPlayHelp } from '@/components/game/PowerPlayHelp'
 import { useSetupPool } from '@/hooks/useSetupPool'
 import { getOrCreateGuest } from '@/lib/guest'
-import { Button, MonoLabel } from '@/components/design-system'
-import { PuckMark } from '@/components/arcade'
-import type {
-  AnswerMode,
-  DifficultyTier,
-  GameMode,
-  GameSetupConfig,
-  HLComparisonField,
-  RevealMode,
+import { RinkBackground } from '@/components/ice/RinkBackground'
+import { Wordmark } from '@/components/ice/game'
+import { DECADES, EraTimeline, OptionCards, OptionTiles, Segmented, Stepper, TierCard, Toggle } from '@/components/ice/controls'
+import type { AnswerMode, DifficultyTier, GameMode, GameSetupConfig, HLComparisonField, RevealMode } from '@/types/game'
+import {
+  CAREER_SCORE_TIERS,
+  DEFAULT_SETUP,
+  H2H_SCORE_CORRECT,
+  H2H_SCORE_SPEED_MAX,
+  HL_SCORE_CORRECT,
+  HL_SCORE_SPEED_MAX,
+  SCORE_BASE_BY_TIER,
+  SCORE_SPEED_MAX,
 } from '@/types/game'
-import { DEFAULT_SETUP } from '@/types/game'
 
-const INK = 'var(--color-ink)'
-const RED = 'var(--color-cobalt)'
-const DEAD = 'var(--color-edge-dead)'
+// ─── Modes ────────────────────────────────────────────────────────────────────
 
-// ─── Options ──────────────────────────────────────────────────────────────────
-
-const TIER_OPTIONS: {
-  tier: DifficultyTier
-  label: string
-  range: string
-  desc: string
-}[] = [
-  { tier: 'easy', label: 'Easy', range: '140+ PTS', desc: 'Legends' },
-  { tier: 'medium', label: 'Medium', range: '120–139', desc: 'All-time greats' },
-  { tier: 'hard', label: 'Hard', range: '100–119', desc: 'Excellent scorers' },
-  { tier: 'expert', label: 'Expert', range: '70–99', desc: 'Solid contributors' },
-]
-
-const GAME_MODES: { mode: GameMode; label: string; desc: string }[] = [
+const MODES: { mode: GameMode; name: string; tag: string; how: string; score: string; unit: string; glyph: string }[] = [
   {
     mode: 'classic',
-    label: 'Classic',
-    desc: 'One season stat line. Four names, or type it blind.',
+    name: 'Classic',
+    tag: 'Name him from one season',
+    how: 'One season’s stat line appears on the screen. Name the player before the clock runs out. Faster answers score more.',
+    score: `Easy ${SCORE_BASE_BY_TIER.easy} to Expert ${SCORE_BASE_BY_TIER.expert}, plus up to ${SCORE_SPEED_MAX} for speed`,
+    unit: 'seasons',
+    glyph: 'M6 26h6v12H6zM15 18h6v20h-6zM24 22h6v16h-6zM33 8h6v30h-6z',
   },
   {
     mode: 'career',
-    label: 'Career',
-    desc: 'Seasons reveal one by one. First to buzz gets the shot.',
+    name: 'Career',
+    tag: 'Recognise a whole career',
+    how: 'A career unfolds one season at a time. Buzz when you know it. The earlier you buzz, the more it’s worth. A wrong buzz sits you out for 10 seconds.',
+    score: `${CAREER_SCORE_TIERS.tier1}, ${CAREER_SCORE_TIERS.tier2}, ${CAREER_SCORE_TIERS.tier3} or ${CAREER_SCORE_TIERS.tier4} depending on how early you buzz`,
+    unit: 'players',
+    glyph: 'M6 7h32v5H6zM6 15h32v5H6zM6 23h32v5H6zM6 31h20v5H6z',
   },
   {
     mode: 'h2h',
-    label: 'Head-to-Head',
-    desc: 'Two stat lines, one name. Which column is his?',
+    name: 'Head-to-Head',
+    tag: 'Which one is him?',
+    how: 'Two stat lines side by side and one name. Pick the side that belongs to that player.',
+    score: `${H2H_SCORE_CORRECT} for the right side, plus up to ${H2H_SCORE_SPEED_MAX} for speed`,
+    unit: 'seasons',
+    glyph: 'M4 8h15v28H4zM25 8h15v28H25z',
   },
   {
     mode: 'higher-lower',
-    label: 'Higher / Lower',
-    desc: 'Above or below the reference line?',
+    name: 'Higher / Lower',
+    tag: 'Guess the hidden number',
+    how: 'One season is shown with its number. Guess whether the second season’s number is higher or lower.',
+    score: `${HL_SCORE_CORRECT} for the right call, plus up to ${HL_SCORE_SPEED_MAX} for speed`,
+    unit: 'seasons',
+    glyph: 'M12 4l10 12H2zM32 40L22 28h20zM4 20h16v4H4zM24 20h16v4H24z',
   },
 ]
 
-const HL_FIELDS: { value: HLComparisonField; label: string }[] = [
-  { value: 'points', label: 'Points' },
-  { value: 'goals', label: 'Goals' },
-  { value: 'assists', label: 'Assists' },
-  { value: 'penaltyMinutes', label: 'PIM' },
-  { value: 'gamesPlayed', label: 'GP' },
+const HL_FIELDS: { id: HLComparisonField; label: string; sub: string }[] = [
+  { id: 'points', label: 'PTS', sub: 'Points' },
+  { id: 'goals', label: 'G', sub: 'Goals' },
+  { id: 'assists', label: 'A', sub: 'Assists' },
+  { id: 'penaltyMinutes', label: 'PIM', sub: 'Penalty min' },
+  { id: 'gamesPlayed', label: 'GP', sub: 'Games' },
 ]
 
-const ERAS = ['1970s', '1980s', '1990s', '2000s', '2010s', '2020s']
+const TIERS: DifficultyTier[] = ['easy', 'medium', 'hard', 'expert']
 
-// ─── Primitives ───────────────────────────────────────────────────────────────
-
-/** A group of settings on one white plane, opened by a mono label. */
-function Group({
-  label,
-  children,
-  className = '',
-}: {
-  label: string
-  children: React.ReactNode
-  className?: string
-}) {
+/** Five little columns that preview how the stats appear. */
+function RevealPicture({ mode }: { mode: RevealMode }) {
+  const cols = mode === 'instant' ? ['on', 'on', 'on', 'on', 'key'] : ['on', 'on', 'off', 'off', 'off']
   return (
-    <section aria-label={label} className={`setup-group on-ice flex flex-col gap-3 p-4 ${className}`}>
-      <MonoLabel size={10} tracking="0.22em">
-        {label}
-      </MonoLabel>
+    <span className="flex h-12 items-end gap-1.5" aria-hidden="true">
+      {cols.map((c, i) => (
+        <span
+          key={i}
+          style={{
+            flex: i === 4 ? 1.4 : 1,
+            height: i === 4 ? '100%' : '70%',
+            borderRadius: 4,
+            background: c === 'on' ? 'var(--color-text-muted)' : c === 'key' ? 'var(--color-lamp)' : 'transparent',
+            border: `2px ${c === 'off' ? 'dashed' : 'solid'} ${c === 'off' ? 'var(--color-text-faint)' : c === 'key' ? 'var(--color-lamp)' : 'var(--color-text-muted)'}`,
+          }}
+        />
+      ))}
+    </span>
+  )
+}
+
+function Card({ label, children, className = '' }: { label: string; children: React.ReactNode; className?: string }) {
+  return (
+    <section aria-label={label} className={`sm-panel--glass flex min-w-0 flex-col gap-3 ${className}`} style={{ padding: '16px 20px' }}>
+      <h2 className="sm-label m-0">{label}</h2>
       {children}
     </section>
-  )
-}
-
-/** Square segmented chip. Selection is carried by fill AND weight, not hue alone. */
-function SegBtn({
-  on,
-  onClick,
-  disabled,
-  children,
-}: {
-  on: boolean
-  onClick: () => void
-  disabled?: boolean
-  children: React.ReactNode
-}) {
-  return (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={onClick}
-      aria-pressed={on}
-      className="setup-segment btn-ice font-display"
-      style={{
-        border: on ? `2.5px solid ${INK}` : `2px solid ${DEAD}`,
-        borderRadius: 999,
-        padding: '10px 14px',
-        minHeight: 44,
-        fontSize: 17,
-        lineHeight: 1,
-        letterSpacing: '0.03em',
-        textTransform: 'uppercase',
-        background: on ? 'var(--color-cobalt)' : 'var(--color-ice-0)',
-        color: on ? '#ffffff' : INK,
-        opacity: disabled ? 0.5 : 1,
-        cursor: disabled ? 'not-allowed' : 'pointer',
-      }}
-    >
-      {children}
-    </button>
-  )
-}
-
-/** A pill switch. Reads ON / OFF in words so the state is never colour-only. */
-function Toggle({
-  label,
-  on,
-  onClick,
-  disabled,
-}: {
-  /** The visible row label, repeated for assistive tech. */
-  label: string
-  on: boolean
-  onClick: () => void
-  disabled?: boolean
-}) {
-  return (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={onClick}
-      aria-pressed={on}
-      aria-label={label}
-      className="setup-toggle btn-ice flex min-h-11 items-center gap-2"
-      style={{
-        border: 'none',
-        borderRadius: 0,
-        padding: 0,
-        background: 'transparent',
-        cursor: disabled ? 'not-allowed' : 'pointer',
-        opacity: disabled ? 0.5 : 1,
-      }}
-    >
-      <span
-        className="font-mono"
-        style={{ fontSize: 11, fontWeight: 700, color: INK }}
-      >
-        {on ? 'ON' : 'OFF'}
-      </span>
-      <span
-        className="relative block"
-        style={{
-          width: 48,
-          height: 28,
-          borderRadius: 999,
-          border: `2.5px solid ${INK}`,
-          background: on ? 'var(--color-cobalt)' : 'var(--color-ice-0)',
-        }}
-      >
-        <span
-          className="setup-toggle-thumb absolute top-[2px] left-[2px] block"
-          style={{ width: 19, height: 19, borderRadius: '50%', transform: `translateX(${on ? 20 : 0}px)`, background: on ? '#ffffff' : INK, border: on ? `2px solid ${INK}` : undefined }}
-        />
-      </span>
-    </button>
-  )
-}
-
-/** Label left, control right, closed by a hairline. */
-function FormatRow({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div
-      className="flex flex-wrap items-center justify-between gap-3 pb-3.5"
-      style={{ borderBottom: '2px solid var(--color-ice-2)' }}
-    >
-      <span
-        className="font-display"
-        style={{ fontWeight: 700, fontSize: 19, lineHeight: 1, textTransform: 'uppercase' }}
-      >
-        {label}
-      </span>
-      <div className="flex flex-wrap items-center justify-end gap-1.5">{children}</div>
-    </div>
-  )
-}
-
-/** A selectable plane with a left edge marker and an explicit check when on. */
-function OptionPlane({
-  on,
-  disabled,
-  edge,
-  onClick,
-  title,
-  meta,
-  desc,
-  titleSize = 26,
-}: {
-  on: boolean
-  disabled?: boolean
-  edge: string
-  onClick: () => void
-  title: string
-  meta?: string
-  desc?: string
-  titleSize?: number
-}) {
-  return (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={onClick}
-      aria-pressed={on}
-      className="setup-option btn-ice flex min-w-0 flex-col gap-2 p-4 text-left"
-      style={{
-        border: on ? `3px solid ${INK}` : `2.5px solid ${DEAD}`,
-        borderRadius: 14,
-        background: 'var(--color-ice-0)',
-        outline: on ? `3px solid ${edge}` : undefined,
-        outlineOffset: 2,
-        boxShadow: on ? `4px 4px 0 ${INK}` : 'none',
-        cursor: disabled ? 'not-allowed' : 'pointer',
-        opacity: disabled ? 0.55 : 1,
-      }}
-    >
-      <div className="flex w-full items-baseline gap-2">
-        <span
-          className="font-display flex-1"
-          style={{
-            fontSize: titleSize,
-            lineHeight: 1,
-            textTransform: 'uppercase',
-            color: INK,
-          }}
-        >
-          {title}
-        </span>
-        {on && <Check size={18} strokeWidth={3} color={RED} aria-hidden />}
-      </div>
-      {meta && (
-        <MonoLabel>{meta}</MonoLabel>
-      )}
-      {desc && <span style={{ fontSize: 13.5, lineHeight: 1.55, color: 'var(--color-ink-2)' }}>{desc}</span>}
-    </button>
   )
 }
 
@@ -291,6 +129,7 @@ export default function SetupPage({ params }: SetupPageProps) {
   }, [params])
 
   const isHost = game?.hostId === myId || game?.hostId === ''
+  const set = (patch: Partial<GameSetupConfig>) => isHost && setConfig((c) => ({ ...c, ...patch }))
 
   function toggle<T>(arr: T[], val: T): T[] {
     return arr.includes(val) ? arr.filter((v) => v !== val) : [...arr, val]
@@ -305,333 +144,316 @@ export default function SetupPage({ params }: SetupPageProps) {
 
   const isClassic = config.gameMode === 'classic'
   const isCareer = config.gameMode === 'career'
-  const isH2H = config.gameMode === 'h2h'
   const isHL = config.gameMode === 'higher-lower'
 
-  const needsTiers = isClassic || isH2H || isHL || isCareer
   const canStart =
     isHost &&
     config.eras.length > 0 &&
-    (!needsTiers || config.difficultyTiers.length > 0) &&
-    !poolError && availableCount !== null && availableCount >= config.questionCount
+    config.difficultyTiers.length > 0 &&
+    !poolError &&
+    availableCount !== null &&
+    availableCount >= config.questionCount
 
-  const selectedMode = GAME_MODES.find((m) => m.mode === config.gameMode)!
-  const modeLabel = selectedMode.label.toUpperCase()
-  const tiersLabel =
-    config.difficultyTiers.length > 0
-      ? config.difficultyTiers.map((t) => t.toUpperCase()).join(' + ')
-      : '-'
-  const configSummary = `${modeLabel} · ${tiersLabel} · ${config.eras.length} ERA${config.eras.length === 1 ? '' : 'S'} · ${config.questionCount} Q`
+  const cur = MODES.find((m) => m.mode === config.gameMode)!
+  const decades = config.eras.map((e) => Number(e.slice(0, 4))).filter((d) => DECADES.includes(d))
 
-  const poolMessage = poolError ? 'Could not load the pool. Try again.'
-    : poolLoading ? 'Checking eligible players…'
-    : !config.difficultyTiers.length ? 'Choose at least one difficulty.'
-    : !config.eras.length ? 'Choose at least one era.'
-    : availableCount === 0 ? isCareer ? 'No matches. Try more eras or a shorter minimum career.' : 'No matches. Try more eras or difficulty tiers.'
-    : availableCount! < config.questionCount ? `Choose fewer ${isCareer ? 'rounds' : 'questions'} or broaden your pool.`
-    : isCareer ? 'Fresh careers for tonight. Previously played today are excluded.' : 'Your pool is ready.'
-  const startLabel = starting ? 'Starting…' : poolLoading ? 'Checking pool…'
-    : poolError ? 'Pool unavailable' : !canStart && isHost ? 'Adjust your settings' : 'Continue to lobby'
+  const poolMessage = poolError
+    ? 'Could not load the pool.'
+    : poolLoading
+      ? 'Checking the pool'
+      : config.difficultyTiers.length === 0
+        ? 'Pick at least one difficulty'
+        : config.eras.length === 0
+          ? 'Pick at least one decade'
+          : availableCount === 0
+            ? isCareer
+              ? 'No matches. Add decades or lower the minimum.'
+              : 'No matches. Add decades or tiers.'
+            : availableCount! < config.questionCount
+              ? `Fewer than ${config.questionCount}. Lower the rounds or widen the filters.`
+              : null
 
   return (
-    <main className="setup-page ice-bg relative flex min-h-screen flex-col overflow-x-hidden">
-      {/* ── Header ── */}
-      <header className="relative z-20">
-        <div className="flex h-[72px] items-center justify-between px-5 md:px-8">
-          <div className="flex items-center gap-2.5">
-            <PuckMark size={30} />
-            <span className="font-display" style={{ fontSize: 28, lineHeight: 1, letterSpacing: '0.02em' }}>
-              STATS MASTER
-            </span>
-          </div>
-          <div className="flex items-center gap-4">
-            <MonoLabel color="var(--color-ink)">Room {roomId}</MonoLabel>
-            <Button variant="ghost" size="sm" onClick={() => router.back()}>
-              <ArrowLeft size={14} strokeWidth={2.2} />
-              Back
-            </Button>
-          </div>
+    <main data-theme="arena" className="sm-has-rink flex min-h-dvh flex-col">
+      <header className="flex h-[88px] shrink-0 items-center justify-between gap-4 px-5 md:px-12" style={{ borderBottom: '1px solid var(--color-line)' }}>
+        <div className="flex items-center gap-4">
+          <Link href="/" className="flex min-h-11 items-center gap-1.5 no-underline" style={{ color: 'var(--color-text-muted)', fontSize: 16, fontWeight: 600 }}>
+            <ChevronLeft size={20} strokeWidth={2.2} aria-hidden />
+            Home
+          </Link>
+          <Wordmark size={34} />
         </div>
+        <ol className="m-0 hidden list-none items-center gap-2.5 p-0 sm:flex" aria-label="Steps" style={{ fontSize: 15, color: 'var(--color-text-muted)' }}>
+          <li aria-current="step" className="flex items-center gap-2.5" style={{ color: 'var(--color-text)' }}>
+            <span className="flex size-7 items-center justify-center rounded-full" style={{ background: 'var(--color-lamp)', color: 'var(--color-on-lamp)', fontWeight: 800 }}>
+              1
+            </span>
+            Set up
+          </li>
+          <li aria-hidden="true" style={{ width: 40, height: 2, background: 'var(--color-line-strong)' }} />
+          <li className="flex items-center gap-2.5">
+            <span className="flex size-7 items-center justify-center rounded-full" style={{ border: '2px solid var(--color-line-strong)', fontWeight: 800 }}>
+              2
+            </span>
+            Lobby
+          </li>
+        </ol>
+        <span className="sm-label hidden md:inline" style={{ letterSpacing: 1 }}>
+          Room {roomId}
+        </span>
       </header>
 
-      <div className="setup-content relative z-[2] mx-auto w-full max-w-[1100px]">
-        <div className="setup-heading">
-          <h1 className="font-display">Set up your game</h1>
-          <ol className="setup-steps" aria-label="Game setup progress">
-            <li aria-current="step"><span>1</span> Game setup</li>
-            <li><span>2</span> Lobby &amp; lineup</li>
-          </ol>
-        </div>
-
-        <section className="setup-mode-picker" aria-label="Game mode">
-          <div className="setup-mode-options">
-            {GAME_MODES.map((m) => (
-              <button
-                key={m.mode}
-                type="button"
-                className="setup-mode btn-ice"
-                aria-pressed={config.gameMode === m.mode}
-                aria-describedby={config.gameMode === m.mode ? 'setup-mode-description' : undefined}
-                disabled={!isHost}
-                onClick={() => setConfig((c) => ({ ...c, gameMode: m.mode }))}
-              >
-                <span className="font-display">{m.label}</span>
-                {config.gameMode === m.mode && <Check size={16} strokeWidth={2.4} aria-hidden="true" />}
-              </button>
-            ))}
+      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+        {/* Modes */}
+        <nav aria-label="Game mode" className="flex shrink-0 flex-col gap-3 px-5 py-7 lg:w-[400px] lg:pr-6 lg:pl-12" style={{ borderRight: '1px solid var(--color-line)' }}>
+          <h2 className="sm-label m-0 mb-1">Pick a mode</h2>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
+            {MODES.map((m) => {
+              const on = config.gameMode === m.mode
+              return (
+                <button
+                  key={m.mode}
+                  type="button"
+                  aria-pressed={on}
+                  disabled={!isHost}
+                  onClick={() => set({ gameMode: m.mode })}
+                  className="flex items-center gap-4 text-left"
+                  style={{
+                    padding: 16,
+                    borderRadius: 'var(--radius-xl)',
+                    border: `2px solid ${on ? 'var(--color-lamp)' : 'transparent'}`,
+                    background: on ? 'var(--color-panel-glass)' : 'transparent',
+                    color: 'var(--color-text)',
+                    cursor: isHost ? 'pointer' : 'default',
+                  }}
+                >
+                  <span
+                    className="flex shrink-0 items-center justify-center"
+                    style={{
+                      width: 72,
+                      height: 72,
+                      borderRadius: 14,
+                      background: on ? 'var(--color-lamp)' : 'var(--color-panel)',
+                      color: on ? 'var(--color-on-lamp)' : 'var(--color-text-muted)',
+                    }}
+                  >
+                    <svg width="44" height="44" viewBox="0 0 44 44" fill="currentColor" aria-hidden="true">
+                      <path d={m.glyph} />
+                    </svg>
+                  </span>
+                  <span className="flex min-w-0 flex-col gap-1">
+                    <span className="sm-display" style={{ fontSize: 30, lineHeight: 1 }}>
+                      {m.name}
+                    </span>
+                    <span style={{ fontSize: 15, color: 'var(--color-text-2)' }}>{m.tag}</span>
+                  </span>
+                </button>
+              )
+            })}
           </div>
-          <div className="setup-mode-context">
-            <p id="setup-mode-description">{selectedMode.desc}</p>
+          {!isHost && (
+            <p className="m-0 mt-auto" style={{ padding: 16, borderRadius: 16, border: '1px dashed var(--color-line-strong)', fontSize: 14, lineHeight: 1.5, color: 'var(--color-text-muted)' }}>
+              Only the captain can change these settings.
+            </p>
+          )}
+        </nav>
+
+        {/* Settings */}
+        <div className="flex min-w-0 flex-1 flex-col gap-4 px-5 pt-7 pb-8 lg:px-12">
+          <div className="flex flex-wrap items-end gap-6">
+            <div className="flex min-w-[280px] flex-1 flex-col gap-1.5">
+              <h1 className="sm-display m-0" style={{ fontSize: 52 }}>
+                {cur.name}
+              </h1>
+              <p className="m-0" style={{ fontSize: 17, lineHeight: 1.45, color: 'var(--color-text-2)', maxWidth: 620 }}>
+                {cur.how}
+              </p>
+            </div>
+            <p
+              className="m-0 flex items-center gap-2.5"
+              style={{ padding: '10px 14px', borderRadius: 12, background: 'var(--color-lamp-tint)', border: '1px solid var(--color-lamp)', color: 'var(--color-text)', fontSize: 15, maxWidth: 320 }}
+            >
+              <Star size={22} strokeWidth={2} aria-hidden className="shrink-0" style={{ color: 'var(--color-lamp-text)' }} />
+              <span>{cur.score}</span>
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-4 xl:flex-row">
+            <Card label="Rounds" className="xl:flex-1">
+              <Stepper
+                label="Rounds"
+                lessLabel="Fewer rounds"
+                moreLabel="More rounds"
+                value={config.questionCount}
+                min={1}
+                max={50}
+                onChange={(n) => set({ questionCount: n })}
+                quickPicks={[5, 10, 20]}
+              />
+            </Card>
+
+            {isClassic && (
+              <Card label="Answer on the phone" className="xl:flex-[1.3]">
+                <Segmented<AnswerMode>
+                  label="Answer format"
+                  value={config.answerMode}
+                  onChange={(id) => set({ answerMode: id })}
+                  options={[
+                    { id: 'multiplechoice', label: 'Multiple choice', sub: 'Four names to pick from', icon: <Grid2x2 size={24} strokeWidth={2} aria-hidden /> },
+                    { id: 'freetext', label: 'Type it', sub: 'With name autocomplete', icon: <Keyboard size={24} strokeWidth={2} aria-hidden /> },
+                  ]}
+                />
+              </Card>
+            )}
+
             {isCareer && (
-              <details className="setup-career-guide">
-                <summary>How to play <ChevronDown size={14} aria-hidden="true" /></summary>
-                <div className="setup-career-brief">
-                  <p>Recognize the player before the full career unfolds.</p>
-                  <ol className="setup-career-sequence" aria-label="How Career works">
-                    <li>
-                      <Eye size={20} strokeWidth={2.2} aria-hidden="true" />
-                      <div><strong>Watch</strong><span>A season every 3 seconds</span></div>
-                    </li>
-                    <li>
-                      <BellRing size={20} strokeWidth={2.2} aria-hidden="true" />
-                      <div><strong>Buzz in</strong><span>First to buzz takes the shot</span></div>
-                    </li>
-                    <li>
-                      <UserRoundCheck size={20} strokeWidth={2.2} aria-hidden="true" />
-                      <div><strong>Name him</strong><span>Earlier guesses earn more</span></div>
-                    </li>
-                  </ol>
+              <Card label="Minimum career length" className="xl:flex-[1.3]">
+                <div className="flex flex-wrap items-center gap-4">
+                  <Stepper
+                    label="Minimum seasons"
+                    lessLabel="Fewer seasons"
+                    moreLabel="More seasons"
+                    value={config.careerMinSeasons}
+                    min={1}
+                    max={25}
+                    onChange={(n) => set({ careerMinSeasons: n })}
+                  />
+                  <span style={{ fontSize: 15, lineHeight: 1.4, color: 'var(--color-text-2)' }}>
+                    seasons or more.
+                    <br />
+                    Longer careers are easier to spot.
+                  </span>
                 </div>
-              </details>
+              </Card>
+            )}
+
+            {isHL && (
+              <Card label="Compare this stat" className="xl:flex-[1.3]">
+                <OptionTiles<HLComparisonField> label="Compare stat" value={config.hlComparisonField} onChange={(id) => set({ hlComparisonField: id })} options={HL_FIELDS} />
+              </Card>
             )}
           </div>
-        </section>
 
-        <div className="grid items-start gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-          {/* ── Difficulty + eras ── */}
-          <div className="flex flex-col gap-4">
-            <Group label="Difficulty · pick any">
-              {isCareer && <p className="setup-help">Based on each player’s best season across their full career.</p>}
-              <div className="grid grid-cols-2 gap-2.5">
-                {TIER_OPTIONS.map(({ tier, label, range, desc }) => (
-                  <OptionPlane
-                    key={tier}
-                    on={config.difficultyTiers.includes(tier)}
-                    disabled={!isHost}
-                    edge={INK}
-                    onClick={() =>
-                      setConfig((c) => ({
-                        ...c,
-                        difficultyTiers: toggle(c.difficultyTiers, tier),
-                      }))
-                    }
-                    title={label}
-                    meta={range}
-                    desc={desc}
-                    titleSize={21}
-                  />
-                ))}
-              </div>
-              {config.difficultyTiers.length === 0 && (
-                <p className="m-0" style={{ fontSize: 13, color: 'var(--color-alarm)', fontWeight: 600 }}>
-                  Select at least one difficulty tier.
-                </p>
-              )}
-            </Group>
-
-            <Group label="Eras">
-              {isCareer && <p className="setup-help">Players who appeared in any selected era. Their entire career stays in play.</p>}
-              <div className="flex flex-wrap gap-1.5">
-                {ERAS.map((era) => (
-                  <SegBtn
-                    key={era}
-                    on={config.eras.includes(era)}
-                    disabled={!isHost}
-                    onClick={() => setConfig((c) => ({ ...c, eras: toggle(c.eras, era) }))}
-                  >
-                    {era}
-                  </SegBtn>
-                ))}
-              </div>
-              {config.eras.length === 0 && (
-                <p className="m-0" style={{ fontSize: 13, color: 'var(--color-alarm)', fontWeight: 600 }}>
-                  Select at least one era.
-                </p>
-              )}
-            </Group>
-          </div>
-
-          {/* ── Format ── */}
-          <Group label="Format">
-            <div className="flex flex-col gap-3.5">
-              <FormatRow label={isCareer ? 'Rounds' : 'Questions'}>
-                {[5, 10, 15, 20].map((n) => (
-                  <SegBtn
-                    key={n}
-                    on={config.questionCount === n}
-                    onClick={() => setConfig((c) => ({ ...c, questionCount: n }))}
-                    disabled={!isHost}
-                  >
-                    {n}
-                  </SegBtn>
-                ))}
-              </FormatRow>
-
-              <FormatRow label="Answers">
-                {isCareer ? <MonoLabel>Buzz in and type</MonoLabel> : (
-                  [
-                    { value: 'multiplechoice', label: 'Multiple choice' },
-                    { value: 'freetext', label: 'Type it' },
-                  ] as { value: AnswerMode; label: string }[]
-                ).map(({ value, label }) => (
-                  <SegBtn
-                    key={value}
-                    on={config.answerMode === value}
-                    onClick={() => setConfig((c) => ({ ...c, answerMode: value }))}
-                    disabled={!isHost}
-                  >
-                    {label}
-                  </SegBtn>
-                ))}
-              </FormatRow>
-
-              {isClassic && (
-                <>
-                  <FormatRow label="Stats reveal">
-                    {(
-                      [
-                        { value: 'instant', label: 'All at once' },
-                        { value: 'timed', label: 'Column by column' },
-                      ] as { value: RevealMode; label: string }[]
-                    ).map(({ value, label }) => (
-                      <SegBtn
-                        key={value}
-                        on={config.revealMode === value}
-                        onClick={() => setConfig((c) => ({ ...c, revealMode: value }))}
-                        disabled={!isHost}
-                      >
-                        {label}
-                      </SegBtn>
-                    ))}
-                  </FormatRow>
-
-                </>
-              )}
-
-              {(isClassic || isCareer) && (
-                <FormatRow label="Hints">
-                  <Toggle
-                    label="Hints"
-                    on={config.hintsEnabled}
-                    onClick={() => setConfig((c) => ({ ...c, hintsEnabled: !c.hintsEnabled }))}
-                    disabled={!isHost}
-                  />
-                </FormatRow>
-              )}
-
-              {isClassic && (
-                <FormatRow label="Power plays">
-                  <PowerPlayHelp />
-                  <Toggle
-                    label="Power plays"
-                    on={config.powerupsEnabled}
-                    onClick={() => setConfig((c) => ({ ...c, powerupsEnabled: !c.powerupsEnabled }))}
-                    disabled={!isHost}
-                  />
-                </FormatRow>
-              )}
-
-              <FormatRow label="This device plays">
-                <Toggle
-                  label="This device plays"
-                  on={config.hostPlays}
-                  onClick={() => setConfig((c) => ({ ...c, hostPlays: !c.hostPlays }))}
-                  disabled={!isHost}
+          <Card label="Difficulty · pick any">
+            <p className="m-0" style={{ fontSize: 13, color: 'var(--color-text-muted)', marginTop: -4 }}>
+              {isCareer ? 'Based on each player’s best season.' : 'Based on the season’s points.'}
+            </p>
+            <div className="sm-tiers" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}>
+              {TIERS.map((tier) => (
+                <TierCard
+                  key={tier}
+                  tier={tier}
+                  base={isClassic ? SCORE_BASE_BY_TIER[tier] : undefined}
+                  checked={config.difficultyTiers.includes(tier)}
+                  onChange={() => set({ difficultyTiers: toggle(config.difficultyTiers, tier) })}
                 />
-              </FormatRow>
-
-              {isHL && (
-                <FormatRow label="Compare stat">
-                  {HL_FIELDS.map(({ value, label }) => (
-                    <SegBtn
-                      key={value}
-                      on={config.hlComparisonField === value}
-                      onClick={() => setConfig((c) => ({ ...c, hlComparisonField: value }))}
-                      disabled={!isHost}
-                    >
-                      {label}
-                    </SegBtn>
-                  ))}
-                </FormatRow>
-              )}
-
-              {isCareer && (
-                <>
-                  <FormatRow label="Season years">
-                    {[{ value: true, label: 'Show years' }, { value: false, label: 'Hide years' }].map(({ value, label }) => (
-                      <SegBtn
-                        key={label}
-                        on={config.careerShowYears === value}
-                        onClick={() => setConfig((c) => ({ ...c, careerShowYears: value }))}
-                        disabled={!isHost}
-                      >
-                        {label}
-                      </SegBtn>
-                    ))}
-                  </FormatRow>
-                  <p className="setup-help">
-                    {config.careerShowYears
-                      ? 'Years are shown. Era is omitted from hints.'
-                      : 'Seasons stay in order without years. Era is available when hints are on. Years appear after the round.'}
-                  </p>
-                  <FormatRow label="Season reveals">
-                    <MonoLabel>Full career · First season first · Every 3 seconds</MonoLabel>
-                  </FormatRow>
-
-                  <FormatRow label="Min seasons">
-                    {[3, 5, 7, 10].map((n) => (
-                      <SegBtn
-                        key={n}
-                        on={config.careerMinSeasons === n}
-                        onClick={() => setConfig((c) => ({ ...c, careerMinSeasons: n }))}
-                        disabled={!isHost}
-                      >
-                        {n}
-                      </SegBtn>
-                    ))}
-                  </FormatRow>
-                </>
-              )}
+              ))}
             </div>
-          </Group>
+            {config.difficultyTiers.length === 0 && (
+              <p className="m-0" role="status" style={{ fontSize: 14, fontWeight: 600, color: 'var(--color-lamp-text)' }}>
+                Nothing matches with no tier picked.
+              </p>
+            )}
+          </Card>
+
+          <Card label="Eras">
+            <EraTimeline
+              label={isCareer ? 'Played in' : 'Decades'}
+              value={decades}
+              onToggle={(d) => set({ eras: toggle(config.eras, `${d}s`) })}
+              onAll={() => set({ eras: DECADES.map((d) => `${d}s`) })}
+              onModern={() => set({ eras: DECADES.filter((d) => d >= 1980).map((d) => `${d}s`) })}
+            />
+          </Card>
+
+          <div className="flex flex-col gap-4 xl:flex-row">
+            {isClassic && (
+              <Card label="How the stats appear" className="xl:flex-1">
+                <OptionCards<RevealMode>
+                  label="Stats reveal"
+                  value={config.revealMode}
+                  onChange={(id) => set({ revealMode: id })}
+                  options={[
+                    { id: 'instant', label: 'All at once', sub: 'Every stat from the start', picture: <RevealPicture mode="instant" /> },
+                    { id: 'timed', label: 'Column by column', sub: 'One stat at a time, PTS last', picture: <RevealPicture mode="timed" /> },
+                  ]}
+                />
+              </Card>
+            )}
+
+            {isCareer && (
+              <Card label="Season years" className="xl:flex-1">
+                <Segmented<'show' | 'hide'>
+                  label="Season years"
+                  value={config.careerShowYears ? 'show' : 'hide'}
+                  onChange={(id) => set({ careerShowYears: id === 'show' })}
+                  options={[
+                    { id: 'show', label: 'Show', icon: <Eye size={22} strokeWidth={2} aria-hidden /> },
+                    { id: 'hide', label: 'Hide', icon: <EyeOff size={22} strokeWidth={2} aria-hidden /> },
+                  ]}
+                />
+                <p className="m-0" style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>
+                  Hidden years make it harder, and unlock the Era hint.
+                </p>
+              </Card>
+            )}
+
+            {(isClassic || isCareer) && (
+              <section aria-label="Features" className="sm-panel--glass sm-toggles flex flex-col xl:flex-1" style={{ padding: '6px 20px' }}>
+                <Toggle title="Hints" description={isCareer ? 'Team and position, shared with the room' : 'Era, team and position, shared with the room'} checked={config.hintsEnabled} onChange={(on) => set({ hintsEnabled: on })} disabled={!isHost} />
+                {isClassic && (
+                  <Toggle title="Powerups" description="Cut, Double down, Freeze and Rush" checked={config.powerupsEnabled} onChange={(on) => set({ powerupsEnabled: on })} disabled={!isHost} />
+                )}
+                {isClassic && (
+                  <Toggle title="Rookies only" description="Only first seasons in the league" checked={config.rookiesOnly} onChange={(on) => set({ rookiesOnly: on })} disabled={!isHost} />
+                )}
+              </section>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* ── Start bar: the boards at the foot of the screen ── */}
-      <div className="setup-boards fixed inset-x-0 bottom-0 z-40">
-        <div className="setup-boards-inner">
-          <div className="setup-pool-board">
-            <div role="status" aria-live="polite" aria-atomic="true" aria-busy={poolLoading}>
-              <div className="setup-pool-score">
+      {/* Bottom bar */}
+      <div data-theme="ice" className="sticky bottom-0 z-10" style={{ borderTop: '1px solid var(--color-line)' }}>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-3.5 lg:px-12" style={{ paddingBottom: 'max(14px, env(safe-area-inset-bottom))' }}>
+          <div className="min-w-[260px] flex-1">
+            <Toggle
+              title={`This device plays · ${config.hostPlays ? 'On' : 'Off'}`}
+              description={config.hostPlays ? 'You answer on this screen too' : 'This screen only shows the game'}
+              checked={config.hostPlays}
+              onChange={(on) => set({ hostPlays: on })}
+              disabled={!isHost}
+            />
+          </div>
+          <div role="status" aria-live="polite" aria-busy={poolLoading} className="flex flex-col" style={{ fontSize: 15, color: 'var(--color-text-2)' }}>
+            <span>
+              <b className="sm-display sm-tnum" style={{ fontSize: 30, color: 'var(--color-text)', marginRight: 6 }}>
                 <AnimatedPoolCount count={availableCount} />
-                <span className="font-mono setup-pool-label">{poolLoading ? 'Checking pool' : poolError ? 'Pool unavailable' : 'In pool'}<small>{isCareer ? 'Eligible careers' : 'Season stat lines'}</small></span>
-              </div>
-            </div>
+              </b>
+              {cur.unit} match
+            </span>
+            {poolMessage && (
+              <span style={{ fontSize: 13, color: poolError ? 'var(--color-lamp-text)' : 'var(--color-text-muted)' }}>
+                {poolMessage}
+                {poolError && (
+                  <button type="button" className="sm-textbtn" onClick={retryPool}>
+                    Try again
+                  </button>
+                )}
+              </span>
+            )}
           </div>
-          <div className="setup-pool-context">
-            <p role={poolError ? 'alert' : undefined}>{poolMessage}</p>
-            {poolError && <button type="button" onClick={retryPool} className="setup-retry">Retry pool</button>}
-            <span className="font-mono setup-summary">{configSummary}</span>
-          </div>
-          <div className="setup-continue">
-            {isHost ? (
-              <Button variant="primary" size="md" onClick={handleStart} disabled={!canStart || starting} className="w-full">
-                {startLabel}<ArrowRight size={16} strokeWidth={2.2} />
-              </Button>
-            ) : <MonoLabel>Waiting for host</MonoLabel>}
-          </div>
+          {isHost ? (
+            <button type="button" className="sm-btn sm-btn--primary" onClick={handleStart} disabled={!canStart || starting} style={{ padding: '0 28px' }}>
+              {starting ? 'Opening' : 'Open lobby'}
+              <ArrowRight size={24} strokeWidth={2.5} aria-hidden />
+            </button>
+          ) : (
+            <span className="sm-label">Waiting for the captain</span>
+          )}
         </div>
       </div>
+      <RinkBackground fixed />
     </main>
   )
 }
