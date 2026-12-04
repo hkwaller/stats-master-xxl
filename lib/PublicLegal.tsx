@@ -44,7 +44,3 @@ export function PublicLegal({ title, children }: { title: string; children: Reac
     </div>
   )
 }
-
-export function WebAdvertisingPrivacy() {
-  return <section><h2>Web advertising and the Playam platform</h2><p>This website does not currently serve advertising. Selected Playam games may introduce web advertising in the future. Before that happens, this policy will be updated with the actual providers, information used and consent choices.</p><p>See the <a href="https://playam.app/privacy">Playam platform privacy policy</a>. Contact Amalies Utviklingsfabrikk / Playam at <a href="mailto:info@amaliesutviklingsfabrikk.no">info@amaliesutviklingsfabrikk.no</a>.</p></section>
-}
