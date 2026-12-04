@@ -40,13 +40,16 @@ export function ResultBadge({ result, size = 'md' }: { result: 'goal' | 'missed'
 
 // ─── Stats ────────────────────────────────────────────────────────────────────
 
-/** NHL order with PTS, the key stat, always last. Column-by-column reveal follows it. */
-export const STAT_COLUMNS: { key: 'gamesPlayed' | 'goals' | 'assists' | 'penaltyMinutes' | 'points'; abbr: string; long: string }[] = [
-  { key: 'gamesPlayed', abbr: 'GP', long: 'Games' },
-  { key: 'goals', abbr: 'G', long: 'Goals' },
-  { key: 'assists', abbr: 'A', long: 'Assists' },
-  { key: 'penaltyMinutes', abbr: 'PIM', long: 'Penalty min' },
-  { key: 'points', abbr: 'PTS', long: 'Points' },
+/**
+ * Display order: GP, G, A, PTS, PIM. `reveal` is the order of the column-by-column
+ * reveal, which keeps PTS, the key stat, hidden until last.
+ */
+export const STAT_COLUMNS: { key: 'gamesPlayed' | 'goals' | 'assists' | 'penaltyMinutes' | 'points'; abbr: string; long: string; reveal: number }[] = [
+  { key: 'gamesPlayed', abbr: 'GP', long: 'Games', reveal: 0 },
+  { key: 'goals', abbr: 'G', long: 'Goals', reveal: 1 },
+  { key: 'assists', abbr: 'A', long: 'Assists', reveal: 2 },
+  { key: 'points', abbr: 'PTS', long: 'Points', reveal: 4 },
+  { key: 'penaltyMinutes', abbr: 'PIM', long: 'Penalty min', reveal: 3 },
 ]
 
 type StatSource = Pick<Question, 'gamesPlayed' | 'goals' | 'assists' | 'penaltyMinutes' | 'points'>
@@ -75,7 +78,8 @@ export function StatLine({
   } as CSSProperties
   return (
     <dl className="sm-statline m-0" style={rowStyle}>
-      {STAT_COLUMNS.map((c, i) => {
+      {STAT_COLUMNS.map((c) => {
+        const i = c.reveal
         const shown = i < revealed
         const key = c.key === 'points'
         const firstHidden = !shown && i === revealed
@@ -103,8 +107,8 @@ export function StatLine({
 export function StatStrip({ stats, revealed = 5, size = 'md' }: { stats: StatSource; revealed?: number; size?: 'md' | 'lg' }) {
   return (
     <dl className={`sm-strip m-0 ${size === 'lg' ? 'sm-strip--lg' : ''}`}>
-      {STAT_COLUMNS.map((c, i) => {
-        const shown = i < revealed
+      {STAT_COLUMNS.map((c) => {
+        const shown = c.reveal < revealed
         const key = c.key === 'points'
         return (
           <div key={c.key} className={`${key && shown ? 'sm-strip__key' : ''} ${shown ? '' : 'sm-strip__off'}`}>

@@ -69,8 +69,8 @@ const HL_FIELDS: { id: HLComparisonField; label: string; sub: string }[] = [
   { id: 'points', label: 'PTS', sub: 'Points' },
   { id: 'goals', label: 'G', sub: 'Goals' },
   { id: 'assists', label: 'A', sub: 'Assists' },
-  { id: 'penaltyMinutes', label: 'PIM', sub: 'Penalty min' },
   { id: 'gamesPlayed', label: 'GP', sub: 'Games' },
+  { id: 'penaltyMinutes', label: 'PIM', sub: 'Penalty min' },
 ]
 
 const TIERS: DifficultyTier[] = ['easy', 'medium', 'hard', 'expert']

@@ -56,7 +56,7 @@ export function CareerTable({
   const folded = visible.length > fold ? visible.slice(0, visible.length - (fold - 1)) : []
   const rows = folded.length ? visible.slice(folded.length) : visible
   const tv = size === 'tv'
-  const cols = showTeam ? '1.4fr 1fr 1fr 1fr 1fr 1.2fr 1fr' : '1.4fr 1fr 1fr 1fr 1.2fr 1fr'
+  const cols = showTeam ? '1.4fr 1fr 1fr 1fr 1fr 1fr 1.2fr' : '1.4fr 1fr 1fr 1fr 1fr 1.2fr'
   const sum = (k: 'gamesPlayed' | 'goals' | 'assists' | 'points' | 'penaltyMinutes') => folded.reduce((n, s) => n + (s[k] ?? 0), 0)
   const label = (s: Question, i: number) => (showYears ? s.season.replace('-', '–') : `Season ${i + 1}`)
   const cell = { textAlign: 'right' as const }
@@ -72,8 +72,8 @@ export function CareerTable({
         <span style={cell}>GP</span>
         <span style={cell}>G</span>
         <span style={cell}>A</span>
-        <span style={cell}>PIM</span>
         <span style={{ ...cell, color: 'var(--color-lamp-text)' }}>PTS</span>
+        <span style={cell}>PIM</span>
       </div>
       {folded.length > 0 && (
         <div
@@ -85,8 +85,8 @@ export function CareerTable({
           <span style={cell}>{sum('gamesPlayed')}</span>
           <span style={cell}>{sum('goals')}</span>
           <span style={cell}>{sum('assists')}</span>
-          <span style={cell}>{sum('penaltyMinutes')}</span>
           <span style={cell}>{sum('points')}</span>
+          <span style={cell}>{sum('penaltyMinutes')}</span>
         </div>
       )}
       {rows.map((s, idx) => {
@@ -111,8 +111,8 @@ export function CareerTable({
             <span style={cell}>{s.gamesPlayed}</span>
             <span style={cell}>{s.goals}</span>
             <span style={cell}>{s.assists}</span>
-            <span style={cell}>{s.penaltyMinutes}</span>
             <span style={{ ...cell, fontWeight: 800, color: 'var(--color-lamp-text)' }}>{s.points}</span>
+            <span style={cell}>{s.penaltyMinutes}</span>
           </div>
         )
       })}

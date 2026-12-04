@@ -23,8 +23,8 @@ export function YesterdayAnswer({ question, dateKey }: { question: Question; dat
     { label: 'Games played', abbr: 'GP', value: question.gamesPlayed },
     { label: 'Goals', abbr: 'G', value: question.goals },
     { label: 'Assists', abbr: 'A', value: question.assists },
-    { label: 'Penalty minutes', abbr: 'PIM', value: question.penaltyMinutes },
     { label: 'Points', abbr: 'PTS', value: question.points },
+    { label: 'Penalty minutes', abbr: 'PIM', value: question.penaltyMinutes },
   ]
   const choices = question.choices ?? []
 
