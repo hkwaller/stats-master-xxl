@@ -15,9 +15,8 @@ import {
   type LeaderboardEntry,
   type LeaderboardPeriod,
 } from '@/app/actions/daily-challenge-actions'
+import { readDailyAnswer, syncDailyAnswer, writeDailyAnswer, type StoredAnswer } from '@/lib/daily-answer'
 import type { Question } from '@/types/game'
-
-type StoredAnswer = { result: 'correct' | 'incorrect'; questionId: string; said?: string }
 
 type Phase =
   | { name: 'loading' }
@@ -32,20 +31,13 @@ function getTodayDateString(): string {
 }
 
 function getLocalAnswer(today: string): StoredAnswer | null {
-  try {
-    const raw = localStorage.getItem(`daily-challenge-${today}`)
-    return raw ? JSON.parse(raw) : null
-  } catch {
-    return null
-  }
+  if (typeof window === 'undefined') return null
+  return readDailyAnswer(window.localStorage, today)
 }
 
 function setLocalAnswer(today: string, answer: StoredAnswer) {
-  try {
-    localStorage.setItem(`daily-challenge-${today}`, JSON.stringify(answer))
-  } catch {
-    // ignore
-  }
+  if (typeof window === 'undefined') return
+  writeDailyAnswer(window.localStorage, today, answer)
 }
 
 /**
@@ -79,12 +71,24 @@ export function DailyChallenge({ size = 'compact' }: { size?: 'compact' | 'card'
 
         if (local) {
           setPhase({ name: 'already_answered', result: local.result, question: q, said: local.said })
+          // Answered as a guest and then signed in (or an earlier save failed):
+          // put this device's answer on the account so it counts on the leaderboard.
+          if (isSignedIn && !local.synced) {
+            const outcome = await syncDailyAnswer(local, String(q.id), {
+              getSaved: getMyDailyChallengeScore,
+              save: saveDailyChallengeScore,
+            })
+            if (outcome.status === 'saved' || outcome.status === 'already_saved') {
+              setLocalAnswer(today, outcome.answer)
+              setPhase({ name: 'already_answered', result: outcome.answer.result, question: q, said: outcome.answer.said })
+            }
+          }
           return
         }
 
         if (record) {
           const result = record.is_correct ? 'correct' : 'incorrect'
-          setLocalAnswer(today, { result, questionId: record.question_id })
+          setLocalAnswer(today, { result, questionId: record.question_id, synced: true })
           setPhase({ name: 'already_answered', result, question: q })
           return
         }
@@ -99,28 +103,6 @@ export function DailyChallenge({ size = 'compact' }: { size?: 'compact' | 'card'
     load()
   }, [isLoaded, isSignedIn, retryCount])
 
-  // Re-check Supabase when user signs in mid-session
-  useEffect(() => {
-    if (!isLoaded || !isSignedIn) return
-    if (phase.name !== 'playing') return
-
-    async function checkAfterSignIn() {
-      const today = getTodayDateString()
-      const record = await getMyDailyChallengeScore()
-      if (record && phase.name === 'playing') {
-        const result = record.is_correct ? 'correct' : 'incorrect'
-        setLocalAnswer(today, { result, questionId: record.question_id })
-        setPhase({
-          name: 'already_answered',
-          result,
-          question: (phase as { name: 'playing'; question: Question }).question,
-        })
-      }
-    }
-
-    checkAfterSignIn()
-  }, [isSignedIn]) // eslint-disable-line react-hooks/exhaustive-deps
-
   async function handleGuess(choice: string) {
     if (phase.name !== 'playing') return
     const { question } = phase
@@ -130,13 +112,16 @@ export function DailyChallenge({ size = 'compact' }: { size?: 'compact' | 'card'
       choice.toLowerCase() === `${question.firstName} ${question.lastName}`.toLowerCase()
     const result = isCorrect ? 'correct' : 'incorrect'
 
-    setLocalAnswer(today, { result, questionId: String(question.id), said: isCorrect ? undefined : choice })
+    const answer: StoredAnswer = { result, questionId: String(question.id), ...(isCorrect ? {} : { said: choice }) }
+    setLocalAnswer(today, answer)
 
+    // Guests keep the answer on this device; it is saved when they sign in.
     if (isSignedIn) {
-      saveDailyChallengeScore({
-        questionId: String(question.id),
-        isCorrect,
-      }).catch(console.error)
+      saveDailyChallengeScore({ questionId: answer.questionId, isCorrect })
+        .then(({ ok }) => {
+          if (ok) setLocalAnswer(today, { ...answer, synced: true })
+        })
+        .catch(console.error)
     }
 
     setPhase({ name: 'answered', result, question, said: isCorrect ? undefined : choice })
