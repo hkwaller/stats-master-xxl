@@ -10,6 +10,8 @@ export type StoredAnswer = {
   questionId: string
   said?: string
   synced?: boolean
+  /** The account that gave the answer; absent for a guest's answer. */
+  owner?: string
 }
 
 type KeyValueStore = Pick<Storage, 'getItem' | 'setItem'>
@@ -40,9 +42,23 @@ export function writeDailyAnswer(store: KeyValueStore, today: string, answer: St
  */
 export function answerFromRecord(
   record: Pick<DailyChallengeRecord, 'question_id' | 'is_correct'>,
+  owner: string,
   local?: StoredAnswer | null,
 ): StoredAnswer {
   const result = record.is_correct ? 'correct' : 'incorrect'
   const said = local?.result === result ? local.said : undefined
-  return { result, questionId: record.question_id, said, synced: true }
+  return { result, questionId: record.question_id, said, synced: true, owner }
+}
+
+/**
+ * The device's answer as far as `userId` is concerned. Signed out, any answer on this
+ * device is shown. Signed in, only a guest's answer (to be saved under this account)
+ * or this account's own; another account's answer on a shared device is ignored.
+ */
+export function answerFor(
+  local: StoredAnswer | null,
+  userId: string | null | undefined,
+): StoredAnswer | null {
+  if (!local || !userId) return local
+  return !local.owner || local.owner === userId ? local : null
 }

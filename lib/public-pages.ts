@@ -1,5 +1,17 @@
 /** Pages whose HTML is served without a Clerk handshake. */
-export const PUBLIC_PAGES = ['/', '/daily', '/api/health', '/privacy', '/terms', '/about', '/contact', '/support', '/how-to-play', '/robots.txt', '/sitemap.xml']
+export const PUBLIC_PAGES = [
+  '/',
+  '/daily',
+  '/api/health',
+  '/privacy',
+  '/terms',
+  '/about',
+  '/contact',
+  '/support',
+  '/how-to-play',
+  '/robots.txt',
+  '/sitemap.xml',
+]
 
 /**
  * True when the request can skip `clerkMiddleware`. Only page loads (GET/HEAD) of a

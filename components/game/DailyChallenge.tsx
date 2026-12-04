@@ -15,7 +15,7 @@ import {
   type LeaderboardEntry,
   type LeaderboardPeriod,
 } from '@/app/actions/daily-challenge-actions'
-import { answerFromRecord, readDailyAnswer, writeDailyAnswer, type StoredAnswer } from '@/lib/daily-answer'
+import { answerFor, answerFromRecord, readDailyAnswer, writeDailyAnswer, type StoredAnswer } from '@/lib/daily-answer'
 import type { Question } from '@/types/game'
 
 type Phase =
@@ -38,62 +38,78 @@ function getTodayDateString(): string {
 export function DailyChallenge({ size = 'compact' }: { size?: 'compact' | 'card' | 'hero' }) {
   const hero = size === 'hero'
   const card = size === 'card'
-  const { isLoaded, isSignedIn } = useUser()
+  const { isLoaded, isSignedIn, user } = useUser()
+  const userId = isSignedIn ? user?.id : undefined
   const [phase, setPhase] = useState<Phase>({ name: 'loading' })
   const [retryCount, setRetryCount] = useState(0)
 
   useEffect(() => {
     if (!isLoaded) return
+    // A newer load (sign-in, sign-out, retry) replaces this one.
+    let current = true
 
     async function load() {
       const today = getTodayDateString()
-      const local = readDailyAnswer(localStorage, today)
+      const local = answerFor(readDailyAnswer(localStorage, today), userId)
 
+      let q: Question | null
+      let record: Awaited<ReturnType<typeof getMyDailyChallengeScore>> = null
       try {
         // The question is identical for everyone all day (and cached server-side),
         // so fetch it once. When signed in and not already answered locally, fetch
         // the saved score in parallel rather than in a second round-trip.
-        const [q, record] = await Promise.all([
+        ;[q, record] = await Promise.all([
           getDailyChallenge(),
-          !local && isSignedIn ? getMyDailyChallengeScore() : Promise.resolve(null),
+          !local && userId ? getMyDailyChallengeScore() : Promise.resolve(null),
         ])
         if (!q) throw new Error('Daily challenge unavailable')
+      } catch (err) {
+        console.error(err)
+        if (current) setPhase({ name: 'error' })
+        return
+      }
+      if (!current) return
+      const question = q
 
-        if (local) {
-          setPhase({ name: 'already_answered', result: local.result, question: q, said: local.said })
-          // Answered as a guest and then signed in (or an earlier save failed):
-          // put this device's answer on the account so it counts on the leaderboard.
-          // If the account already has an answer for today, that one comes back and wins.
-          if (isSignedIn && !local.synced && local.questionId === String(q.id)) {
+      if (local) {
+        setPhase({ name: 'already_answered', result: local.result, question, said: local.said })
+        // Answered as a guest and then signed in (or an earlier save failed): put this
+        // device's answer on the account so it counts on the leaderboard. If the account
+        // already has an answer for today, that one comes back and wins.
+        if (userId && !local.synced && local.questionId === String(question.id)) {
+          try {
             const saved = await saveDailyChallengeScore({
               questionId: local.questionId,
               isCorrect: local.result === 'correct',
             })
-            if (saved.ok) {
-              const answer = answerFromRecord(saved.record, local)
-              writeDailyAnswer(localStorage, today, answer)
-              setPhase({ name: 'already_answered', result: answer.result, question: q, said: answer.said })
-            }
+            if (!saved.ok || !current) return
+            const answer = answerFromRecord(saved.record, userId, local)
+            writeDailyAnswer(localStorage, today, answer)
+            setPhase({ name: 'already_answered', result: answer.result, question, said: answer.said })
+          } catch (err) {
+            // Still on the device; tried again next visit.
+            console.error(err)
           }
-          return
         }
-
-        if (record) {
-          const answer = answerFromRecord(record)
-          writeDailyAnswer(localStorage, today, answer)
-          setPhase({ name: 'already_answered', result: answer.result, question: q })
-          return
-        }
-
-        setPhase({ name: 'playing', question: q })
-      } catch (err) {
-        console.error(err)
-        setPhase({ name: 'error' })
+        return
       }
+
+      if (record && userId) {
+        const answer = answerFromRecord(record, userId)
+        writeDailyAnswer(localStorage, today, answer)
+        setPhase({ name: 'already_answered', result: answer.result, question })
+        return
+      }
+
+      // Don't put the question back if it was answered while this was loading.
+      setPhase((p) => (p.name === 'loading' || p.name === 'playing' ? { name: 'playing', question } : p))
     }
 
     load()
-  }, [isLoaded, isSignedIn, retryCount])
+    return () => {
+      current = false
+    }
+  }, [isLoaded, userId, retryCount])
 
   async function handleGuess(choice: string) {
     if (phase.name !== 'playing') return
@@ -104,14 +120,19 @@ export function DailyChallenge({ size = 'compact' }: { size?: 'compact' | 'card'
       choice.toLowerCase() === `${question.firstName} ${question.lastName}`.toLowerCase()
     const result = isCorrect ? 'correct' : 'incorrect'
 
-    const answer: StoredAnswer = { result, questionId: String(question.id), said: isCorrect ? undefined : choice }
+    const answer: StoredAnswer = {
+      result,
+      questionId: String(question.id),
+      said: isCorrect ? undefined : choice,
+      owner: userId,
+    }
     writeDailyAnswer(localStorage, today, answer)
 
     // Guests keep the answer on this device; it is saved when they sign in.
-    if (isSignedIn) {
+    if (userId) {
       saveDailyChallengeScore({ questionId: answer.questionId, isCorrect })
         .then((saved) => {
-          if (saved.ok) writeDailyAnswer(localStorage, today, answerFromRecord(saved.record, answer))
+          if (saved.ok) writeDailyAnswer(localStorage, today, answerFromRecord(saved.record, userId, answer))
         })
         .catch(console.error)
     }
