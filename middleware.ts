@@ -9,7 +9,7 @@ const clerkProxy = clerkMiddleware()
 // Public HTML must not depend on a Clerk handshake. Server Actions posted from those
 // pages, and account/game routes, keep going through Clerk.
 export default function publicProxy(request: PublicNextRequest, event: NextFetchEvent) {
-  if (skipsClerk(request.nextUrl.pathname, request.method, request.headers)) {
+  if (skipsClerk(request.nextUrl.pathname, request.method)) {
     return NextResponse.next()
   }
   return clerkProxy(request, event)
