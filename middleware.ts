@@ -1,14 +1,15 @@
 import type { NextFetchEvent, NextRequest as PublicNextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 import { clerkMiddleware } from '@clerk/nextjs/server'
+import { skipsClerk } from './lib/public-pages'
 
 const clerkProxy = clerkMiddleware()
 
 
-// Public HTML must not depend on a Clerk handshake. Account/game routes keep their existing auth policy.
+// Public HTML must not depend on a Clerk handshake. Server Actions posted from those
+// pages, and account/game routes, keep going through Clerk.
 export default function publicProxy(request: PublicNextRequest, event: NextFetchEvent) {
-  if (['/', '/daily', '/api/health', '/privacy', '/terms', '/about', '/contact', '/support', '/how-to-play', '/robots.txt', '/sitemap.xml'].includes(request.nextUrl.pathname.replace(/\/$/, '') || '/')) {
-
+  if (skipsClerk(request.nextUrl.pathname, request.method)) {
     return NextResponse.next()
   }
   return clerkProxy(request, event)

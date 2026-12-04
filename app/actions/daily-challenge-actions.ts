@@ -79,34 +79,46 @@ export async function getMyDailyChallengeScore(): Promise<DailyChallengeRecord |
   return data
 }
 
-/** Saves the user's answer. Idempotent - duplicate submissions for the same day are ignored. */
+/**
+ * Saves the user's answer and returns the answer stored for today. Idempotent: if the
+ * account already answered today (on another device, or before signing in elsewhere),
+ * nothing is overwritten and that earlier answer comes back instead.
+ */
 export async function saveDailyChallengeScore(params: {
   questionId: string
   isCorrect: boolean
-}): Promise<{ ok: boolean; error?: string }> {
+}): Promise<{ ok: true; record: DailyChallengeRecord } | { ok: false; error: string }> {
   const { userId } = await auth()
   if (!userId) return { ok: false, error: 'not_authenticated' }
 
   const supabase = createSupabaseClient()
   const today = await getTodayDateString()
+  const columns = 'challenge_date, question_id, is_correct, answered_at'
 
-  const { error } = await supabase.from('nhl_stats_master_daily_challenge_scores').upsert(
-    {
-      user_id: userId,
-      challenge_date: today,
-      question_id: params.questionId,
-      is_correct: params.isCorrect,
-      answered_at: new Date().toISOString(),
-    },
-    { onConflict: 'user_id,challenge_date', ignoreDuplicates: true },
-  )
+  const { data: inserted, error } = await supabase
+    .from('nhl_stats_master_daily_challenge_scores')
+    .upsert(
+      {
+        user_id: userId,
+        challenge_date: today,
+        question_id: params.questionId,
+        is_correct: params.isCorrect,
+        answered_at: new Date().toISOString(),
+      },
+      { onConflict: 'user_id,challenge_date', ignoreDuplicates: true },
+    )
+    .select(columns)
+    .maybeSingle()
 
   if (error) {
     console.error('[daily-challenge] saveDailyChallengeScore error:', error)
     return { ok: false, error: error.message }
   }
+  if (inserted) return { ok: true, record: inserted }
 
-  return { ok: true }
+  // Already answered today: the upsert was ignored, so return the stored answer.
+  const existing = await getMyDailyChallengeScore()
+  return existing ? { ok: true, record: existing } : { ok: false, error: 'not_saved' }
 }
 
 /**
