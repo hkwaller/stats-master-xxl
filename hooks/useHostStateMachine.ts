@@ -6,10 +6,10 @@ import { CAREER_REVEAL_INTERVAL_MS } from '@/types/game'
 
 type Mutations = {
   refreshCareerData: (args: { requesterId: string; careers: CareerQuestion[] }) => void
-  tickCountdown: (id: string) => void
+  tickCountdown: (args: { requesterId: string; from: number }) => void
   nextQuestion: (args: { requesterId: string; choices: string[] }) => void
   nextCareerRound: (args: { requesterId: string }) => void
-  revealNextCareerSeason: (id: string) => void
+  revealNextCareerSeason: (args: { requesterId: string; count: number }) => void
   revealCareerAnswer: (id: string) => void
   nextH2HRound: (args: { requesterId: string }) => void
   nextHLRound: (args: { requesterId: string }) => void
@@ -80,7 +80,7 @@ export function useHostStateMachine(
   useEffect(() => {
     if (!isHost || !game || game.pausedAt) return
     if (game.command !== 'starting' || game.countdownTime <= 0) return
-    const timer = setTimeout(() => tickCountdown(myId), 1000)
+    const timer = setTimeout(() => tickCountdown({ requesterId: myId, from: game.countdownTime }), 1000)
     return () => clearTimeout(timer)
   }, [isHost, game?.pausedAt, game?.command, game?.countdownTime, myId, tickCountdown])
 
@@ -118,7 +118,7 @@ export function useHostStateMachine(
       if (revealedSeasonCount >= careerSeasons.length) {
         revealCareerAnswer(myId)
       } else {
-        revealNextCareerSeason(myId)
+        revealNextCareerSeason({ requesterId: myId, count: revealedSeasonCount + 1 })
       }
     }, Math.max(0, deadline - Date.now()))
 

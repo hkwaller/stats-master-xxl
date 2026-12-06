@@ -332,7 +332,7 @@ export default function LandingPage() {
         <RinkBackground orient="h" />
       </div>
 
-      <div data-theme="ice" className="flex flex-col">
+      <div data-theme="ice" data-scheme="auto" className="flex flex-col">
         <section
           className="mx-auto w-full max-w-[1180px] px-5 pt-16 pb-20 md:px-10"
           aria-labelledby="modes-title"

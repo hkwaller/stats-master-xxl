@@ -253,7 +253,7 @@ export default function PlayerPage({ params: paramsPromise }: PlayerPageProps) {
   }
 
   const shell = (children: React.ReactNode, opts: { theme?: 'ice' | 'arena'; rink?: boolean } = {}) => (
-    <main data-theme={opts.theme ?? 'ice'} className="sm-has-rink min-h-dvh" onFocus={onFieldFocus} onBlur={onFieldBlur}>
+    <main data-theme={opts.theme ?? 'ice'} data-scheme="auto" className="sm-has-rink min-h-dvh" onFocus={onFieldFocus} onBlur={onFieldBlur}>
       <div className="sm-phone">{children}</div>
       {opts.rink !== false && <RinkBackground fixed orient="v" />}
     </main>
@@ -407,7 +407,7 @@ export default function PlayerPage({ params: paramsPromise }: PlayerPageProps) {
         )}
         <IceModal open={dressing !== null} onClose={() => setDressing(null)} label="Change sweater">
           {dressing && (
-            <div data-theme="ice" className="-m-6 flex flex-col gap-4 p-6" style={{ borderRadius: 'var(--radius-panel)' }}>
+            <div data-theme="ice" data-scheme="auto" className="-m-6 flex flex-col gap-4 p-6" style={{ borderRadius: 'var(--radius-panel)' }}>
               <div className="flex items-center gap-4">
                 <Jersey jersey={dressing} name={me?.name} size={110} />
                 <h2 className="phone-title m-0 uppercase">Change sweater</h2>

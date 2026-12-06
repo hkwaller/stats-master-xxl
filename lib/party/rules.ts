@@ -259,11 +259,14 @@ function setGamePaused(
   }
 }
 
-function tickCountdown(game: GameState, requesterId: string) {
+/** `from` is the number the host saw, so a repeated tick cannot skip a second. */
+function tickCountdown(game: GameState, args: string | { requesterId: string; from: number }) {
   if (!game || game.pausedAt) return
+  const requesterId = typeof args === 'string' ? args : args.requesterId
   const hostId = game.hostId as string
   if (requesterId !== hostId) return
   const current = (game.countdownTime as number) ?? 0
+  if (typeof args !== 'string' && args.from !== current) return
   if (current <= 1) {
     game.countdownTime = 0
     game.command = 'question'
@@ -630,8 +633,18 @@ function nextCareerRound(
   game.command = 'answering'
 }
 
-function revealNextCareerSeason(game: GameState, requesterId: string) {
+/**
+ * `count` is how many seasons should be showing after this reveal. A repeated or
+ * stale timer (a second host tab, or a snapshot that briefly rolls the host back)
+ * then reveals nothing instead of a second season. A bare id is still accepted
+ * from pages loaded before this change.
+ */
+function revealNextCareerSeason(
+  game: GameState,
+  args: string | { requesterId: string; count: number },
+) {
   if (!game || game.pausedAt) return
+  const requesterId = typeof args === 'string' ? args : args.requesterId
   const hostId = game.hostId as string
   if (requesterId !== hostId) return
   const command = game.command as string
@@ -641,6 +654,7 @@ function revealNextCareerSeason(game: GameState, requesterId: string) {
   if (game.buzzedInPlayerId) return // answering owns the board until submission
   const careerSeasons = (game.careerSeasons as unknown as Question[]) || []
   const current = (game.revealedSeasonCount as number) ?? 0
+  if (typeof args !== 'string' && args.count !== current + 1) return
   if (current < careerSeasons.length) {
     game.revealedSeasonCount = current + 1
   }

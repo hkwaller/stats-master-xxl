@@ -75,7 +75,7 @@ export default function ConnectPage({ params }: ConnectPageProps) {
 
   const nameId = 'join-name'
   return (
-    <main data-theme="ice" className="sm-has-rink min-h-dvh">
+    <main data-theme="ice" data-scheme="auto" className="sm-has-rink min-h-dvh">
       <div className="sm-phone" style={{ gap: 18, paddingTop: 20 }}>
         <header className="flex items-center justify-between">
           <Wordmark size={26} />
