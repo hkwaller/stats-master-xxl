@@ -348,3 +348,39 @@ describe('jerseys', () => {
     ).not.toBeNull()
   })
 })
+
+describe('repeated host timers', () => {
+  it('a repeated countdown tick does not skip a second', () => {
+    let s = room()
+    s = apply(s, 'host', {
+      type: 'saveSettings',
+      args: { requesterId: 'host', config: { ...DEFAULT_SETUP, gameMode: 'classic', questionCount: 1 } },
+    })
+    s = apply(s, 'host', {
+      type: 'startGame',
+      args: { requesterId: 'host', bossToken: 't', gameMode: 'classic', questionSequence: [q] },
+    })
+    expect(s.countdownTime).toBe(3)
+    const tick = { type: 'tickCountdown', args: { requesterId: 'host', from: 3 } } as RoomAction
+    expect(parseRoomAction(tick)).toEqual(tick)
+    s = apply(s, 'host', tick)
+    expect(apply(s, 'host', tick)).toBe(s)
+    expect(s.countdownTime).toBe(2)
+  })
+
+  it('career: a repeated season reveal shows one season, not two', () => {
+    let s = next(start('career'))
+    expect(s.revealedSeasonCount).toBe(1)
+    const reveal = { type: 'revealNextCareerSeason', args: { requesterId: 'host', count: 2 } } as RoomAction
+    expect(parseRoomAction(reveal)).toEqual(reveal)
+    s = apply(s, 'host', reveal)
+    expect(s.revealedSeasonCount).toBe(2)
+    // A second host tab, or a stale snapshot re-arming the same timer, sends it again.
+    expect(apply(s, 'host', reveal)).toBe(s)
+    s = apply(s, 'host', { type: 'revealNextCareerSeason', args: { requesterId: 'host', count: 3 } })
+    expect(s.revealedSeasonCount).toBe(3)
+    // Pages loaded before the change still send the bare id.
+    s = apply(s, 'host', { type: 'revealNextCareerSeason', args: 'host' })
+    expect(s.revealedSeasonCount).toBe(4)
+  })
+})

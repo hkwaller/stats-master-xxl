@@ -320,9 +320,11 @@ export default function LobbyPage({ params }: LobbyPageProps) {
 
   if (wide === null) return <main data-theme="arena" className="min-h-dvh" />
 
+  // The lobby is the host's screen, like setup, so it stays in the arena theme on
+  // a phone too. Only the layout changes below 1024px.
   if (!wide) {
     return (
-      <main data-theme="ice" className="sm-has-rink min-h-dvh">
+      <main data-theme="arena" className="sm-has-rink min-h-dvh">
         <div className="sm-phone">
           <header className="flex items-center justify-between">
             <Wordmark size={26} />
