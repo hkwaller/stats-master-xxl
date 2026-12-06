@@ -9,7 +9,7 @@ import { RinkBackground } from '@/components/ice/RinkBackground'
  */
 export function PublicLegal({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col" data-theme="ice">
+    <div className="flex min-h-dvh flex-col" data-theme="ice" data-scheme="auto">
       <header data-theme="arena" className="sm-has-rink sm-redline overflow-hidden">
         <div className="mx-auto flex w-full max-w-[880px] flex-col gap-10 px-5 pt-6 pb-12 md:px-10">
           <nav className="flex items-center justify-between gap-4" aria-label="Site">

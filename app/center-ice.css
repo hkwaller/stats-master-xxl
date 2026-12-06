@@ -68,6 +68,38 @@
   --color-rink-red-strong: rgba(232, 51, 58, 0.3);
 }
 
+/* Phone surfaces marked data-scheme="auto" follow the device: on a phone set to
+   dark mode they take the arena values. TV cards and previews keep plain "ice". */
+@media (prefers-color-scheme: dark) {
+  [data-theme='ice'][data-scheme='auto'] {
+    color-scheme: dark;
+    --color-ground: #0a1622;
+    --color-panel: #13263a;
+    --color-panel-glass: rgba(19, 38, 58, 0.92);
+    --color-sunk: #0e1e2f;
+    --color-track: #0a1622;
+    --color-inverse: #f2f6f9;
+    --color-on-inverse: #0a1622;
+    --color-on-inverse-2: #3e5366;
+    --color-text: #f2f6f9;
+    --color-text-2: #d5dfe8;
+    --color-text-muted: #9fb2c4;
+    --color-text-faint: #5b7287;
+    --color-line: #1e3349;
+    --color-line-strong: #36506a;
+    --color-lamp-text: #ff6b70;
+    --color-lamp-tint: rgba(232, 51, 58, 0.14);
+    --color-blue-text: #7fa8f5;
+    --color-focus: var(--color-blue-text);
+    --color-blue-tint: #dcebff;
+    --color-warn: #f2c14e;
+    --color-rink-boards: rgba(242, 246, 249, 0.1);
+    --color-rink-red: rgba(232, 51, 58, 0.2);
+    --color-rink-blue: rgba(47, 111, 228, 0.26);
+    --color-rink-red-strong: rgba(232, 51, 58, 0.35);
+  }
+}
+
 :root {
   --space-1: 4px;
   --space-2: 8px;

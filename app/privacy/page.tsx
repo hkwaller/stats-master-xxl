@@ -29,7 +29,7 @@ const s = privacySections('en', { game: 'Stats Master', inPlayamApp: false, umam
 
 export default function Page() {
   return (
-    <div data-theme="ice" className="sm-has-rink relative min-h-dvh">
+    <div data-theme="ice" data-scheme="auto" className="sm-has-rink relative min-h-dvh">
       <PlayamPrivacy
         game="Stats Master"
         updated="2026-12-04"

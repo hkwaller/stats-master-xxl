@@ -178,7 +178,7 @@ function Swatches({ label, value, block, onPick }: { label: string; value: strin
                 padding: 0,
                 borderRadius: '50%',
                 background: c.hex,
-                border: '2px solid rgba(10,22,34,0.2)',
+                border: '2px solid var(--color-line-strong)',
                 boxShadow: selected ? 'inset 0 0 0 3px var(--color-ground), 0 0 0 3px var(--color-text)' : 'none',
                 opacity: blocked ? 0.25 : 1,
                 cursor: blocked ? 'not-allowed' : 'pointer',
