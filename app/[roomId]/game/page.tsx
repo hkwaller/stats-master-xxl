@@ -6,7 +6,7 @@
  * this page also drives the state machine and holds the controls.
  */
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, FastForward, Lightbulb, Play, Snowflake } from 'lucide-react'
 import { useStorage } from '@/lib/party/client'
@@ -47,8 +47,37 @@ interface GamePageProps {
 
 const QUESTION_SECONDS = 30
 
-function fullName(q: Question): string {
-  return `${q.firstName} ${q.lastName}`.trim()
+/** The answer's name, one word per line, as large as it goes without spilling out of its column. */
+function RevealName({ first, last }: { first: string; last: string }) {
+  const ref = useRef<HTMLHeadingElement>(null)
+  const [size, setSize] = useState(148)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    let live = true
+    const fit = () => {
+      if (!live) return
+      let next = 148
+      el.style.fontSize = `${next}px`
+      while (next > 48 && el.scrollWidth > el.clientWidth + 1) {
+        next -= 4
+        el.style.fontSize = `${next}px`
+      }
+      setSize(next)
+    }
+    fit()
+    document.fonts?.ready.then(fit)
+    return () => {
+      live = false
+    }
+  }, [first, last])
+  return (
+    <h1 ref={ref} className="sm-display m-0 sm-name-in" style={{ fontSize: size, lineHeight: 0.85 }}>
+      {first}
+      <br />
+      {last}
+    </h1>
+  )
 }
 
 const season = (s: string) => s.replace('-', '–')
@@ -271,12 +300,8 @@ export default function GamePage({ params: paramsPromise }: GamePageProps) {
                     </figcaption>
                   </figure>
                 )}
-                <div className="flex min-w-0 flex-col gap-3 pb-7">
-                  <h1 className="sm-display m-0 sm-name-in" style={{ fontSize: fullName(q).length > 16 ? 112 : 148, lineHeight: 0.85 }}>
-                    {q.firstName}
-                    <br />
-                    {q.lastName}
-                  </h1>
+                <div className="flex min-w-0 flex-1 flex-col gap-3 pb-7">
+                  <RevealName first={q.firstName} last={q.lastName} />
                   <div style={{ fontSize: 24, color: 'var(--color-text-2)' }}>
                     {[q.teamNames, POSITIONS[q.positionCode] ?? q.positionCode, season(q.season)].filter(Boolean).join(' · ')}
                   </div>
