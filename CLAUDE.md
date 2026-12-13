@@ -37,6 +37,12 @@ rules, `reducer.ts` enforces signed identities and phases, and `protocol.ts` val
 socket payloads. Components use the existing hooks in `lib/party/mutations.ts`
 and selectors in `client.tsx`. See `party/README.md` for local setup and deployment.
 
+Room Worker deploys are deferred (`code_update_strategy` in `party/wrangler.jsonc`, up to 2 h): a room can
+load state saved by the previous version, and old pages can talk to the new Worker. So room protocol and game
+state changes must be additive for one release: a new field gets a default and new code copes with it missing
+from a saved room, and old action shapes stay accepted. Urgent deploys pass
+`--durable-objects-code-update-mode immediate` to `wrangler deploy`.
+
 ## Scoring
 
 - Correct answer: 100 pts base
