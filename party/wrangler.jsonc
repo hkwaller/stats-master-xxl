@@ -3,7 +3,13 @@
   "name": "stats-master-party",
   "main": "server.ts",
   "compatibility_date": "2026-09-01",
-  "durable_objects": { "bindings": [{ "name": "Room", "class_name": "Room" }] },
+  "durable_objects": {
+    "bindings": [{ "name": "Room", "class_name": "Room" }],
+    // A deploy waits for each room to go quiet (hibernate) before it takes the new code, so a game in
+    // progress finishes on the code it started on. After 2 h a busy room is reset and reloads from
+    // storage. Urgent fix: deploy with --durable-objects-code-update-mode immediate.
+    "code_update_strategy": { "mode": "deferred", "max_delay": 7200 }
+  },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
   "observability": { "enabled": true }
 }
