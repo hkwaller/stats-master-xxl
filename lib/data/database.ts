@@ -268,8 +268,8 @@ async function getCareerRows(columns: string, playerIds?: number[]): Promise<DbR
 }
 
 /** Compact metadata only: no player names or answer statistics are sent to setup. */
-export async function getCareerEligibility(): Promise<CareerEligibility[]> {
-  const rows = await getCareerRows('player_id, season_id, points, era')
+export async function getCareerEligibility(playerIds?: number[]): Promise<CareerEligibility[]> {
+  const rows = await getCareerRows('player_id, season_id, points, era', playerIds)
   const byPlayer = new Map<number, CareerEligibility>()
   const seen = new Set<string>()
   for (const row of rows) {
@@ -283,6 +283,28 @@ export async function getCareerEligibility(): Promise<CareerEligibility[]> {
     byPlayer.set(row.player_id, career)
   }
   return [...byPlayer.values()]
+}
+
+/**
+ * Eligibility for only the players with a season of at least `minPoints`: a few thousand
+ * rows instead of the whole table, for the daily career's pool.
+ */
+export async function getCareerEligibilityAbove(minPoints: number): Promise<CareerEligibility[]> {
+  const db = createSupabaseClient()
+  const ids = new Set<number>()
+  // Paged: Supabase caps a response at 1,000 rows, and a lower bar means more seasons than that.
+  for (let offset = 0; ; offset += 1000) {
+    const { data, error } = await db
+      .from('nhl_player_seasons')
+      .select('player_id')
+      .gte('points', minPoints)
+      .order('id')
+      .range(offset, offset + 999)
+    if (error) throw new Error(`getCareerEligibilityAbove: ${error.message}`)
+    for (const row of data ?? []) ids.add(row.player_id as number)
+    if (!data || data.length < 1000) break
+  }
+  return ids.size ? getCareerEligibility([...ids]) : []
 }
 
 async function getCareerCandidateIds(options: CareerOptions): Promise<number[]> {
