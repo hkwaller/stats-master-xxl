@@ -274,7 +274,7 @@ export function DailyCareer() {
   const total = game.seasons.length
 
   if (game.result) {
-    return <Done game={game} result={game.result} isSignedIn={!!isSignedIn} isLoaded={isLoaded} />
+    return <Done game={game} result={game.result} isSignedIn={!!isSignedIn} isLoaded={isLoaded} narrow={narrow} />
   }
 
   if (!game.startedAt) {
@@ -542,7 +542,7 @@ function Mark({ mark, children }: { mark: ClueMark; children: React.ReactNode })
   const Icon = MARK_ICON[mark]
   return (
     <span className="inline-flex items-center gap-1" style={{ fontSize: 13, lineHeight: 1.3, fontWeight: mark === 'no' ? 600 : 800, color: mark === 'no' ? 'var(--color-text-muted)' : 'var(--color-text)' }}>
-      <Icon size={14} strokeWidth={3.2} aria-hidden style={{ flex: 'none' }} />
+      <Icon size={14} strokeWidth={3} aria-hidden style={{ flex: 'none' }} />
       {children}
     </span>
   )
@@ -564,7 +564,7 @@ function Clue({ label, mark, children }: { label: string; mark: ClueMark; childr
     >
       <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase', color: yes ? 'var(--color-on-inverse-2)' : 'var(--color-text-muted)' }}>{label}</span>
       <span className="flex items-center gap-1.5" style={{ fontSize: 14, fontWeight: mark === 'no' ? 600 : 700, lineHeight: 1.2 }}>
-        <Icon size={15} strokeWidth={3.2} aria-hidden style={{ flex: 'none' }} />
+        <Icon size={15} strokeWidth={3} aria-hidden style={{ flex: 'none' }} />
         <span className="min-w-0 break-words">{children}</span>
       </span>
     </span>
@@ -573,7 +573,7 @@ function Clue({ label, mark, children }: { label: string; mark: ClueMark; childr
 
 // ─── Done for today ───────────────────────────────────────────────────────────
 
-function Done({ game, result, isSignedIn, isLoaded }: { game: Game; result: DailyCareerResult; isSignedIn: boolean; isLoaded: boolean }) {
+function Done({ game, result, isSignedIn, isLoaded, narrow }: { game: Game; result: DailyCareerResult; isSignedIn: boolean; isLoaded: boolean; narrow: boolean }) {
   const [board, setBoard] = useState(false)
   const [copied, setCopied] = useState(false)
   const total = game.seasons.length
@@ -595,8 +595,6 @@ function Done({ game, result, isSignedIn, isLoaded }: { game: Game; result: Dail
       // Share sheet dismissed, or no clipboard access: nothing to do.
     }
   }
-
-  const narrow = useMediaQuery(NARROW) ?? false
 
   return (
     <div className="flex flex-col gap-5">
