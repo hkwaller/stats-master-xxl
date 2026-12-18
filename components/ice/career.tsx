@@ -9,6 +9,9 @@ export { careerWorth } from '@/lib/room-view'
 // Past `fold` rows the oldest seasons fold into one summary row, so a 25-season
 // career never scrolls.
 
+/** What a row needs; the daily challenge sends these numbers without the player's name. */
+export type CareerRow = Pick<Question, 'seasonId' | 'season' | 'gamesPlayed' | 'goals' | 'assists' | 'points' | 'penaltyMinutes'> & { teamAbbrevs?: string }
+
 const BANDS = [CAREER_SCORE_TIERS.tier1, CAREER_SCORE_TIERS.tier2, CAREER_SCORE_TIERS.tier3, CAREER_SCORE_TIERS.tier4]
 
 /** Four bands (150, 100, 75, 50) filling as the career unfolds. */
@@ -42,23 +45,26 @@ export function CareerTable({
   showTeam,
   size = 'tv',
   fold = 12,
+  seasonCol = '1.4fr',
   footer,
 }: {
-  seasons: Question[]
+  seasons: CareerRow[]
   shown: number
   showYears: boolean
   showTeam: boolean
   size?: 'tv' | 'phone'
   fold?: number
+  /** Width of the season column; a narrow card passes a floor so the year never wraps. */
+  seasonCol?: string
   footer?: React.ReactNode
 }) {
   const visible = seasons.slice(0, shown)
   const folded = visible.length > fold ? visible.slice(0, visible.length - (fold - 1)) : []
   const rows = folded.length ? visible.slice(folded.length) : visible
   const tv = size === 'tv'
-  const cols = showTeam ? '1.4fr 1fr 1fr 1fr 1fr 1fr 1.2fr' : '1.4fr 1fr 1fr 1fr 1fr 1.2fr'
+  const cols = showTeam ? `${seasonCol} 1fr 1fr 1fr 1fr 1fr 1.2fr` : `${seasonCol} 1fr 1fr 1fr 1fr 1.2fr`
   const sum = (k: 'gamesPlayed' | 'goals' | 'assists' | 'points' | 'penaltyMinutes') => folded.reduce((n, s) => n + (s[k] ?? 0), 0)
-  const label = (s: Question, i: number) => (showYears ? s.season.replace('-', '–') : `Season ${i + 1}`)
+  const label = (s: CareerRow, i: number) => (showYears ? s.season.replace('-', '–') : `Season ${i + 1}`)
   const cell = { textAlign: 'right' as const }
   return (
     <div className="flex flex-col overflow-hidden" style={{ borderRadius: tv ? 20 : 14, background: tv ? 'var(--color-sunk)' : 'var(--color-panel)' }}>
@@ -106,7 +112,7 @@ export function CareerTable({
               borderBottom: '1px solid var(--color-line)',
             }}
           >
-            <span>{label(s, i)}</span>
+            <span style={{ whiteSpace: 'nowrap' }}>{label(s, i)}</span>
             {showTeam && <span style={{ color: 'var(--color-text-2)' }}>{s.teamAbbrevs}</span>}
             <span style={cell}>{s.gamesPlayed}</span>
             <span style={cell}>{s.goals}</span>

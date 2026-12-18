@@ -332,6 +332,32 @@ export async function getCareersForPlayers(playerIds: number[]): Promise<CareerQ
   })
 }
 
+/**
+ * The career behind a typed name (full name, or a last name alone), for comparing a wrong
+ * daily guess with the answer. Two players with the same name: the higher scorer.
+ */
+export async function findCareerByName(name: string): Promise<CareerQuestion | null> {
+  const normalize = (v: string) => v.toLowerCase().trim().replace(/\s+/g, ' ')
+  const wanted = normalize(name)
+  const lastWord = wanted.split(' ').pop()
+  if (!lastWord) return null
+  const { data, error } = await createSupabaseClient()
+    .from('nhl_player_seasons')
+    .select('player_id, first_name, last_name, points')
+    .ilike('last_name', `%${lastWord.replace(/[\\%_]/g, '\\$&')}`)
+    .limit(3000)
+  if (error) throw new Error(`findCareerByName: ${error.message}`)
+  const totals = new Map<number, number>()
+  for (const row of data ?? []) {
+    if (normalize(`${row.first_name} ${row.last_name}`) !== wanted && normalize(row.last_name) !== wanted) continue
+    totals.set(row.player_id, (totals.get(row.player_id) ?? 0) + (row.points ?? 0))
+  }
+  const best = [...totals.entries()].sort((a, b) => b[1] - a[1])[0]
+  if (!best) return null
+  const [career] = await getCareersForPlayers([best[0]])
+  return career ?? null
+}
+
 /** Count uses the same full-career eligibility rules as question generation. */
 export async function getCareerPlayerCount(options: CareerOptions): Promise<number> {
   return (await getCareerCandidateIds(options)).length

@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     // Server-rendered text changes daily (yesterday's answer).
     { url: `${SITE_URL}/daily`, changeFrequency: 'daily' },
+    { url: `${SITE_URL}/daily/career`, changeFrequency: 'daily' },
     {
       url: `${SITE_URL}/privacy`,
     },

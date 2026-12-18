@@ -24,6 +24,10 @@ export function DailyAbout() {
         leaderboard, which ranks the fastest correct answers today and the most correct answers
         this week, this month, this year and all time.
       </p>
+      <p>
+        Want more than one season to go on? The <a href="/daily/career">daily career</a> shows a
+        skater&apos;s whole career, one season at a time, and pays more the earlier you name him.
+      </p>
     </section>
   )
 }
