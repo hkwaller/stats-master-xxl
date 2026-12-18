@@ -6,6 +6,8 @@ interface UsePlayerSearchOptions {
   value: string;
   setValue: (name: string) => void;
   onSubmit: (name: string) => void;
+  /** The list is drawn bottom to top (it opens above the field), so the arrow keys swap. */
+  reversed?: boolean;
 }
 
 interface UsePlayerSearchResult {
@@ -24,6 +26,7 @@ export function usePlayerSearch({
   value,
   setValue,
   onSubmit,
+  reversed = false,
 }: UsePlayerSearchOptions): UsePlayerSearchResult {
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -41,7 +44,8 @@ export function usePlayerSearch({
       );
       if (res.ok) {
         const data = (await res.json()) as { names: string[] };
-        setSuggestions(data.names.slice(0, 8));
+        // Two players can share a name; the list shows names only, so show each once.
+        setSuggestions([...new Set(data.names)].slice(0, 8));
         setActiveIndex(-1);
       }
     } catch {
@@ -64,7 +68,9 @@ export function usePlayerSearch({
   }
 
   function handleKeyDown(e: React.KeyboardEvent) {
-    if (e.key === "ArrowDown") {
+    const towardsNext = reversed ? "ArrowUp" : "ArrowDown";
+    const towardsPrevious = reversed ? "ArrowDown" : "ArrowUp";
+    if (e.key === towardsNext) {
       e.preventDefault();
       // Not inside the state updater: that runs while rendering, and setValue belongs to the parent.
       const next = Math.min(activeIndex + 1, suggestions.length - 1);
@@ -74,7 +80,7 @@ export function usePlayerSearch({
       return;
     }
 
-    if (e.key === "ArrowUp") {
+    if (e.key === towardsPrevious) {
       e.preventDefault();
       const next = Math.max(activeIndex - 1, -1);
       setActiveIndex(next);

@@ -26,6 +26,10 @@ interface PlayerNameInputProps {
   placeholder?: string
   submitLabel?: string
   autoFocus?: boolean
+  /** 'inline' puts the button beside the field, for a bar docked to the bottom of the page. */
+  layout?: 'stacked' | 'inline'
+  /** Always open the list above the field, best match nearest the field. */
+  openUp?: boolean
 }
 
 /**
@@ -41,6 +45,8 @@ export function PlayerNameInput({
   placeholder = 'Full name or last name',
   submitLabel = 'Lock in',
   autoFocus = false,
+  layout = 'stacked',
+  openUp = false,
 }: PlayerNameInputProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const anchorRef = useRef<HTMLDivElement>(null)
@@ -57,7 +63,7 @@ export function PlayerNameInput({
     handleSuggestionPick,
     handleFocus,
     handleBlur,
-  } = usePlayerSearch({ value, setValue, onSubmit })
+  } = usePlayerSearch({ value, setValue, onSubmit, reversed: openUp })
 
   const isOpen = showSuggestions && suggestions.length > 0 && !disabled
   useLayoutEffect(() => {
@@ -71,7 +77,7 @@ export function PlayerNameInput({
       const below = Math.max(0, bottom - rect.bottom - 12)
       const above = Math.max(0, rect.top - top - 12)
       const desired = Math.min(320, suggestions.length * 54)
-      const openAbove = below < desired && above > below
+      const openAbove = openUp || (below < desired && above > below)
       const maxHeight = Math.min(320, openAbove ? above : below)
       setPlacement(previous => previous.above === openAbove && previous.maxHeight === maxHeight
         ? previous : { above: openAbove, maxHeight })
@@ -90,7 +96,9 @@ export function PlayerNameInput({
       window.visualViewport?.removeEventListener('scroll', measure)
       observer.disconnect()
     }
-  }, [isOpen, suggestions.length])
+  }, [isOpen, suggestions.length, openUp])
+
+  const inline = layout === 'inline'
 
   useLayoutEffect(() => {
     if (isOpen && activeIndex >= 0) {
@@ -105,8 +113,8 @@ export function PlayerNameInput({
 
   return (
     <div ref={anchorRef} className={`relative min-w-0 ${isOpen ? 'z-50' : ''}`}>
-      <div className="flex flex-col gap-2.5">
-        <div className="sm-field">
+      <div className={inline ? 'flex items-stretch gap-2' : 'flex flex-col gap-2.5'}>
+        <div className={inline ? 'sm-field sm-field--dock' : 'sm-field'}>
           <input
             ref={inputRef}
             value={value}
@@ -127,7 +135,7 @@ export function PlayerNameInput({
             autoFocus={autoFocus}
           />
         </div>
-        <button type="button" onClick={handleSubmit} disabled={disabled || !value.trim()} className="sm-btn sm-btn--primary sm-btn--block">
+        <button type="button" onClick={handleSubmit} disabled={disabled || !value.trim()} className={inline ? 'sm-btn sm-btn--primary shrink-0' : 'sm-btn sm-btn--primary sm-btn--block'}>
           {submitLabel}
         </button>
       </div>
@@ -143,10 +151,10 @@ export function PlayerNameInput({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.14, ease: 'easeOut' }}
-            className="absolute inset-x-0 z-50 overflow-y-auto overscroll-contain"
+            className={`absolute inset-x-0 z-50 overflow-y-auto overscroll-contain ${openUp ? 'flex flex-col-reverse' : ''}`}
             style={{
               top: placement.above ? undefined : 60,
-              bottom: placement.above ? 'calc(100% + 4px)' : undefined,
+              bottom: placement.above ? `calc(100% + ${openUp ? 8 : 4}px)` : undefined,
               maxHeight: placement.maxHeight,
               borderRadius: 14,
               background: 'var(--color-panel)',
@@ -163,7 +171,7 @@ export function PlayerNameInput({
                 tabIndex={-1}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => handleSuggestionPick(name)}
-                className="block min-h-[52px] w-full px-4 py-3 text-left break-words"
+                className="block min-h-[52px] w-full shrink-0 px-4 py-3 text-left break-words"
                 style={{
                   fontFamily: 'var(--font-body)',
                   fontWeight: 500,

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ChevronLeft } from 'lucide-react'
 import { DailyCareer } from '@/components/game/DailyCareer'
 import { DailyCareerAbout } from '@/components/game/DailyCareerAbout'
 import { YesterdayCareer } from '@/components/game/YesterdayCareer'
@@ -37,39 +36,45 @@ export default async function DailyCareerPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col" data-theme="ice" data-scheme="auto">
+    <div className="sm-dc-page flex min-h-dvh flex-col" data-theme="ice" data-scheme="auto">
       <header data-theme="arena" className="sm-has-rink sm-redline overflow-hidden">
-        <div className="mx-auto flex w-full max-w-[880px] flex-col gap-8 px-5 pt-6 pb-10 md:px-10">
-          <nav className="flex items-center justify-between gap-4" aria-label="Site">
-            <Link href="/" className="sm-display no-underline" style={{ fontSize: 28, color: 'var(--color-text)' }}>
+        <div className="mx-auto flex w-full max-w-[1168px] flex-col gap-5 px-4 pt-4 pb-8 md:px-10">
+          <nav className="flex items-center justify-between gap-3" aria-label="Site">
+            <Link href="/" className="sm-display whitespace-nowrap no-underline" style={{ fontSize: 28, color: 'var(--color-text)' }}>
               Stats Master
             </Link>
-            <Link href="/daily" className="flex min-h-11 items-center gap-1.5 no-underline" style={{ fontSize: 16, fontWeight: 600, color: 'var(--color-text-2)' }}>
-              <ChevronLeft size={20} strokeWidth={2.2} aria-hidden />
-              Daily season
-            </Link>
+            <div className="flex" style={{ padding: 4, borderRadius: 12, background: 'var(--color-panel)' }}>
+              <Link href="/daily" className="flex min-h-11 items-center no-underline" style={{ padding: '0 12px', borderRadius: 9, whiteSpace: 'nowrap', fontSize: 14, fontWeight: 700, color: 'var(--color-text-2)' }}>
+                <span className="sr-only sm:not-sr-only">Daily&nbsp;</span>
+                <span className="capitalize sm:normal-case">season</span>
+              </Link>
+              <span aria-current="page" className="flex min-h-11 items-center" style={{ padding: '0 12px', borderRadius: 9, whiteSpace: 'nowrap', fontSize: 14, fontWeight: 700, background: 'var(--color-inverse)', color: 'var(--color-on-inverse)' }}>
+                <span className="sr-only sm:not-sr-only">Daily&nbsp;</span>
+                <span className="capitalize sm:normal-case">career</span>
+              </span>
+            </div>
           </nav>
-          <div className="flex flex-col gap-2">
+          <div className="sm-dc-title flex flex-col gap-1.5">
             <span className="flex items-center gap-2.5">
               <span className="sm-label" style={{ color: 'var(--color-lamp-text)' }}>
                 Daily career
               </span>
               <TodayLabel />
             </span>
-            <h1 className="sm-display m-0" style={{ fontSize: 'clamp(44px, 7vw, 76px)', lineHeight: 0.9 }}>
+            <h1 className="sm-display m-0" style={{ fontSize: 'clamp(40px, 5vw, 56px)', lineHeight: 0.9 }}>
               Whose career is this?
             </h1>
-            <p className="m-0" style={{ fontSize: 17, lineHeight: 1.5, color: 'var(--color-text-2)' }}>
+            <p className="m-0" style={{ fontSize: 16, lineHeight: 1.5, color: 'var(--color-text-2)' }}>
               Same career for everyone. A season every 3 seconds. A new one at midnight UTC.
             </p>
           </div>
-          <section aria-label="Today’s career" style={{ padding: 22, borderRadius: 'var(--radius-panel)', background: 'var(--color-panel-glass)', border: '1px solid var(--color-line-strong)' }}>
+          <section aria-label="Today’s career" className="sm-dc-game" style={{ borderRadius: 'var(--radius-panel)', background: 'var(--color-panel-glass)', border: '1px solid var(--color-line-strong)' }}>
             <DailyCareer />
           </section>
         </div>
         <RinkBackground orient="h" />
       </header>
-      <main className="sm-legal mx-auto w-full max-w-[880px] flex-1 px-5 py-12 md:px-10">
+      <main className="sm-legal mx-auto w-full max-w-[1168px] flex-1 px-4 py-10 md:px-10">
         {yesterday && <YesterdayCareer career={yesterday} dateKey={yesterdayKey} />}
         <DailyCareerAbout />
       </main>
