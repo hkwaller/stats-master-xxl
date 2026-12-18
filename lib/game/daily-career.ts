@@ -7,8 +7,12 @@ import type { CareerEligibility } from './career-pool'
 // the share of the career showing. Unlike the party round it does not end with the last
 // season: the answer still pays the lowest band. Three guesses, CAREER_PENALTY_MS apart.
 
-/** Guessable players only: a 100-point season and a career long enough to watch unfold. */
+/**
+ * Guessable players only: a 100-point season or 800 career points, and a career long enough
+ * to watch unfold. The career bar lets in stars who never had a 100-point year.
+ */
 export const DAILY_CAREER_MIN_BEST_POINTS = 100
+export const DAILY_CAREER_MIN_CAREER_POINTS = 800
 export const DAILY_CAREER_MIN_SEASONS = 8
 export const DAILY_CAREER_MAX_GUESSES = 3
 
@@ -27,7 +31,11 @@ export function toSeasonLine(season: Question): CareerSeasonLine {
 
 export function dailyCareerPool(pool: CareerEligibility[]): number[] {
   return pool
-    .filter((c) => c.seasons >= DAILY_CAREER_MIN_SEASONS && c.bestPoints >= DAILY_CAREER_MIN_BEST_POINTS)
+    .filter(
+      (c) =>
+        c.seasons >= DAILY_CAREER_MIN_SEASONS &&
+        (c.bestPoints >= DAILY_CAREER_MIN_BEST_POINTS || (c.totalPoints ?? 0) >= DAILY_CAREER_MIN_CAREER_POINTS),
+    )
     .map((c) => c.playerId)
     .sort((a, b) => a - b)
 }

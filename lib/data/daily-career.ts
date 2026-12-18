@@ -1,15 +1,24 @@
 import 'server-only'
 
 import { unstable_cache } from 'next/cache'
-import { getCareerEligibilityAbove, getCareersForPlayers } from '@/lib/data/database'
-import { DAILY_CAREER_MIN_BEST_POINTS, dailyCareerPlayerId } from '@/lib/game/daily-career'
+import { getCareerEligibility, getCareersForPlayers } from '@/lib/data/database'
+import {
+  DAILY_CAREER_MIN_BEST_POINTS,
+  DAILY_CAREER_MIN_CAREER_POINTS,
+  DAILY_CAREER_MIN_SEASONS,
+  dailyCareerPlayerId,
+} from '@/lib/game/daily-career'
 import type { CareerQuestion } from '@/types/game'
 
+/** In the cache keys, so a change to who can be picked never serves a pick made under the old rule. */
+const POOL_RULE = `${DAILY_CAREER_MIN_SEASONS}-${DAILY_CAREER_MIN_BEST_POINTS}-${DAILY_CAREER_MIN_CAREER_POINTS}`
+
 /**
- * Season count and best season of every skater with a big enough season to be picked.
- * Cached for a day; a miss costs a handful of queries, not a pass over the whole table.
+ * Every skater's season count, best season and career points, read at most once a day: it
+ * takes a pass over the whole seasons table (career points can't be filtered in the query),
+ * and today's and yesterday's pick both need it.
  */
-const getPool = unstable_cache(() => getCareerEligibilityAbove(DAILY_CAREER_MIN_BEST_POINTS), ['daily-career-pool'], { revalidate: 86400 })
+const getPool = unstable_cache(() => getCareerEligibility(), ['daily-career-pool', POOL_RULE], { revalidate: 86400 })
 
 /**
  * The day's Career challenge for a UTC date key (e.g. "2026-12-18"): one player's whole
@@ -25,6 +34,6 @@ export const getDailyCareerForDate = unstable_cache(
     const [career] = await getCareersForPlayers([playerId])
     return career ?? null
   },
-  ['daily-career'],
+  ['daily-career', POOL_RULE],
   { revalidate: 86400 },
 )

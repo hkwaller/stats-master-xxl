@@ -4,6 +4,8 @@ export interface CareerEligibility {
   playerId: number
   seasons: number
   bestPoints: number
+  /** Career points. Optional: pools saved before the daily career needed it don't have it. */
+  totalPoints?: number
   eras: string[]
 }
 

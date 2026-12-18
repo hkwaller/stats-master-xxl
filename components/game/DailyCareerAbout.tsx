@@ -1,4 +1,9 @@
-import { DAILY_CAREER_MAX_GUESSES, DAILY_CAREER_MIN_BEST_POINTS, DAILY_CAREER_MIN_SEASONS } from '@/lib/game/daily-career'
+import {
+  DAILY_CAREER_MAX_GUESSES,
+  DAILY_CAREER_MIN_BEST_POINTS,
+  DAILY_CAREER_MIN_CAREER_POINTS,
+  DAILY_CAREER_MIN_SEASONS,
+} from '@/lib/game/daily-career'
 import { CAREER_PENALTY_MS, CAREER_REVEAL_INTERVAL_MS, CAREER_SCORE_TIERS } from '@/types/game'
 
 /** Server-rendered explainer for the daily Career challenge. Numbers come from lib/game/daily-career.ts. */
@@ -33,8 +38,9 @@ export function DailyCareerAbout() {
       </p>
       <p>
         Everyone gets the same skater on the same day, and the challenge changes at midnight UTC.
-        Only skaters with a season of at least {DAILY_CAREER_MIN_BEST_POINTS} points and a career
-        of at least {DAILY_CAREER_MIN_SEASONS} seasons are picked, and nobody comes round again
+        Only well-known skaters are picked: a season of at least {DAILY_CAREER_MIN_BEST_POINTS}{' '}
+        points or {DAILY_CAREER_MIN_CAREER_POINTS} career points, and at least{' '}
+        {DAILY_CAREER_MIN_SEASONS} seasons. Nobody comes round again
         until every one of them has had a day.
       </p>
       <p>

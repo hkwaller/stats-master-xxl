@@ -13,14 +13,15 @@ import {
 import type { CareerEligibility } from './career-pool'
 import type { Question } from '../../types/game'
 
-const career = (playerId: number, seasons: number, bestPoints: number): CareerEligibility => ({ playerId, seasons, bestPoints, eras: [] })
+const career = (playerId: number, seasons: number, bestPoints: number, totalPoints = bestPoints * 5): CareerEligibility => ({ playerId, seasons, bestPoints, totalPoints, eras: [] })
 
 /** 20 guessable players (ids 1-20) and some who must never be picked. */
 const pool: CareerEligibility[] = [
   ...Array.from({ length: 20 }, (_, i) => career(i + 1, 12, 110)),
   career(100, DAILY_CAREER_MIN_SEASONS - 1, 150), // too short a career
   career(101, 15, DAILY_CAREER_MIN_BEST_POINTS - 1), // never a 100-point season
-  career(102, 20, 25), // long, obscure
+  career(102, 20, 25, 400), // long, obscure
+  career(103, 7, 90, 900), // the career points, but too few seasons
 ]
 
 const day = (n: number) => new Date(Date.UTC(2026, 11, 18) + n * 86_400_000).toISOString().slice(0, 10)
@@ -28,6 +29,8 @@ const day = (n: number) => new Date(Date.UTC(2026, 11, 18) + n * 86_400_000).toI
 describe('daily career pick', () => {
   it('only draws players with a 100-point season and a long enough career', () => {
     expect(dailyCareerPool(pool)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1))
+    // A star who never had a 100-point year gets in on career points.
+    expect(dailyCareerPool([career(7, 20, 80, 1142), career(8, 20, 80, 799)])).toEqual([7])
     for (let n = 0; n < 60; n++) expect(dailyCareerPlayerId(pool, day(n))).toBeLessThanOrEqual(20)
   })
 
@@ -48,6 +51,8 @@ describe('daily career pick', () => {
 
   it('has no pick when nobody qualifies', () => {
     expect(dailyCareerPlayerId([career(1, 3, 40)], day(0))).toBeNull()
+    // A pool saved without career points still works on the 100-point rule alone.
+    expect(dailyCareerPool([{ playerId: 5, seasons: 10, bestPoints: 120, eras: [] }, { playerId: 6, seasons: 10, bestPoints: 90, eras: [] }])).toEqual([5])
   })
 })
 
