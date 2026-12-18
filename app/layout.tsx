@@ -56,6 +56,10 @@ export const metadata: Metadata = {
   icons: {
     icon: '/favicon.png',
   },
+  // Proves to dledex.com (a directory of daily games) that we own this site, so the listing shows as verified.
+  verification: {
+    other: { 'dledex-verification': 'dledex-site-4de4e6437d402c4fef578c98' },
+  },
 }
 
 const jsonLd = {
