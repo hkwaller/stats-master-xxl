@@ -502,6 +502,59 @@
 .sm-daily-line td { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1; color: var(--color-text); padding-bottom: 12px; }
 .sm-daily-line th:last-child, .sm-daily-line td:last-child { background: var(--color-lamp); color: var(--color-on-lamp); }
 .sm-daily-line abbr { text-decoration: none; }
+/* ── Daily career (/daily/career) ─────────────────────────────────────────── */
+.sm-dc-game { padding: 16px; }
+/* Phone: what it pays, the seasons, then the clues. Wide: the seasons beside the rest. */
+.sm-dc-board, .sm-dc-done { display: grid; gap: var(--space-4); }
+.sm-dc-board { grid-template-areas: 'worth' 'clues' 'table'; }
+.sm-dc-done { grid-template-areas: 'side' 'table'; }
+.sm-dc-board > [data-area='worth'] { grid-area: worth; }
+.sm-dc-board > [data-area='table'], .sm-dc-done > [data-area='table'] { grid-area: table; }
+.sm-dc-board > [data-area='clues'] { grid-area: clues; }
+.sm-dc-done > [data-area='side'] { grid-area: side; }
+.sm-dc-result { display: grid; gap: var(--space-3); }
+.sm-dc-result > * { border-radius: 18px; }
+/* The answer bar: docked to the window, on the ice so the field and its list read as one sheet. */
+.sm-dc-bar { position: fixed; inset: auto 0 0 0; z-index: 40; padding-bottom: env(safe-area-inset-bottom); background: var(--color-ground); color: var(--color-text); border-top: var(--border-control) solid var(--color-text); box-shadow: 0 -8px 24px rgba(5, 16, 26, 0.45); }
+.sm-dc-bar__in { display: grid; gap: var(--space-2); max-width: 1168px; margin: 0 auto; padding: 10px var(--space-4) 12px; box-sizing: border-box; }
+.sm-dc-bar__title { font-size: 26px; line-height: 1; }
+/* While the bar is up, leave room under the page so its last line can scroll clear of it. */
+.sm-dc-page:has(.sm-dc-bar) { padding-bottom: 150px; }
+@media (max-width: 959px) { .sm-dc-page:has(.sm-dc-bar) .sm-dc-title { display: none; } }
+@media (min-width: 960px) {
+  .sm-dc-game { padding: 22px; }
+  .sm-dc-board, .sm-dc-done { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); grid-template-rows: auto 1fr; column-gap: var(--space-6); align-items: start; }
+  .sm-dc-board { grid-template-areas: 'table worth' 'table clues'; }
+  .sm-dc-done { grid-template-areas: 'table side'; grid-template-rows: auto; }
+  .sm-dc-result { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
+  .sm-dc-bar__in { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; gap: var(--space-6); padding: 14px var(--space-10); }
+  .sm-dc-bar__title { font-size: 40px; }
+  .sm-dc-page:has(.sm-dc-bar) { padding-bottom: 96px; }
+}
+/* Yesterday's answer: nameplate and totals beside the full career. */
+.sm-legal .sm-dc-yday h2.sm-label { margin: 0 0 var(--space-4); font-family: var(--font-body); font-size: 13px; line-height: 1.2; letter-spacing: 2px; color: var(--color-text-muted); }
+.sm-dc-yday__grid { display: grid; gap: var(--space-5); align-items: start; }
+@media (min-width: 960px) { .sm-dc-yday__grid { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: var(--space-6); } }
+.sm-dc-tiles { display: grid; grid-template-columns: 1.6fr 1.2fr 1fr 1fr 1.3fr; margin: 0; border-top: 1px solid color-mix(in srgb, var(--color-on-inverse-2) 30%, transparent); }
+.sm-dc-tiles > div { display: flex; flex-direction: column; gap: 4px; padding: 10px 2px 12px 10px; min-width: 0; }
+.sm-dc-tiles > div:first-child { padding-left: 20px; }
+.sm-dc-tiles dt { font: 700 12px/18px var(--font-body); text-transform: uppercase; color: var(--color-on-inverse-2); }
+.sm-dc-tiles dd { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(24px, 6vw, 28px); line-height: 0.9; font-variant-numeric: tabular-nums; }
+.sm-dc-tiles .sm-dc-tiles__key { background: var(--color-lamp); color: var(--color-on-lamp); }
+.sm-dc-tiles .sm-dc-tiles__key dt { font: 800 19px/18px var(--font-display); letter-spacing: 0.02em; color: var(--color-on-lamp); }
+.sm-dc-table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-sunk); font-variant-numeric: tabular-nums; }
+.sm-dc-table th, .sm-dc-table td { height: 38px; padding: 0 12px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--color-line); font: 600 15px var(--font-body); color: var(--color-text); }
+.sm-dc-table thead th { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--color-text-muted); }
+.sm-dc-table th:first-child, .sm-dc-table .is-text { text-align: left; }
+.sm-dc-table td.is-text { color: var(--color-text-2); }
+.sm-dc-table th:first-child { padding-left: 16px; }
+.sm-dc-table td:last-child, .sm-dc-table thead th:last-child { padding-right: 16px; font-weight: 800; color: var(--color-lamp-text); }
+.sm-dc-table tr.is-best th, .sm-dc-table tr.is-best td { background: var(--color-lamp-tint); font-weight: 800; }
+.sm-dc-table tfoot th, .sm-dc-table tfoot td { border-bottom: 0; font-weight: 800; }
+.sm-dc-table abbr { text-decoration: none; }
+.sm-dc-best { margin-left: 8px; padding: 2px 6px; border: 1.5px solid var(--color-lamp-text); border-radius: var(--radius-xs); font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--color-lamp-text); }
+/* Phones drop PIM so points stay on screen without sideways scrolling. */
+@media (max-width: 640px) { .sm-dc-table th, .sm-dc-table td { padding: 0 4px; font-size: 13px; } .sm-dc-table :is(th, td):nth-child(6) { display: none; } .sm-legal .sm-dc-yday { padding-left: 14px; padding-right: 14px; } .sm-dc-table th:first-child { padding-left: 10px; } .sm-dc-table td:last-child, .sm-dc-table thead th:last-child { padding-right: 10px; } .sm-dc-best { margin-left: 4px; padding: 1px 4px; } }
 @media (max-width: 640px) { .sm-legal section { padding: 22px 20px; } .sm-legal h2 { font-size: 26px; } }
 
 @media (prefers-reduced-motion: reduce) {
