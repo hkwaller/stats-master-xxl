@@ -521,7 +521,7 @@
 .sm-dc-bar__in { display: grid; gap: var(--space-2); max-width: 1168px; margin: 0 auto; padding: 10px var(--space-4) 12px; box-sizing: border-box; }
 .sm-dc-bar__title { font-size: 26px; line-height: 1; }
 /* While the bar is up, leave room under the page so its last line can scroll clear of it. */
-.sm-dc-page:has(.sm-dc-bar) { padding-bottom: 150px; }
+.sm-dc-page:has(.sm-dc-bar) { padding-bottom: calc(var(--sm-dc-bar-h, 150px) + var(--space-4)); }
 @media (max-width: 959px) { .sm-dc-page:has(.sm-dc-bar) .sm-dc-title { display: none; } }
 @media (min-width: 960px) {
   .sm-dc-game { padding: 22px; }
@@ -531,7 +531,6 @@
   .sm-dc-result { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
   .sm-dc-bar__in { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; gap: var(--space-6); padding: 14px var(--space-10); }
   .sm-dc-bar__title { font-size: 40px; }
-  .sm-dc-page:has(.sm-dc-bar) { padding-bottom: 96px; }
 }
 /* Yesterday's answer: nameplate and totals beside the full career. */
 .sm-legal .sm-dc-yday h2.sm-label { margin: 0 0 var(--space-4); font-family: var(--font-body); font-size: 13px; line-height: 1.2; letter-spacing: 2px; color: var(--color-text-muted); }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { SignInButton, useUser } from '@clerk/nextjs'
 import { Check, Lock, Minus, Share2, X } from 'lucide-react'
 import { PuckLoader, ResultBadge } from '@/components/ice/game'
@@ -59,24 +59,42 @@ const SEASON_COL = 'minmax(68px, 1.4fr)'
 /** Below this the board is one column; keep in step with the 960px rules for .sm-dc-board in center-ice.css. */
 const NARROW = '(max-width: 959px)'
 
-// Rough phone heights the fold is worked out from: a table row, a compact guess card, the clue
-// heading, and everything else on screen (nav, pay block, table head, answer bar).
-const ROW_H = 37
-const CARD_H = 72
-const CLUES_HEAD_H = 40
-const CHROME_H = 540
 const MAX_FOLD = 10
 
-/** Window height in whole table rows, so the fold only moves when a row's worth of room appears or goes. */
-function useWindowRows() {
-  const [rows, setRows] = useState(Math.round(800 / ROW_H))
-  useEffect(() => {
-    const sync = () => setRows(Math.round(window.innerHeight / ROW_H))
-    sync()
-    window.addEventListener('resize', sync)
-    return () => window.removeEventListener('resize', sync)
-  }, [])
-  return rows
+/**
+ * How many table lines fit between the first one and the docked answer bar, measured, so the
+ * newest season always lands above the bar on a phone. Also tells the page how tall the bar
+ * is (--sm-dc-bar-h) so its last line can scroll clear. Off when `active` is false.
+ */
+function useLinesAboveBar(active: boolean) {
+  const boardRef = useRef<HTMLDivElement>(null)
+  const barRef = useRef<HTMLDivElement>(null)
+  const [lines, setLines] = useState(MAX_FOLD)
+  useLayoutEffect(() => {
+    const board = boardRef.current
+    const bar = barRef.current
+    if (!active || !board || !bar) return
+    const root = document.documentElement
+    const measure = () => {
+      const barHeight = bar.getBoundingClientRect().height
+      root.style.setProperty('--sm-dc-bar-h', `${Math.ceil(barHeight)}px`)
+      const line = board.querySelector('[data-career-line]')?.getBoundingClientRect()
+      if (!line?.height) return
+      const room = window.innerHeight - barHeight - 12 - (line.top + window.scrollY)
+      setLines(Math.max(2, Math.min(MAX_FOLD, Math.floor(room / line.height))))
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(board)
+    observer.observe(bar)
+    window.addEventListener('resize', measure)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+      root.style.removeProperty('--sm-dc-bar-h')
+    }
+  }, [active])
+  return { boardRef, barRef, lines }
 }
 
 /**
@@ -95,7 +113,6 @@ export function DailyCareer() {
   const [pending, setPending] = useState(false)
   const [note, setNote] = useState('')
   const narrow = useMediaQuery(NARROW) ?? false
-  const windowRows = useWindowRows()
   // The latest game, for callbacks that outlive a render.
   const latest = useRef<Game | null>(null)
   latest.current = game
@@ -249,6 +266,8 @@ export function DailyCareer() {
     }
   }
 
+  const { boardRef, barRef, lines } = useLinesAboveBar(playing)
+
   if (failed) {
     return (
       <div className="flex flex-col items-start gap-4" style={{ padding: 20, borderRadius: 16, background: 'var(--color-panel)' }}>
@@ -309,13 +328,12 @@ export function DailyCareer() {
   const lastSaid = game.said[game.said.length - 1]
   const band = BANDS.indexOf(worth)
   const dropsAfter = Math.floor(total * (band + 1) * 0.25)
-  // On a phone the newest season has to land above the docked bar: fold earlier ones to fit the window.
-  const cluesHeight = game.said.length ? CLUES_HEAD_H + game.said.length * CARD_H : 0
-  const fold = narrow ? Math.max(2, Math.min(MAX_FOLD, windowRows - Math.ceil((CHROME_H + cluesHeight) / ROW_H))) : MAX_FOLD
+  // On a phone the newest season has to land above the docked bar: fold earlier ones to fit.
+  const fold = narrow ? lines : MAX_FOLD
 
   return (
     <>
-      <div className="sm-dc-board">
+      <div className="sm-dc-board" ref={boardRef}>
         <div data-area="worth" className="flex flex-col gap-3">
           <div className="flex items-end justify-between gap-4">
             <div className="flex flex-col gap-0.5">
@@ -366,7 +384,7 @@ export function DailyCareer() {
       </div>
 
       {/* Docked to the bottom of the window so the answer is always in reach; the list opens upwards. */}
-      <div className="sm-dc-bar" data-theme="ice">
+      <div className="sm-dc-bar" data-theme="ice" ref={barRef}>
         <div className="sm-dc-bar__in">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-0.5">
             <span className="sm-display sm-dc-bar__title">Who is it?</span>

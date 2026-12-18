@@ -90,6 +90,7 @@ export function CareerTable({
       </div>
       {folded.length > 0 && (
         <div
+          data-career-line
           className="grid items-center sm-tnum"
           style={{ gridTemplateColumns: cols, padding: tv ? '0 28px' : '0 12px', height: tv ? 60 : 36, fontSize: tv ? 24 : 14, color: 'var(--color-text-muted)', borderBottom: '1px solid var(--color-line)' }}
         >
@@ -107,6 +108,7 @@ export function CareerTable({
         return (
           <div
             key={`${s.seasonId}-${i}`}
+            data-career-line
             className={`grid items-center sm-tnum ${latest ? 'sm-slide-in' : ''}`}
             style={{
               gridTemplateColumns: cols,
