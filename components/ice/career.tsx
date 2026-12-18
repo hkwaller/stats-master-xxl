@@ -9,10 +9,13 @@ export { careerWorth } from '@/lib/room-view'
 // Past `fold` rows the oldest seasons fold into one summary row, so a 25-season
 // career never scrolls.
 
+/** The grid the table and any footer row share: season, optional team, then five stat columns. */
+export const careerCols = (seasonCol = '1.4fr', showTeam = true) => `${seasonCol}${showTeam ? ' 1fr' : ''} 1fr 1fr 1fr 1fr 1.2fr`
+
 /** What a row needs; the daily challenge sends these numbers without the player's name. */
 export type CareerRow = Pick<Question, 'seasonId' | 'season' | 'gamesPlayed' | 'goals' | 'assists' | 'points' | 'penaltyMinutes'> & { teamAbbrevs?: string }
 
-const BANDS = [CAREER_SCORE_TIERS.tier1, CAREER_SCORE_TIERS.tier2, CAREER_SCORE_TIERS.tier3, CAREER_SCORE_TIERS.tier4]
+export const BANDS = [CAREER_SCORE_TIERS.tier1, CAREER_SCORE_TIERS.tier2, CAREER_SCORE_TIERS.tier3, CAREER_SCORE_TIERS.tier4]
 
 /** Four bands (150, 100, 75, 50) filling as the career unfolds. */
 export function WorthBands({ shown, total, size = 'tv' }: { shown: number; total: number; size?: 'tv' | 'phone' }) {
@@ -65,7 +68,9 @@ export function CareerTable({
   const folded = visible.length > fold ? visible.slice(0, visible.length - (fold - 1)) : []
   const rows = folded.length ? visible.slice(folded.length) : visible
   const tv = size === 'tv'
-  const cols = showTeam ? `${seasonCol} 1fr 1fr 1fr 1fr 1fr 1.2fr` : `${seasonCol} 1fr 1fr 1fr 1fr 1.2fr`
+  const cols = careerCols(seasonCol, showTeam)
+  // The last two cells, in the order this table reads.
+  const tail = (pts: React.ReactNode, pim: React.ReactNode) => (ptsLast ? <>{pim}{pts}</> : <>{pts}{pim}</>)
   const sum = (k: 'gamesPlayed' | 'goals' | 'assists' | 'points' | 'penaltyMinutes') => folded.reduce((n, s) => n + (s[k] ?? 0), 0)
   const label = (s: CareerRow, i: number) => (showYears ? s.season.replace('-', '–') : `Season ${i + 1}`)
   const cell = { textAlign: 'right' as const }
@@ -81,9 +86,7 @@ export function CareerTable({
         <span style={cell}>GP</span>
         <span style={cell}>G</span>
         <span style={cell}>A</span>
-        {ptsLast && <span style={cell}>PIM</span>}
-        <span style={{ ...cell, color: 'var(--color-lamp-text)' }}>PTS</span>
-        {!ptsLast && <span style={cell}>PIM</span>}
+        {tail(<span style={{ ...cell, color: 'var(--color-lamp-text)' }}>PTS</span>, <span style={cell}>PIM</span>)}
       </div>
       {folded.length > 0 && (
         <div
@@ -95,9 +98,7 @@ export function CareerTable({
           <span style={cell}>{sum('gamesPlayed')}</span>
           <span style={cell}>{sum('goals')}</span>
           <span style={cell}>{sum('assists')}</span>
-          {ptsLast && <span style={cell}>{sum('penaltyMinutes')}</span>}
-          <span style={cell}>{sum('points')}</span>
-          {!ptsLast && <span style={cell}>{sum('penaltyMinutes')}</span>}
+          {tail(<span style={cell}>{sum('points')}</span>, <span style={cell}>{sum('penaltyMinutes')}</span>)}
         </div>
       )}
       {rows.map((s, idx) => {
@@ -122,9 +123,7 @@ export function CareerTable({
             <span style={cell}>{s.gamesPlayed}</span>
             <span style={cell}>{s.goals}</span>
             <span style={cell}>{s.assists}</span>
-            {ptsLast && <span style={cell}>{s.penaltyMinutes}</span>}
-            <span style={{ ...cell, fontWeight: 800, color: 'var(--color-lamp-text)' }}>{s.points}</span>
-            {!ptsLast && <span style={cell}>{s.penaltyMinutes}</span>}
+            {tail(<span style={{ ...cell, fontWeight: 800, color: 'var(--color-lamp-text)' }}>{s.points}</span>, <span style={cell}>{s.penaltyMinutes}</span>)}
           </div>
         )
       })}

@@ -63,7 +63,7 @@ export function PlayerNameInput({
     handleSuggestionPick,
     handleFocus,
     handleBlur,
-  } = usePlayerSearch({ value, setValue, onSubmit })
+  } = usePlayerSearch({ value, setValue, onSubmit, reversed: openUp })
 
   const isOpen = showSuggestions && suggestions.length > 0 && !disabled
   useLayoutEffect(() => {
@@ -98,15 +98,6 @@ export function PlayerNameInput({
     }
   }, [isOpen, suggestions.length, openUp])
 
-  // Above the field the list runs bottom to top, so the arrow keys swap to match what is seen.
-  const flipped = openUp && placement.above
-  function onKeyDown(e: React.KeyboardEvent) {
-    if (flipped && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
-      handleKeyDown({ key: e.key === 'ArrowUp' ? 'ArrowDown' : 'ArrowUp', preventDefault: () => e.preventDefault() } as React.KeyboardEvent)
-      return
-    }
-    handleKeyDown(e)
-  }
   const inline = layout === 'inline'
 
   useLayoutEffect(() => {
@@ -123,12 +114,12 @@ export function PlayerNameInput({
   return (
     <div ref={anchorRef} className={`relative min-w-0 ${isOpen ? 'z-50' : ''}`}>
       <div className={inline ? 'flex items-stretch gap-2' : 'flex flex-col gap-2.5'}>
-        <div className="sm-field" style={inline ? { flex: 1, minWidth: 0, height: 60, borderRadius: 14 } : undefined}>
+        <div className={inline ? 'sm-field sm-field--dock' : 'sm-field'}>
           <input
             ref={inputRef}
             value={value}
             onChange={(e) => handleChange(e.target.value)}
-            onKeyDown={onKeyDown}
+            onKeyDown={handleKeyDown}
             onFocus={handleFocus}
             onBlur={handleBlur}
             disabled={disabled}
@@ -160,7 +151,7 @@ export function PlayerNameInput({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.14, ease: 'easeOut' }}
-            className={`absolute inset-x-0 z-50 overflow-y-auto overscroll-contain ${flipped ? 'flex flex-col-reverse' : ''}`}
+            className={`absolute inset-x-0 z-50 overflow-y-auto overscroll-contain ${openUp ? 'flex flex-col-reverse' : ''}`}
             style={{
               top: placement.above ? undefined : 60,
               bottom: placement.above ? `calc(100% + ${openUp ? 8 : 4}px)` : undefined,
@@ -172,7 +163,7 @@ export function PlayerNameInput({
           >
             {suggestions.map((name, i) => (
               <button
-                key={`${name}-${i}`}
+                key={name}
                 type="button"
                 id={`${listId}-${i}`}
                 role="option"

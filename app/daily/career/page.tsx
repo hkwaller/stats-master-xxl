@@ -64,7 +64,7 @@ export default async function DailyCareerPage() {
             <h1 className="sm-display m-0" style={{ fontSize: 'clamp(40px, 5vw, 56px)', lineHeight: 0.9 }}>
               Whose career is this?
             </h1>
-            <p className="sm-dc-intro m-0" style={{ fontSize: 16, lineHeight: 1.5, color: 'var(--color-text-2)' }}>
+            <p className="m-0" style={{ fontSize: 16, lineHeight: 1.5, color: 'var(--color-text-2)' }}>
               Same career for everyone. A season every 3 seconds. A new one at midnight UTC.
             </p>
           </div>

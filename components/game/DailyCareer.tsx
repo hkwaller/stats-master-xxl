@@ -4,9 +4,11 @@ import { useEffect, useRef, useState } from 'react'
 import { SignInButton, useUser } from '@clerk/nextjs'
 import { Check, Lock, Minus, Share2, X } from 'lucide-react'
 import { PuckLoader, ResultBadge } from '@/components/ice/game'
-import { CareerTable } from '@/components/ice/career'
+import { BANDS, CareerTable, careerCols } from '@/components/ice/career'
 import { NextPuck, Tabs } from '@/components/ice/solo'
 import { PlayerNameInput } from '@/components/game/PlayerNameInput'
+import { useMediaQuery } from '@/hooks/useMediaQuery'
+import { POSITIONS } from '@/lib/room-view'
 import {
   getDailyCareerLeaderboard,
   guessDailyCareer,
@@ -52,25 +54,29 @@ function toDevice(game: Game, synced: boolean, owner: string | undefined): Devic
 /** Season column of the career table on this page: wide enough for "1984–85" on a small phone. */
 const SEASON_COL = 'minmax(68px, 1.4fr)'
 
-const POSITION: Record<string, string> = { C: 'Centre', L: 'Left wing', R: 'Right wing', D: 'Defence' }
 
-const BANDS = [CAREER_SCORE_TIERS.tier1, CAREER_SCORE_TIERS.tier2, CAREER_SCORE_TIERS.tier3, CAREER_SCORE_TIERS.tier4]
 
-/** Narrow is below the width where the board becomes two columns (see .sm-dc-board); height sets how many seasons fit above the answer bar. */
-function useViewport() {
-  const [view, setView] = useState({ narrow: false, height: 800 })
+/** Below this the board is one column; keep in step with the 960px rules for .sm-dc-board in center-ice.css. */
+const NARROW = '(max-width: 959px)'
+
+// Rough phone heights the fold is worked out from: a table row, a compact guess card, the clue
+// heading, and everything else on screen (nav, pay block, table head, answer bar).
+const ROW_H = 37
+const CARD_H = 72
+const CLUES_HEAD_H = 40
+const CHROME_H = 540
+const MAX_FOLD = 10
+
+/** Window height in whole table rows, so the fold only moves when a row's worth of room appears or goes. */
+function useWindowRows() {
+  const [rows, setRows] = useState(Math.round(800 / ROW_H))
   useEffect(() => {
-    const query = window.matchMedia('(max-width: 959px)')
-    const sync = () => setView({ narrow: query.matches, height: window.innerHeight })
+    const sync = () => setRows(Math.round(window.innerHeight / ROW_H))
     sync()
-    query.addEventListener('change', sync)
     window.addEventListener('resize', sync)
-    return () => {
-      query.removeEventListener('change', sync)
-      window.removeEventListener('resize', sync)
-    }
+    return () => window.removeEventListener('resize', sync)
   }, [])
-  return view
+  return rows
 }
 
 /**
@@ -88,7 +94,8 @@ export function DailyCareer() {
   const [name, setName] = useState('')
   const [pending, setPending] = useState(false)
   const [note, setNote] = useState('')
-  const { narrow, height } = useViewport()
+  const narrow = useMediaQuery(NARROW) ?? false
+  const windowRows = useWindowRows()
   // The latest game, for callbacks that outlive a render.
   const latest = useRef<Game | null>(null)
   latest.current = game
@@ -303,8 +310,8 @@ export function DailyCareer() {
   const band = BANDS.indexOf(worth)
   const dropsAfter = Math.floor(total * (band + 1) * 0.25)
   // On a phone the newest season has to land above the docked bar: fold earlier ones to fit the window.
-  const cluesHeight = game.said.length ? 40 + game.said.length * 72 : 0
-  const fold = narrow ? Math.max(2, Math.min(10, Math.floor((height - 500 - cluesHeight) / 37))) : 10
+  const cluesHeight = game.said.length ? CLUES_HEAD_H + game.said.length * CARD_H : 0
+  const fold = narrow ? Math.max(2, Math.min(MAX_FOLD, windowRows - Math.ceil((CHROME_H + cluesHeight) / ROW_H))) : MAX_FOLD
 
   return (
     <>
@@ -466,11 +473,11 @@ function Hints({ said, hints, slots, compact = false }: { said: string[]; hints:
               </span>
               {hint && (
                 <span className="flex flex-wrap gap-x-3 gap-y-1">
-                  <Mark mark={hint.position === 'same' ? 'yes' : hint.position === 'close' ? 'close' : 'no'}>
-                    {hint.position === 'same' ? `${POSITION[hint.positionCode] ?? 'Same position'} too` : hint.position === 'close' ? 'Other forward' : hint.positionCode === 'D' ? 'Not a defenceman' : 'Not a forward'}
-                  </Mark>
-                  <Mark mark={hint.teams.length ? 'yes' : 'no'}>{hint.teams.length ? hint.teams.join(' · ') : 'No shared team'}</Mark>
-                  <Mark mark={hint.teammates ? 'yes' : 'no'}>{hint.teammates ? 'Teammates' : 'Never teammates'}</Mark>
+                  {cluesOf(hint).map((c) => (
+                    <Mark key={c.label} mark={c.mark}>
+                      {c.short}
+                    </Mark>
+                  ))}
                 </span>
               )}
             </li>
@@ -485,21 +492,11 @@ function Hints({ said, hints, slots, compact = false }: { said: string[]; hints:
             </span>
             {hint && (
               <span className="grid grid-cols-3 gap-1.5">
-                <Clue label="Position" mark={hint.position === 'same' ? 'yes' : hint.position === 'close' ? 'close' : 'no'}>
-                  {hint.position === 'same'
-                    ? `${POSITION[hint.positionCode] ?? 'Same'} too`
-                    : hint.position === 'close'
-                      ? 'Other forward'
-                      : hint.positionCode === 'D'
-                        ? 'Not a defenceman'
-                        : 'Not a forward'}
-                </Clue>
-                <Clue label="Teams" mark={hint.teams.length ? 'yes' : 'no'}>
-                  {hint.teams.length ? hint.teams.join(' · ') : 'None shared'}
-                </Clue>
-                <Clue label="Teammates" mark={hint.teammates ? 'yes' : 'no'}>
-                  {hint.teammates ? 'Yes' : 'Never'}
-                </Clue>
+                {cluesOf(hint).map((c) => (
+                  <Clue key={c.label} label={c.label} mark={c.mark}>
+                    {c.text}
+                  </Clue>
+                ))}
               </span>
             )}
           </li>
@@ -519,9 +516,30 @@ function Hints({ said, hints, slots, compact = false }: { said: string[]; hints:
   )
 }
 
+type ClueMark = 'yes' | 'close' | 'no'
+const MARK_ICON = { yes: Check, close: Minus, no: X }
+
+/** The three things a wrong name tells you. `text` sits under its label on the full card; `short` stands alone on the phone's. */
+function cluesOf(hint: CareerHint): { label: string; mark: ClueMark; text: string; short: string }[] {
+  const position =
+    hint.position === 'same'
+      ? `${POSITIONS[hint.positionCode] ?? 'Same position'} too`
+      : hint.position === 'close'
+        ? 'Other forward'
+        : hint.positionCode === 'D'
+          ? 'Not a defenceman'
+          : 'Not a forward'
+  const teams = hint.teams.join(' · ')
+  return [
+    { label: 'Position', mark: hint.position === 'same' ? 'yes' : hint.position === 'close' ? 'close' : 'no', text: position, short: position },
+    { label: 'Teams', mark: teams ? 'yes' : 'no', text: teams || 'None shared', short: teams || 'No shared team' },
+    { label: 'Teammates', mark: hint.teammates ? 'yes' : 'no', text: hint.teammates ? 'Yes' : 'Never', short: hint.teammates ? 'Teammates' : 'Never teammates' },
+  ]
+}
+
 /** One clue on the phone's one-line guess card: icon and words carry it, weight backs it up. */
-function Mark({ mark, children }: { mark: 'yes' | 'close' | 'no'; children: React.ReactNode }) {
-  const Icon = mark === 'yes' ? Check : mark === 'close' ? Minus : X
+function Mark({ mark, children }: { mark: ClueMark; children: React.ReactNode }) {
+  const Icon = MARK_ICON[mark]
   return (
     <span className="inline-flex items-center gap-1" style={{ fontSize: 13, lineHeight: 1.3, fontWeight: mark === 'no' ? 600 : 800, color: mark === 'no' ? 'var(--color-text-muted)' : 'var(--color-text)' }}>
       <Icon size={14} strokeWidth={3.2} aria-hidden style={{ flex: 'none' }} />
@@ -531,8 +549,8 @@ function Mark({ mark, children }: { mark: 'yes' | 'close' | 'no'; children: Reac
 }
 
 /** One fixed cell of a guess card. A match is the flipped surface with a tick; a miss stays sunk with a cross. */
-function Clue({ label, mark, children }: { label: string; mark: 'yes' | 'close' | 'no'; children: React.ReactNode }) {
-  const Icon = mark === 'yes' ? Check : mark === 'close' ? Minus : X
+function Clue({ label, mark, children }: { label: string; mark: ClueMark; children: React.ReactNode }) {
+  const Icon = MARK_ICON[mark]
   const yes = mark === 'yes'
   return (
     <span
@@ -578,7 +596,7 @@ function Done({ game, result, isSignedIn, isLoaded }: { game: Game; result: Dail
     }
   }
 
-  const { narrow } = useViewport()
+  const narrow = useMediaQuery(NARROW) ?? false
 
   return (
     <div className="flex flex-col gap-5">
@@ -620,7 +638,7 @@ function Done({ game, result, isSignedIn, isLoaded }: { game: Game; result: Dail
             {answer.firstName} {answer.lastName}
           </span>
           <span style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4, color: 'var(--color-on-inverse-2)' }}>
-            {[POSITION[answer.position] ?? answer.position, answer.teams.join(', ')].filter(Boolean).join(' · ')}
+            {[POSITIONS[answer.position] ?? answer.position, answer.teams.join(', ')].filter(Boolean).join(' · ')}
           </span>
         </div>
       </section>
@@ -667,11 +685,11 @@ function Done({ game, result, isSignedIn, isLoaded }: { game: Game; result: Dail
             showYears
             showTeam={false}
             size="phone"
-            fold={40}
+            fold={total + 1}
             seasonCol={SEASON_COL}
             ptsLast
             footer={
-              <div className="grid items-center sm-tnum" style={{ gridTemplateColumns: `${SEASON_COL} 1fr 1fr 1fr 1fr 1.2fr`, padding: '0 12px', height: 40, fontSize: 16, fontWeight: 800 }}>
+              <div className="grid items-center sm-tnum" style={{ gridTemplateColumns: careerCols(SEASON_COL, false), padding: '0 12px', height: 40, fontSize: 16, fontWeight: 800 }}>
                 <span>Career</span>
                 <span style={{ textAlign: 'right' }}>{totals.gamesPlayed}</span>
                 <span style={{ textAlign: 'right' }}>{totals.goals}</span>

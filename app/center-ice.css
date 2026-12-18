@@ -514,8 +514,10 @@
 .sm-dc-done > [data-area='side'] { grid-area: side; }
 .sm-dc-result { display: grid; gap: var(--space-3); }
 .sm-dc-result > * { border-radius: 18px; }
+/* The field in a docked bar: taller, beside its button. */
+.sm-field--dock { flex: 1; min-width: 0; height: 60px; border-radius: 14px; }
 /* The answer bar: docked to the window, on the ice so the field and its list read as one sheet. */
-.sm-dc-bar { position: fixed; inset: auto 0 0 0; z-index: 40; padding-bottom: env(safe-area-inset-bottom); background: var(--color-ground); color: var(--color-text); border-top: var(--border-control) solid var(--color-text); box-shadow: 0 -8px 24px rgba(5, 16, 26, 0.45); }
+.sm-dc-bar { position: fixed; inset: auto 0 0 0; z-index: 40; padding-bottom: env(safe-area-inset-bottom); background: var(--color-ground); color: var(--color-text); border-top: var(--border-control) solid var(--color-text); box-shadow: 0 -8px 24px color-mix(in srgb, var(--color-scrim) 65%, transparent); }
 .sm-dc-bar__in { display: grid; gap: var(--space-2); max-width: 1168px; margin: 0 auto; padding: 10px var(--space-4) 12px; box-sizing: border-box; }
 .sm-dc-bar__title { font-size: 26px; line-height: 1; }
 /* While the bar is up, leave room under the page so its last line can scroll clear of it. */
@@ -523,9 +525,9 @@
 @media (max-width: 959px) { .sm-dc-page:has(.sm-dc-bar) .sm-dc-title { display: none; } }
 @media (min-width: 960px) {
   .sm-dc-game { padding: 22px; }
-  .sm-dc-board, .sm-dc-done { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); grid-template-rows: auto 1fr; column-gap: var(--space-6); align-items: start; }
-  .sm-dc-board { grid-template-areas: 'table worth' 'table clues'; }
-  .sm-dc-done { grid-template-areas: 'table side'; grid-template-rows: auto; }
+  .sm-dc-board, .sm-dc-done { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: var(--space-6); align-items: start; }
+  .sm-dc-board { grid-template-areas: 'table worth' 'table clues'; grid-template-rows: auto 1fr; }
+  .sm-dc-done { grid-template-areas: 'table side'; }
   .sm-dc-result { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
   .sm-dc-bar__in { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; gap: var(--space-6); padding: 14px var(--space-10); }
   .sm-dc-bar__title { font-size: 40px; }

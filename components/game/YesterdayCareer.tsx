@@ -1,7 +1,7 @@
 import { careerTotals } from '@/lib/game/career-totals'
+import { POSITIONS } from '@/lib/room-view'
 import type { CareerQuestion } from '@/types/game'
 
-const POSITION: Record<string, string> = { C: 'Centre', L: 'Left wing', R: 'Right wing', D: 'Defence' }
 const dash = (season: string) => season.replace('-', '–')
 
 /**
@@ -19,7 +19,7 @@ export function YesterdayCareer({ career, dateKey }: { career: CareerQuestion; d
   const best = seasons.reduce((a, b) => (b.points > a.points ? b : a))
   const first = seasons[0]
   const last = seasons[seasons.length - 1]
-  const position = POSITION[first.positionCode]
+  const position = POSITIONS[first.positionCode]
   const teams = [...new Set(seasons.flatMap((s) => s.teamNames.split(',').map((t) => t.trim()).filter(Boolean)))]
   const tiles: [string, number][] = [
     ['Seasons', totals.seasons],
