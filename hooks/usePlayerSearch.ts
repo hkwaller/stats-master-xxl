@@ -66,22 +66,19 @@ export function usePlayerSearch({
   function handleKeyDown(e: React.KeyboardEvent) {
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setActiveIndex((i) => {
-        const next = Math.min(i + 1, suggestions.length - 1);
-        if (suggestions[next]) setValue(suggestions[next]);
-        return next;
-      });
+      // Not inside the state updater: that runs while rendering, and setValue belongs to the parent.
+      const next = Math.min(activeIndex + 1, suggestions.length - 1);
+      setActiveIndex(next);
+      if (suggestions[next]) setValue(suggestions[next]);
       setShowSuggestions(true);
       return;
     }
 
     if (e.key === "ArrowUp") {
       e.preventDefault();
-      setActiveIndex((i) => {
-        const next = Math.max(i - 1, -1);
-        if (next >= 0 && suggestions[next]) setValue(suggestions[next]);
-        return next;
-      });
+      const next = Math.max(activeIndex - 1, -1);
+      setActiveIndex(next);
+      if (next >= 0 && suggestions[next]) setValue(suggestions[next]);
       return;
     }
 

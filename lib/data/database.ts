@@ -268,8 +268,8 @@ async function getCareerRows(columns: string, playerIds?: number[]): Promise<DbR
 }
 
 /** Compact metadata only: no player names or answer statistics are sent to setup. */
-export async function getCareerEligibility(): Promise<CareerEligibility[]> {
-  const rows = await getCareerRows('player_id, season_id, points, era')
+export async function getCareerEligibility(playerIds?: number[]): Promise<CareerEligibility[]> {
+  const rows = await getCareerRows('player_id, season_id, points, era', playerIds)
   const byPlayer = new Map<number, CareerEligibility>()
   const seen = new Set<string>()
   for (const row of rows) {
@@ -279,6 +279,7 @@ export async function getCareerEligibility(): Promise<CareerEligibility[]> {
     const career = byPlayer.get(row.player_id) ?? { playerId: row.player_id, seasons: 0, bestPoints: 0, eras: [] }
     career.seasons++
     career.bestPoints = Math.max(career.bestPoints, row.points ?? 0)
+    career.totalPoints = (career.totalPoints ?? 0) + (row.points ?? 0)
     if (!career.eras.includes(row.era)) career.eras.push(row.era)
     byPlayer.set(row.player_id, career)
   }
@@ -330,6 +331,32 @@ export async function getCareersForPlayers(playerIds: number[]): Promise<CareerQ
       seasons: seasons.map(mapRecord),
     }
   })
+}
+
+/**
+ * The career behind a typed name (full name, or a last name alone), for comparing a wrong
+ * daily guess with the answer. Two players with the same name: the higher scorer.
+ */
+export async function findCareerByName(name: string): Promise<CareerQuestion | null> {
+  const normalize = (v: string) => v.toLowerCase().trim().replace(/\s+/g, ' ')
+  const wanted = normalize(name)
+  const lastWord = wanted.split(' ').pop()
+  if (!lastWord) return null
+  const { data, error } = await createSupabaseClient()
+    .from('nhl_player_seasons')
+    .select('player_id, first_name, last_name, points')
+    .ilike('last_name', `%${lastWord.replace(/[\\%_]/g, '\\$&')}`)
+    .limit(3000)
+  if (error) throw new Error(`findCareerByName: ${error.message}`)
+  const totals = new Map<number, number>()
+  for (const row of data ?? []) {
+    if (normalize(`${row.first_name} ${row.last_name}`) !== wanted && normalize(row.last_name) !== wanted) continue
+    totals.set(row.player_id, (totals.get(row.player_id) ?? 0) + (row.points ?? 0))
+  }
+  const best = [...totals.entries()].sort((a, b) => b[1] - a[1])[0]
+  if (!best) return null
+  const [career] = await getCareersForPlayers([best[0]])
+  return career ?? null
 }
 
 /** Count uses the same full-career eligibility rules as question generation. */

@@ -6,6 +6,7 @@ describe('skipsClerk', () => {
     expect(skipsClerk('/', 'GET')).toBe(true)
     expect(skipsClerk('/daily', 'GET')).toBe(true)
     expect(skipsClerk('/daily/', 'HEAD')).toBe(true)
+    expect(skipsClerk('/daily/career', 'GET')).toBe(true)
   })
 
   it('runs Clerk for Server Actions posted from public pages, so auth() works there', () => {

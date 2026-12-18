@@ -2,6 +2,7 @@
 export const PUBLIC_PAGES = [
   '/',
   '/daily',
+  '/daily/career',
   '/api/health',
   '/privacy',
   '/terms',

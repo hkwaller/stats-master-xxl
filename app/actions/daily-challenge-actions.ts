@@ -3,8 +3,10 @@
 import { auth, clerkClient } from '@clerk/nextjs/server'
 import { createSupabaseClient } from '@/lib/supabase/server'
 import { getTodayDateString } from './game-actions'
+import { buildNameMap, getPeriodStartDate } from '@/lib/daily-leaderboard'
 
-export type LeaderboardPeriod = 'today' | 'week' | 'month' | 'ytd' | 'all'
+import type { LeaderboardPeriod } from '@/lib/daily-leaderboard'
+export type { LeaderboardPeriod }
 
 export type DailyChallengeRecord = {
   challenge_date: string
@@ -20,40 +22,6 @@ export type LeaderboardEntry = {
   answeredAt?: string
   /** Populated for all other periods - number of correct answers. */
   correctCount?: number
-}
-
-function getPeriodStartDate(period: LeaderboardPeriod): string | null {
-  const now = new Date()
-  if (period === 'today') return now.toISOString().slice(0, 10)
-  if (period === 'week') {
-    const d = new Date(now)
-    d.setUTCDate(d.getUTCDate() - 6)
-    return d.toISOString().slice(0, 10)
-  }
-  if (period === 'month') {
-    const y = now.getUTCFullYear()
-    const m = String(now.getUTCMonth() + 1).padStart(2, '0')
-    return `${y}-${m}-01`
-  }
-  if (period === 'ytd') {
-    return `${now.getUTCFullYear()}-01-01`
-  }
-  return null
-}
-
-function buildNameMap(
-  clerkUsers: Awaited<
-    ReturnType<Awaited<ReturnType<typeof clerkClient>>['users']['getUserList']>
-  >['data'],
-) {
-  return new Map(
-    clerkUsers.map((u) => [
-      u.id,
-      u.firstName && u.lastName
-        ? `${u.firstName} ${u.lastName}`
-        : (u.firstName ?? u.username ?? 'Anonymous'),
-    ]),
-  )
 }
 
 /** Returns the signed-in user's answer for today, or null if not answered / not signed in. */

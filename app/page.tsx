@@ -270,6 +270,9 @@ export default function LandingPage() {
             <Link href="/daily" style={{ fontSize: 14, fontWeight: 600 }}>
               How it works and yesterday’s answer
             </Link>
+            <Link href="/daily/career" style={{ fontSize: 14, fontWeight: 600 }}>
+              Daily career: name him as his seasons appear
+            </Link>
           </section>
         </section>
         <div className="mx-auto w-full max-w-[1180px] px-5 pb-4 md:px-10">
