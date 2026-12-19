@@ -549,13 +549,15 @@
 .sm-dc-table th:first-child, .sm-dc-table .is-text { text-align: left; }
 .sm-dc-table td.is-text { color: var(--color-text-2); }
 .sm-dc-table th:first-child { padding-left: 16px; }
-.sm-dc-table td:last-child, .sm-dc-table thead th:last-child { padding-right: 16px; font-weight: 800; color: var(--color-lamp-text); }
+/* Columns: season, team, GP, G, A, PTS, PIM. Points are the sixth. */
+.sm-dc-table td:last-child, .sm-dc-table thead th:last-child { padding-right: 16px; }
+.sm-dc-table td:nth-child(6), .sm-dc-table thead th:nth-child(6) { font-weight: 800; color: var(--color-lamp-text); }
 .sm-dc-table tr.is-best th, .sm-dc-table tr.is-best td { background: var(--color-lamp-tint); font-weight: 800; }
 .sm-dc-table tfoot th, .sm-dc-table tfoot td { border-bottom: 0; font-weight: 800; }
 .sm-dc-table abbr { text-decoration: none; }
 .sm-dc-best { margin-left: 8px; padding: 2px 6px; border: 1.5px solid var(--color-lamp-text); border-radius: var(--radius-xs); font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--color-lamp-text); }
 /* Phones drop PIM so points stay on screen without sideways scrolling. */
-@media (max-width: 640px) { .sm-dc-table th, .sm-dc-table td { padding: 0 4px; font-size: 13px; } .sm-dc-table :is(th, td):nth-child(6) { display: none; } .sm-legal .sm-dc-yday { padding-left: 14px; padding-right: 14px; } .sm-dc-table th:first-child { padding-left: 10px; } .sm-dc-table td:last-child, .sm-dc-table thead th:last-child { padding-right: 10px; } .sm-dc-best { margin-left: 4px; padding: 1px 4px; } }
+@media (max-width: 640px) { .sm-dc-table th, .sm-dc-table td { padding: 0 3px; font-size: 13px; } .sm-dc-table :is(th, td):nth-child(7) { display: none; } .sm-dc-table :is(th, td):nth-child(6) { padding-right: 10px; } .sm-legal .sm-dc-yday { padding-left: 14px; padding-right: 14px; } .sm-dc-table th:first-child { padding-left: 10px; } .sm-dc-table td:last-child, .sm-dc-table thead th:last-child { padding-right: 10px; } .sm-dc-best { margin-left: 4px; padding: 1px 4px; } }
 @media (max-width: 640px) { .sm-legal section { padding: 22px 20px; } .sm-legal h2 { font-size: 26px; } }
 
 @media (prefers-reduced-motion: reduce) {

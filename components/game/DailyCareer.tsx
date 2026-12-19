@@ -370,7 +370,7 @@ export function DailyCareer() {
               {shown < total ? `${total - shown} still to come` : 'The whole career'}
             </span>
           </div>
-          <CareerTable seasons={game.seasons} shown={shown} showYears showTeam={false} size="phone" fold={fold} seasonCol={SEASON_COL} ptsLast />
+          <CareerTable seasons={game.seasons} shown={shown} showYears showTeam={false} size="phone" fold={fold} seasonCol={SEASON_COL} />
           {shown >= total && (
             <p className="m-0" style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>
               That’s the whole career. The right name still pays {CAREER_SCORE_TIERS.tier4}.
@@ -599,6 +599,14 @@ function Done({ game, result, isSignedIn, isLoaded, narrow }: { game: Game; resu
   const totals = careerTotals(game.seasons as Question[])
   const wrong = game.said.filter((n) => n)
 
+  // The last guess is typed at the bottom of the window, and the page gets shorter when the answer
+  // bar goes: bring the result to the top so today's answer is what you see. Not on a return visit.
+  const top = useRef<HTMLDivElement>(null)
+  const finishedNow = !game.again
+  useEffect(() => {
+    if (finishedNow) top.current?.scrollIntoView({ block: 'start' })
+  }, [finishedNow])
+
   async function share() {
     const text = shareText(result, game.shownAtEnd ?? total, total, game.dateKey, `${window.location.origin}/daily/career`)
     try {
@@ -615,7 +623,7 @@ function Done({ game, result, isSignedIn, isLoaded, narrow }: { game: Game; resu
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5" ref={top} style={{ scrollMarginTop: 16 }}>
       <section className="sm-dc-result sm-slide-in" aria-label="Your result" role="status">
         {result.correct ? (
           <div className="sm-goal-band flex flex-col justify-between gap-4" style={{ padding: 20 }}>
@@ -703,15 +711,14 @@ function Done({ game, result, isSignedIn, isLoaded, narrow }: { game: Game; resu
             size="phone"
             fold={total + 1}
             seasonCol={SEASON_COL}
-            ptsLast
             footer={
               <div className="grid items-center sm-tnum" style={{ gridTemplateColumns: careerCols(SEASON_COL, false), padding: '0 12px', height: 40, fontSize: 16, fontWeight: 800 }}>
                 <span>Career</span>
                 <span style={{ textAlign: 'right' }}>{totals.gamesPlayed}</span>
                 <span style={{ textAlign: 'right' }}>{totals.goals}</span>
                 <span style={{ textAlign: 'right' }}>{totals.assists}</span>
-                <span style={{ textAlign: 'right' }}>{totals.penaltyMinutes}</span>
                 <span style={{ textAlign: 'right', color: 'var(--color-lamp-text)' }}>{totals.points}</span>
+                <span style={{ textAlign: 'right' }}>{totals.penaltyMinutes}</span>
               </div>
             }
           />

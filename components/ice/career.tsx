@@ -49,7 +49,6 @@ export function CareerTable({
   size = 'tv',
   fold = 12,
   seasonCol = '1.4fr',
-  ptsLast = false,
   footer,
 }: {
   seasons: CareerRow[]
@@ -60,8 +59,6 @@ export function CareerTable({
   fold?: number
   /** Width of the season column; a narrow card passes a floor so the year never wraps. */
   seasonCol?: string
-  /** PTS as the last column, as a stat line reads; the party game keeps PIM last. */
-  ptsLast?: boolean
   footer?: React.ReactNode
 }) {
   const visible = seasons.slice(0, shown)
@@ -69,8 +66,6 @@ export function CareerTable({
   const rows = folded.length ? visible.slice(folded.length) : visible
   const tv = size === 'tv'
   const cols = careerCols(seasonCol, showTeam)
-  // The last two cells, in the order this table reads.
-  const tail = (pts: React.ReactNode, pim: React.ReactNode) => (ptsLast ? <>{pim}{pts}</> : <>{pts}{pim}</>)
   const sum = (k: 'gamesPlayed' | 'goals' | 'assists' | 'points' | 'penaltyMinutes') => folded.reduce((n, s) => n + (s[k] ?? 0), 0)
   const label = (s: CareerRow, i: number) => (showYears ? s.season.replace('-', '–') : `Season ${i + 1}`)
   const cell = { textAlign: 'right' as const }
@@ -86,7 +81,8 @@ export function CareerTable({
         <span style={cell}>GP</span>
         <span style={cell}>G</span>
         <span style={cell}>A</span>
-        {tail(<span style={{ ...cell, color: 'var(--color-lamp-text)' }}>PTS</span>, <span style={cell}>PIM</span>)}
+        <span style={{ ...cell, color: 'var(--color-lamp-text)' }}>PTS</span>
+        <span style={cell}>PIM</span>
       </div>
       {folded.length > 0 && (
         <div
@@ -99,7 +95,8 @@ export function CareerTable({
           <span style={cell}>{sum('gamesPlayed')}</span>
           <span style={cell}>{sum('goals')}</span>
           <span style={cell}>{sum('assists')}</span>
-          {tail(<span style={cell}>{sum('points')}</span>, <span style={cell}>{sum('penaltyMinutes')}</span>)}
+          <span style={cell}>{sum('points')}</span>
+          <span style={cell}>{sum('penaltyMinutes')}</span>
         </div>
       )}
       {rows.map((s, idx) => {
@@ -125,7 +122,8 @@ export function CareerTable({
             <span style={cell}>{s.gamesPlayed}</span>
             <span style={cell}>{s.goals}</span>
             <span style={cell}>{s.assists}</span>
-            {tail(<span style={{ ...cell, fontWeight: 800, color: 'var(--color-lamp-text)' }}>{s.points}</span>, <span style={cell}>{s.penaltyMinutes}</span>)}
+            <span style={{ ...cell, fontWeight: 800, color: 'var(--color-lamp-text)' }}>{s.points}</span>
+            <span style={cell}>{s.penaltyMinutes}</span>
           </div>
         )
       })}

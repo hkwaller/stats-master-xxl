@@ -63,7 +63,6 @@ export function YesterdayCareer({ career, dateKey }: { career: CareerQuestion; d
             {best.teamNames}: {best.points} points.
           </p>
         </div>
-        {/* Points last, as a stat line reads. */}
         <div className="min-w-0 overflow-x-auto">
           <table className="sm-dc-table">
             <thead>
@@ -73,8 +72,8 @@ export function YesterdayCareer({ career, dateKey }: { career: CareerQuestion; d
                 <th scope="col"><abbr title="Games played">GP</abbr></th>
                 <th scope="col"><abbr title="Goals">G</abbr></th>
                 <th scope="col"><abbr title="Assists">A</abbr></th>
-                <th scope="col"><abbr title="Penalty minutes">PIM</abbr></th>
                 <th scope="col"><abbr title="Points">PTS</abbr></th>
+                <th scope="col"><abbr title="Penalty minutes">PIM</abbr></th>
               </tr>
             </thead>
             <tbody>
@@ -88,8 +87,8 @@ export function YesterdayCareer({ career, dateKey }: { career: CareerQuestion; d
                   <td>{s.gamesPlayed}</td>
                   <td>{s.goals}</td>
                   <td>{s.assists}</td>
-                  <td>{s.penaltyMinutes}</td>
                   <td>{s.points}</td>
+                  <td>{s.penaltyMinutes}</td>
                 </tr>
               ))}
             </tbody>
@@ -100,8 +99,8 @@ export function YesterdayCareer({ career, dateKey }: { career: CareerQuestion; d
                 <td>{totals.gamesPlayed}</td>
                 <td>{totals.goals}</td>
                 <td>{totals.assists}</td>
-                <td>{totals.penaltyMinutes}</td>
                 <td>{totals.points}</td>
+                <td>{totals.penaltyMinutes}</td>
               </tr>
             </tfoot>
           </table>
